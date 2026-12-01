@@ -4,13 +4,13 @@
 
 OboLearn is a small monorepo for a course-learning application:
 
-| Area | Stack | Source |
-|---|---|---|
-| Web app | Next.js 16.4, React 19, TypeScript, Tailwind CSS 4 | `frontend/` |
-| Serverless API | AWS SAM, Node.js 22, TypeScript, API Gateway HTTP API, Lambda | `backend/` |
-| Identity | Amazon Cognito User Pools and API Gateway JWT authorizer | `backend/template.yaml`, `frontend/lib/auth/` |
-| Data | DynamoDB single-table design | `backend/src/lib/dynamo.ts`, `backend/src/types/` |
-| Video | Private S3 bucket, CloudFront OAC, signed URLs, SSM-held private key | `backend/template.yaml`, `backend/src/functions/video/` |
+| Area           | Stack                                                                | Source                                                  |
+| -------------- | -------------------------------------------------------------------- | ------------------------------------------------------- |
+| Web app        | Next.js 16.4, React 19, TypeScript, Tailwind CSS 4                   | `frontend/`                                             |
+| Serverless API | AWS SAM, Node.js 22, TypeScript, API Gateway HTTP API, Lambda        | `backend/`                                              |
+| Identity       | Amazon Cognito User Pools and API Gateway JWT authorizer             | `backend/template.yaml`, `frontend/lib/auth/`           |
+| Data           | DynamoDB single-table design                                         | `backend/src/lib/dynamo.ts`, `backend/src/types/`       |
+| Video          | Private S3 bucket, CloudFront OAC, signed URLs, SSM-held private key | `backend/template.yaml`, `backend/src/functions/video/` |
 
 The root npm workspace contains the frontend. The backend has its own package and test scripts; it is not an npm workspace.
 
@@ -21,6 +21,9 @@ The root npm workspace contains the frontend. The backend has its own package an
    - Lambda, SAM, DynamoDB, Cognito, S3, or CloudFront: `.agents/skills/aws-sam-typescript-dynamodb/SKILL.md`
    - New app architecture, cost/performance trade-offs, or service selection: `.agents/skills/cost-efficient-app-bootstrap/SKILL.md`
    - MCP selection or server implementation planning: `MCP.md`
+   - Frontend design, UI styling, and visual design: `.agents/skills/frontend-design/SKILL.md`
+   - Frontend design review, accessibility, and design system compliance: `.agents/skills/frontend-design-review/SKILL.md`
+
 2. Inspect the nearest existing implementation and tests before changing patterns.
 3. For Next.js 16 behavior, consult the installed docs at `frontend/node_modules/next/dist/docs/` first. The generated `frontend/AGENTS.md` contains an important version-specific rule; keep its generated block intact.
 4. Make the smallest complete change, test the affected layer, and report any validation not run.
@@ -46,14 +49,14 @@ backend/
 
 Run commands from the repository root unless noted.
 
-| Goal | Command |
-|---|---|
-| Start frontend | `npm run dev` |
-| Build frontend | `npm run build` |
-| Build SAM application | `npm run build:backend` |
-| Type-check backend | `cd backend && npm run build` |
-| Test backend | `cd backend && npm test` |
-| Lint backend | `cd backend && npm run lint` |
+| Goal                  | Command                       |
+| --------------------- | ----------------------------- |
+| Start frontend        | `npm run dev`                 |
+| Build frontend        | `npm run build`               |
+| Build SAM application | `npm run build:backend`       |
+| Type-check backend    | `cd backend && npm run build` |
+| Test backend          | `cd backend && npm test`      |
+| Lint backend          | `cd backend && npm run lint`  |
 
 Run the narrowest relevant check first. For infrastructure changes, also run `cd backend && sam validate --lint` when SAM CLI is available. Do not deploy, modify a live AWS stack, or run cost-incurring cloud operations unless the user explicitly asks.
 
