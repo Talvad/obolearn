@@ -1,25 +1,28 @@
-import { forwardRef } from 'react';
+import { forwardRef } from "react";
 
 interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
-  variant?: 'default' | 'elevated' | 'outline';
-  padding?: 'none' | 'sm' | 'md' | 'lg';
+  variant?: "default" | "elevated" | "outline";
+  padding?: "none" | "sm" | "md" | "lg";
 }
 
 export const Card = forwardRef<HTMLDivElement, CardProps>(
-  ({ variant = 'default', padding = 'md', className = '', children, ...props }, ref) => {
-    const baseClasses = 'rounded-2xl transition-all duration-200';
-    
+  (
+    { variant = "default", padding = "md", className = "", children, ...props },
+    ref,
+  ) => {
+    const baseClasses = "rounded-[4px] border-2 border-ink bg-cream";
+
     const variantClasses = {
-      default: 'bg-white dark:bg-slate-800 shadow-sm border border-gray-200 dark:border-slate-700 hover:shadow-md',
-      elevated: 'bg-white dark:bg-slate-800 shadow-lg border border-gray-200 dark:border-slate-700',
-      outline: 'bg-transparent dark:bg-transparent border-2 border-gray-200 dark:border-slate-700',
+      default: "",
+      elevated: "shadow-print-sm",
+      outline: "bg-transparent border-2 border-line",
     };
 
     const paddingClasses = {
-      none: '',
-      sm: 'p-4',
-      md: 'p-6',
-      lg: 'p-8',
+      none: "",
+      sm: "p-4",
+      md: "p-6",
+      lg: "p-8",
     };
 
     return (
@@ -33,4 +36,4 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
     );
   },
 );
-Card.displayName = 'Card';
+Card.displayName = "Card";

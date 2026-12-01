@@ -1,19 +1,19 @@
-import { forwardRef } from 'react';
+import { forwardRef } from "react";
 
 interface DividerProps {
-  orientation?: 'horizontal' | 'vertical';
+  orientation?: "horizontal" | "vertical";
   className?: string;
 }
 
 export const Divider = forwardRef<HTMLDivElement, DividerProps>(
-  ({ orientation = 'horizontal', className = '' }, ref) => {
-    const baseClasses = 'bg-gray-200 dark:bg-slate-700';
+  ({ orientation = "horizontal", className = "" }, ref) => {
+    const baseClasses = "bg-line";
 
-    if (orientation === 'horizontal') {
+    if (orientation === "horizontal") {
       return (
         <div
           ref={ref}
-          className={`${baseClasses} h-px w-full ${className}`}
+          className={`${baseClasses} h-[2px] w-full ${className}`}
           role="separator"
           aria-orientation="horizontal"
         />
@@ -23,11 +23,11 @@ export const Divider = forwardRef<HTMLDivElement, DividerProps>(
     return (
       <div
         ref={ref}
-        className={`${baseClasses} w-px h-full ${className}`}
+        className={`${baseClasses} w-[2px] h-full ${className}`}
         role="separator"
         aria-orientation="vertical"
       />
     );
   },
 );
-Divider.displayName = 'Divider';
+Divider.displayName = "Divider";

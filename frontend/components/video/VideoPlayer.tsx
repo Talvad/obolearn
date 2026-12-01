@@ -1,4 +1,4 @@
-'use client';
+"use client";
 
 /**
  * VideoPlayer — Task 10.
@@ -8,7 +8,7 @@
  * - Reports watchPercentage as (currentTime / duration * 100).
  */
 
-import { useRef, useEffect, useCallback, useState } from 'react';
+import { useRef, useEffect, useCallback, useState } from "react";
 
 interface VideoPlayerProps {
   signedUrl: string;
@@ -47,12 +47,15 @@ export function VideoPlayer({
 
       try {
         const res = await fetch(`${API_URL}/progress/${courseId}/${lessonId}`, {
-          method: 'PUT',
+          method: "PUT",
           headers: {
-            'Content-Type': 'application/json',
+            "Content-Type": "application/json",
             Authorization: `Bearer ${token}`,
           },
-          body: JSON.stringify({ watchPercentage, lastPositionSeconds: lastPositionSecs }),
+          body: JSON.stringify({
+            watchPercentage,
+            lastPositionSeconds: lastPositionSecs,
+          }),
         });
 
         if (res.ok) {
@@ -110,24 +113,27 @@ export function VideoPlayer({
     const video = videoRef.current;
     if (!video) return;
 
-    video.addEventListener('loadedmetadata', handleLoadedMetadata);
-    video.addEventListener('timeupdate', handleTimeUpdate);
-    video.addEventListener('pause', handlePause);
-    video.addEventListener('ended', handleEnded);
+    video.addEventListener("loadedmetadata", handleLoadedMetadata);
+    video.addEventListener("timeupdate", handleTimeUpdate);
+    video.addEventListener("pause", handlePause);
+    video.addEventListener("ended", handleEnded);
 
     return () => {
-      video.removeEventListener('loadedmetadata', handleLoadedMetadata);
-      video.removeEventListener('timeupdate', handleTimeUpdate);
-      video.removeEventListener('pause', handlePause);
-      video.removeEventListener('ended', handleEnded);
+      video.removeEventListener("loadedmetadata", handleLoadedMetadata);
+      video.removeEventListener("timeupdate", handleTimeUpdate);
+      video.removeEventListener("pause", handlePause);
+      video.removeEventListener("ended", handleEnded);
     };
   }, [handleLoadedMetadata, handleTimeUpdate, handlePause, handleEnded]);
 
   return (
-    <div className="relative bg-black rounded-xl overflow-hidden aspect-video">
+    <div className="relative bg-forest-deep rounded-[4px] overflow-hidden aspect-video border-2 border-ink shadow-print">
       {!isLoaded && (
-        <div className="absolute inset-0 flex items-center justify-center bg-black/80">
-          <div className="animate-spin h-10 w-10 rounded-full border-4 border-white/20 border-t-white" aria-label="Loading video" />
+        <div className="absolute inset-0 flex items-center justify-center bg-forest-deep/90 z-10">
+          <div
+            className="animate-spin h-10 w-10 rounded-full border-4 border-cream/20 border-t-cream"
+            aria-label="Loading video"
+          />
         </div>
       )}
       {/* eslint-disable-next-line jsx-a11y/media-has-caption */}

@@ -12,16 +12,13 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     return (
       <div className="flex flex-col gap-1.5">
         {label && (
-          <label
-            htmlFor={id}
-            className="text-sm font-semibold text-gray-700 dark:text-slate-300"
-          >
+          <label htmlFor={id} className="overline text-ink-soft">
             {label}
           </label>
         )}
         <div className="relative">
           {icon && (
-            <div className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 dark:text-slate-500">
+            <div className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-soft">
               {icon}
             </div>
           )}
@@ -29,13 +26,11 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             ref={ref}
             id={id}
             className={[
-              "block w-full rounded-xl px-4 py-2.5 text-sm shadow-sm transition-all duration-200",
-              "focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent focus:shadow-md",
-              "disabled:bg-gray-50 disabled:text-gray-500 disabled:cursor-not-allowed",
-              "border-gray-300 dark:border-slate-600 dark:bg-slate-800 dark:text-white",
-              error
-                ? "border-red-400 focus:ring-red-500 dark:border-red-500"
-                : "border-gray-300 dark:border-slate-600",
+              "block w-full rounded-[2px] border-2 bg-cream px-4 py-2.5 text-sm text-ink placeholder:text-ink-soft/60",
+              "transition-colors duration-150",
+              "focus:outline-none focus:border-ink focus:shadow-print-sm",
+              "disabled:bg-paper-soft disabled:text-ink-soft disabled:cursor-not-allowed disabled:shadow-none",
+              error ? "border-terracotta" : "border-line",
               icon ? "pl-10" : "",
               className,
             ].join(" ")}
@@ -43,11 +38,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           />
         </div>
         {error && (
-          <p className="text-xs text-red-600 dark:text-red-400">{error}</p>
+          <p className="text-xs font-medium text-terracotta">{error}</p>
         )}
-        {hint && !error && (
-          <p className="text-xs text-gray-500 dark:text-slate-400">{hint}</p>
-        )}
+        {hint && !error && <p className="text-xs text-ink-soft">{hint}</p>}
       </div>
     );
   },

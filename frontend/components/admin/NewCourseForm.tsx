@@ -49,15 +49,16 @@ export function NewCourseForm() {
   return (
     <div className="max-w-2xl">
       <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+        <p className="overline text-terracotta mb-2">Studio</p>
+        <h1 className="font-display text-3xl font-semibold text-ink tracking-tight mb-2">
           New course
         </h1>
-        <p className="text-sm text-gray-600 dark:text-slate-400">
+        <p className="text-sm text-ink-soft">
           Create a new course to start teaching
         </p>
       </div>
 
-      <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-lg shadow-indigo-500/10 border border-gray-200 dark:border-slate-700 p-8">
+      <div className="rounded-[4px] border-2 border-ink bg-cream shadow-print p-8">
         {error && <Alert type="error" message={error} className="mb-6" />}
 
         <form onSubmit={handleSubmit} className="space-y-5">
@@ -71,10 +72,7 @@ export function NewCourseForm() {
           />
 
           <div className="flex flex-col gap-1.5">
-            <label
-              htmlFor="description"
-              className="text-sm font-semibold text-gray-700 dark:text-slate-300"
-            >
+            <label htmlFor="description" className="overline text-ink-soft">
               Description
             </label>
             <textarea
@@ -84,7 +82,7 @@ export function NewCourseForm() {
               required
               rows={5}
               placeholder="What will learners take away from this course?"
-              className="block w-full rounded-xl border border-gray-300 dark:border-slate-600 dark:bg-slate-800 dark:text-white px-4 py-2.5 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent focus:shadow-md"
+              className="block w-full rounded-[2px] border-2 border-line bg-cream px-4 py-2.5 text-sm text-ink placeholder:text-ink-soft/60 transition-colors focus:outline-none focus:border-ink focus:shadow-print-sm"
             />
           </div>
 
@@ -107,7 +105,7 @@ export function NewCourseForm() {
             hint="Use a high-quality image (16:9 aspect ratio recommended)"
           />
 
-          <div className="flex justify-end gap-3 pt-4 border-t border-gray-200 dark:border-slate-700">
+          <div className="flex justify-end gap-3 pt-4 border-t-2 border-line">
             <Button
               type="button"
               variant="secondary"
@@ -115,11 +113,7 @@ export function NewCourseForm() {
             >
               Cancel
             </Button>
-            <Button
-              type="submit"
-              loading={isPending}
-              className="shadow-lg shadow-indigo-500/30"
-            >
+            <Button type="submit" loading={isPending}>
               Create course
             </Button>
           </div>

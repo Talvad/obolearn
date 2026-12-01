@@ -1,0 +1,116 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e4]:
+      - link "Ob OboLearn" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - generic [ref=e6]: Ob
+        - generic [ref=e7]: OboLearn
+      - navigation "Main" [ref=e8]:
+        - link "Browse" [ref=e9] [cursor=pointer]:
+          - /url: /courses
+        - link "Admin" [ref=e10] [cursor=pointer]:
+          - /url: /admin
+      - generic [ref=e12]:
+        - link "Sign in" [ref=e13] [cursor=pointer]:
+          - /url: /auth/login
+        - link "Get started" [ref=e14] [cursor=pointer]:
+          - /url: /auth/register
+  - main [ref=e15]:
+    - generic [ref=e17]:
+      - generic [ref=e18]: New courses added weekly
+      - heading "Learn at your own pace. For free." [level=1] [ref=e19]: Learn at your own pace.For free.
+      - paragraph [ref=e20]: Master new skills with our comprehensive video courses. Track your progress, earn certificates, and advance your career — all for free.
+      - generic [ref=e21]:
+        - link "Browse courses" [ref=e22] [cursor=pointer]:
+          - /url: /courses
+        - link "Create account" [ref=e23] [cursor=pointer]:
+          - /url: /auth/register
+    - generic [ref=e26]:
+      - generic [ref=e27]:
+        - generic [ref=e28]: 50+
+        - generic [ref=e29]: Courses
+      - generic [ref=e30]:
+        - generic [ref=e31]: 10k+
+        - generic [ref=e32]: Learners
+      - generic [ref=e33]:
+        - generic [ref=e34]: 100%
+        - generic [ref=e35]: Free
+      - generic [ref=e36]:
+        - generic [ref=e37]: 24/7
+        - generic [ref=e38]: Access
+    - generic [ref=e41]:
+      - generic [ref=e42]:
+        - paragraph [ref=e43]: From the catalog
+        - heading "Featured courses" [level=2] [ref=e44]
+        - paragraph [ref=e45]: Explore our most popular courses across different topics
+      - link "My First Example Course Description about what learners will take away from this course. Subash 2 lessons Free" [ref=e48] [cursor=pointer]:
+        - /url: /courses/ae7536e4-3904-40dc-bdeb-49b1a81348b3
+        - generic [aria-hidden] [ref=e52]: M
+        - generic [ref=e53]:
+          - heading "My First Example Course" [level=2] [ref=e56]
+          - paragraph [ref=e57]: Description about what learners will take away from this course.
+          - generic [ref=e58]:
+            - generic [ref=e59]:
+              - generic [aria-hidden] [ref=e60]: S
+              - generic [ref=e61]: Subash
+            - generic [ref=e62]:
+              - generic [ref=e63]: 2 lessons
+              - generic [ref=e64]: Free
+    - generic [ref=e66]:
+      - heading "Ready to start learning?" [level=2] [ref=e67]
+      - paragraph [ref=e68]: Join thousands of learners today. All courses are free to start.
+      - generic [ref=e69]:
+        - link "Create free account" [ref=e70] [cursor=pointer]:
+          - /url: /auth/register
+        - link "View all courses" [ref=e71] [cursor=pointer]:
+          - /url: /courses
+  - contentinfo [ref=e72]:
+    - generic [ref=e73]:
+      - generic [ref=e74]:
+        - generic [ref=e75]:
+          - heading "OboLearn" [level=3] [ref=e76]
+          - list [ref=e77]:
+            - listitem [ref=e78]:
+              - link "Courses" [ref=e79] [cursor=pointer]:
+                - /url: /courses
+            - listitem [ref=e80]:
+              - link "About" [ref=e81] [cursor=pointer]:
+                - /url: /about
+            - listitem [ref=e82]:
+              - link "Contact" [ref=e83] [cursor=pointer]:
+                - /url: /contact
+        - generic [ref=e84]:
+          - heading "Resources" [level=3] [ref=e85]
+          - list [ref=e86]:
+            - listitem [ref=e87]:
+              - link "Blog" [ref=e88] [cursor=pointer]:
+                - /url: /blog
+            - listitem [ref=e89]:
+              - link "FAQ" [ref=e90] [cursor=pointer]:
+                - /url: /faq
+            - listitem [ref=e91]:
+              - link "Help Center" [ref=e92] [cursor=pointer]:
+                - /url: /help
+        - generic [ref=e93]:
+          - heading "Company" [level=3] [ref=e94]
+          - list [ref=e95]:
+            - listitem [ref=e96]:
+              - link "Careers" [ref=e97] [cursor=pointer]:
+                - /url: /careers
+            - listitem [ref=e98]:
+              - link "Privacy" [ref=e99] [cursor=pointer]:
+                - /url: /privacy
+            - listitem [ref=e100]:
+              - link "Terms" [ref=e101] [cursor=pointer]:
+                - /url: /terms
+        - generic [ref=e102]:
+          - heading "Connect" [level=3] [ref=e103]
+          - generic [ref=e104]:
+            - link "Facebook" [ref=e105] [cursor=pointer]:
+              - /url: "#"
+            - link "Twitter" [ref=e109] [cursor=pointer]:
+              - /url: "#"
+            - link "LinkedIn" [ref=e113] [cursor=pointer]:
+              - /url: "#"
+      - generic [ref=e117]: © 2025 OboLearn. All rights reserved.
+  - button "Open Next.js Dev Tools" [ref=e123] [cursor=pointer]

@@ -1,25 +1,181 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #111827;
+/*
+ * OboLearn — "Letterpress Academy" design system.
+ *
+ * A committed light, paper-and-ink aesthetic: warm cream grounds,
+ * deep forest primary, terracotta accents, 2px ink borders, and
+ * hard offset "print" shadows. Typography pairs Fraunces (display)
+ * with Instrument Sans (body).
+ */
+
+@theme {
+  --color-paper: #f4eee1;
+  --color-paper-soft: #faf6ec;
+  --color-paper-deep: #ece3cf;
+  --color-cream: #fffcf3;
+  --color-ink: #22201a;
+  --color-ink-soft: #6b675c;
+  --color-line: #d6cdb8;
+  --color-forest: #20503e;
+  --color-forest-deep: #16382b;
+  --color-terracotta: #c14e26;
+  --color-gold: #a8842c;
+
+  --font-display: var(--font-fraunces), "Georgia", serif;
+  --font-body: var(--font-instrument-sans), "Helvetica Neue", sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0f172a;
-    --foreground: #f1f5f9;
-  }
+:root {
+  color-scheme: light;
+  --background: var(--color-paper);
+  --foreground: var(--color-ink);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: var(--font-geist-sans, system-ui, sans-serif);
+  font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
 }
 
-/* Progress bar animation */
+::selection {
+  background: var(--color-terracotta);
+  color: var(--color-cream);
+}
+
+/* ---------- Type helpers ---------- */
+
+.overline {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* ---------- Print shadows (hard offset, letterpress) ---------- */
+
+.shadow-print {
+  box-shadow: 4px 4px 0 0 var(--color-ink);
+}
+.shadow-print-sm {
+  box-shadow: 2px 2px 0 0 var(--color-ink);
+}
+.shadow-print-forest {
+  box-shadow: 4px 4px 0 0 var(--color-forest-deep);
+}
+.shadow-print-terracotta {
+  box-shadow: 4px 4px 0 0 var(--color-terracotta);
+}
+
+/* ---------- Paper grain overlay ---------- */
+
+.grain {
+  position: relative;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.5;
+  background-image: url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIj48ZmlsdGVyIGlkPSJuIj48ZmVUdXJidWxlbmNlIHR5cGU9ImZyYWN0YWxOb2lzZSIgYmFzZUZyZXF1ZW5jeT0iMC45IiBudW1PYXRhdmVzPSIyIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PGZlQ29sb3JNYXRyaXggdHlwZT0ic2F0dXJhdGUiIHZhbHVlcz0iMCIvPjwvZmlsdGVyPjxyZWN0IHdpZHRoPSIxNjAiIGhlaWdodD0iMTYwIiBmaWx0ZXI9InVuLiRuIiBvcGFjaXR5PSIwLjA2Ii8+PC9zdmc+");
+  background-size: 160px 160px;
+}
+
+/* ---------- Diagonal hatch texture (for feature bands) ---------- */
+
+.hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 10px,
+    rgba(34, 32, 26, 0.05) 10px,
+    rgba(34, 32, 26, 0.05) 11px
+  );
+}
+
+/* ---------- Staggered page-load reveal ---------- */
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.reveal {
+  opacity: 0;
+  animation: rise-in 0.55s cubic-bezier(0.22, 0.8, 0.32, 1) forwards;
+}
+
+.stagger > * {
+  opacity: 0;
+  animation: rise-in 0.55s cubic-bezier(0.22, 0.8, 0.32, 1) forwards;
+}
+.stagger > *:nth-child(1) {
+  animation-delay: 0.05s;
+}
+.stagger > *:nth-child(2) {
+  animation-delay: 0.13s;
+}
+.stagger > *:nth-child(3) {
+  animation-delay: 0.21s;
+}
+.stagger > *:nth-child(4) {
+  animation-delay: 0.29s;
+}
+.stagger > *:nth-child(5) {
+  animation-delay: 0.37s;
+}
+.stagger > *:nth-child(6) {
+  animation-delay: 0.45s;
+}
+.stagger > *:nth-child(n + 7) {
+  animation-delay: 0.53s;
+}
+
+/* ---------- Button press mechanics ---------- */
+
+.press {
+  transition:
+    transform 150ms ease,
+    box-shadow 150ms ease,
+    background-color 150ms ease;
+}
+.press:hover {
+  transform: translate(-2px, -2px);
+}
+.press:active {
+  transform: translate(1px, 1px);
+  box-shadow: 1px 1px 0 0 var(--color-ink);
+}
+
+/* ---------- Progress fill: letterpress stripes ---------- */
+
+.progress-fill {
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--color-forest),
+    var(--color-forest) 6px,
+    var(--color-forest-deep) 6px,
+    var(--color-forest-deep) 8px
+  );
+}
+
+.progress-bar {
+  transition: width 0.4s ease-in-out;
+}
+
 @keyframes progress-pulse {
   0%,
   100% {
@@ -30,6 +186,21 @@ body {
   }
 }
 
-.progress-bar {
-  transition: width 0.4s ease-in-out;
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .stagger > * {
+    animation: none;
+    opacity: 1;
+  }
+  .press:hover {
+    transform: none;
+  }
+  .press:active {
+    transform: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }

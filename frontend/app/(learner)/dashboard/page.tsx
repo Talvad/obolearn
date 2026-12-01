@@ -15,7 +15,7 @@ import {
 import { ProgressBar } from "@/components/ui/ProgressBar";
 import { Badge } from "@/components/ui/Badge";
 import { Card } from "@/components/ui/Card";
-import { Course, CourseProgress } from "@/types";
+import { Course, CourseProgress, Lesson } from "@/types";
 
 export const metadata = {
   title: "Dashboard — OboLearn",
@@ -23,10 +23,12 @@ export const metadata = {
 
 export default function DashboardPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
-      <Suspense fallback={<DashboardSkeleton />}>
-        <DashboardContent />
-      </Suspense>
+    <div className="grain min-h-screen bg-paper">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
+        <Suspense fallback={<DashboardSkeleton />}>
+          <DashboardContent />
+        </Suspense>
+      </div>
     </div>
   );
 }
@@ -37,13 +39,15 @@ async function DashboardContent() {
 
   return (
     <>
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+      <div className="mb-10">
+        <p className="overline text-terracotta mb-3">Your studies</p>
+        <h1 className="font-display text-4xl font-semibold text-ink tracking-tight">
           Welcome back{user.name ? `, ${user.name}` : ""}
         </h1>
-        <p className="text-gray-600 dark:text-slate-400 mt-1">
-          Pick up where you left off. You're making great progress!
+        <p className="text-ink-soft mt-2">
+          Pick up where you left off. You&apos;re making great progress!
         </p>
+        <div className="mt-6 h-[3px] w-16 bg-terracotta" aria-hidden="true" />
       </div>
       <EnrolledCourses />
     </>
@@ -59,19 +63,21 @@ async function EnrolledCourses() {
   if (enrollments.length === 0) {
     return (
       <Card padding="lg" className="text-center">
-        <div className="mx-auto h-24 w-24 rounded-full bg-indigo-100 dark:bg-indigo-900/30 flex items-center justify-center mb-6">
-          <span className="text-5xl">🎓</span>
+        <div className="mx-auto h-24 w-24 rounded-full border-2 border-ink bg-paper-soft flex items-center justify-center mb-6 shadow-print-sm">
+          <span className="text-5xl" aria-hidden="true">
+            🎓
+          </span>
         </div>
-        <h2 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
+        <h2 className="font-display text-2xl font-semibold text-ink mb-2">
           No courses yet
         </h2>
-        <p className="text-gray-600 dark:text-slate-400 max-w-md mx-auto mb-6">
+        <p className="text-ink-soft max-w-md mx-auto mb-6">
           Start your learning journey today. Browse our catalog and enroll in
           courses.
         </p>
         <Link
           href="/courses"
-          className="inline-flex items-center justify-center rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-6 py-3 text-white font-semibold hover:from-indigo-700 hover:to-purple-700 transition-all shadow-lg shadow-indigo-500/30"
+          className="press inline-flex items-center justify-center rounded-[2px] border-2 border-ink bg-forest px-6 py-3 text-cream font-semibold shadow-print-sm hover:shadow-print transition-all"
         >
           Browse courses
         </Link>
@@ -97,14 +103,14 @@ async function EnrolledCourses() {
         (
           r as PromiseFulfilledResult<{
             course: Course;
-            lessons: any[];
+            lessons: Lesson[];
             progress: CourseProgress | null;
           }>
         ).value,
     );
 
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="stagger grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {resolved.map(({ course, lessons, progress }) => {
         const percent =
           progress && progress.totalLessons > 0
@@ -115,22 +121,22 @@ async function EnrolledCourses() {
           progress?.lessons.filter((l) => l.completed).map((l) => l.lessonId),
         );
         const nextLesson =
-          lessons.find((l: any) => !completedIds.has(l.lessonId)) ?? lessons[0];
+          lessons.find((l) => !completedIds.has(l.lessonId)) ?? lessons[0];
 
         return (
           <Card
             key={course.courseId}
             variant="default"
             padding="none"
-            className="flex flex-col"
+            className="flex flex-col shadow-print-sm hover:shadow-print hover:-translate-y-1 transition-all duration-200"
           >
             <div className="p-6 flex-1 space-y-4">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex-1 min-w-0">
-                  <h2 className="font-bold text-gray-900 dark:text-white leading-snug line-clamp-2">
+                  <h2 className="font-display font-semibold text-xl text-ink leading-snug line-clamp-2">
                     {course.title}
                   </h2>
-                  <p className="text-sm text-gray-500 dark:text-slate-400 mt-1">
+                  <p className="text-sm text-ink-soft mt-1">
                     {course.instructorName}
                   </p>
                 </div>
@@ -142,6 +148,7 @@ async function EnrolledCourses() {
                         className="h-4 w-4"
                         fill="currentColor"
                         viewBox="0 0 20 20"
+                        aria-hidden="true"
                       >
                         <path
                           fillRule="evenodd"
@@ -163,7 +170,7 @@ async function EnrolledCourses() {
               />
 
               {progress && (
-                <div className="flex items-center justify-between text-xs text-gray-500 dark:text-slate-400">
+                <div className="flex items-center justify-between text-xs text-ink-soft">
                   <span>
                     {progress.completedLessons} of {progress.totalLessons}{" "}
                     lessons
@@ -173,11 +180,11 @@ async function EnrolledCourses() {
               )}
             </div>
 
-            <div className="px-6 pb-6 pt-2 border-t border-gray-100 dark:border-slate-700">
+            <div className="px-6 pb-6 pt-2 border-t-2 border-line">
               {nextLesson ? (
                 <Link
                   href={`/courses/${course.courseId}/lessons/${nextLesson.lessonId}`}
-                  className="block w-full text-center rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 px-4 py-3 text-sm font-semibold text-white hover:from-indigo-700 hover:to-purple-700 transition-all shadow-lg shadow-indigo-500/20"
+                  className="press block w-full text-center rounded-[2px] border-2 border-ink bg-forest px-4 py-3 text-sm font-semibold text-cream shadow-print-sm hover:shadow-print transition-all"
                 >
                   {progress?.courseCompleted
                     ? "Review course"
@@ -186,7 +193,7 @@ async function EnrolledCourses() {
               ) : (
                 <Link
                   href={`/courses/${course.courseId}`}
-                  className="block w-full text-center rounded-xl border border-gray-300 dark:border-slate-600 px-4 py-3 text-sm font-medium text-gray-700 dark:text-slate-300 hover:bg-gray-50 dark:hover:bg-slate-800 transition-colors"
+                  className="press block w-full text-center rounded-[2px] border-2 border-ink bg-cream px-4 py-3 text-sm font-semibold text-ink shadow-print-sm hover:shadow-print transition-all"
                 >
                   View course details
                 </Link>
@@ -203,8 +210,8 @@ function DashboardSkeleton() {
   return (
     <div className="space-y-8">
       <div className="space-y-2">
-        <div className="h-10 bg-gray-200 dark:bg-slate-700 rounded w-64 animate-pulse" />
-        <div className="h-4 bg-gray-200 dark:bg-slate-700 rounded w-48 animate-pulse" />
+        <div className="h-10 bg-line/60 rounded w-64 animate-pulse" />
+        <div className="h-4 bg-line/60 rounded w-48 animate-pulse" />
       </div>
       <div
         className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3"
@@ -213,12 +220,12 @@ function DashboardSkeleton() {
         {[1, 2, 3].map((i) => (
           <div
             key={i}
-            className="rounded-2xl border border-gray-200 dark:border-slate-700 p-6 animate-pulse space-y-4"
+            className="rounded-[4px] border-2 border-line bg-cream p-6 animate-pulse space-y-4"
           >
-            <div className="h-6 bg-gray-200 dark:bg-slate-700 rounded w-3/4" />
-            <div className="h-4 bg-gray-200 dark:bg-slate-700 rounded w-1/2" />
-            <div className="h-2 bg-gray-200 dark:bg-slate-700 rounded" />
-            <div className="h-10 bg-gray-200 dark:bg-slate-700 rounded-lg mt-4" />
+            <div className="h-6 bg-line/60 rounded w-3/4" />
+            <div className="h-4 bg-line/60 rounded w-1/2" />
+            <div className="h-2 bg-line/60 rounded" />
+            <div className="h-10 bg-line/60 rounded-[2px] mt-4" />
           </div>
         ))}
       </div>

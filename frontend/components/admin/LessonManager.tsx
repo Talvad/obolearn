@@ -118,9 +118,9 @@ export function LessonManager({
   return (
     <section className="space-y-4">
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-bold text-gray-900 dark:text-white">
+        <h2 className="font-display text-2xl font-semibold text-ink">
           Lessons{" "}
-          <span className="text-sm font-normal text-gray-500 dark:text-slate-400 ml-2">
+          <span className="text-sm font-normal text-ink-soft ml-2">
             ({lessons.length})
           </span>
         </h2>
@@ -131,7 +131,7 @@ export function LessonManager({
 
       {/* New lesson form */}
       {showForm && (
-        <div className="rounded-2xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50 dark:bg-indigo-900/20 p-6 space-y-4">
+        <div className="rounded-[4px] border-2 border-ink bg-paper-soft p-6 space-y-4">
           <Input
             id="lesson-title"
             label="Lesson title"
@@ -141,10 +141,7 @@ export function LessonManager({
             placeholder="e.g. Variables and Types"
           />
           <div className="flex flex-col gap-1.5">
-            <label
-              htmlFor="lesson-desc"
-              className="text-sm font-semibold text-gray-700 dark:text-slate-300"
-            >
+            <label htmlFor="lesson-desc" className="overline text-ink-soft">
               Description (optional)
             </label>
             <textarea
@@ -152,7 +149,7 @@ export function LessonManager({
               value={newDescription}
               onChange={(e) => setNewDescription(e.target.value)}
               rows={2}
-              className="block w-full rounded-xl border border-gray-300 dark:border-slate-600 dark:bg-slate-800 dark:text-white px-4 py-2.5 text-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent"
+              className="block w-full rounded-[2px] border-2 border-line bg-cream px-4 py-2.5 text-sm text-ink transition-colors focus:outline-none focus:border-ink focus:shadow-print-sm"
             />
           </div>
           <div className="flex justify-end gap-3">
@@ -179,10 +176,12 @@ export function LessonManager({
       {/* Lesson list */}
       {lessons.length === 0 ? (
         <div className="text-center py-12">
-          <div className="mx-auto h-16 w-16 rounded-full bg-gray-100 dark:bg-slate-700 flex items-center justify-center mb-4">
-            <span className="text-3xl">🎬</span>
+          <div className="mx-auto h-16 w-16 rounded-full border-2 border-ink bg-paper-soft flex items-center justify-center mb-4">
+            <span className="text-3xl" aria-hidden="true">
+              🎬
+            </span>
           </div>
-          <p className="text-gray-600 dark:text-slate-400">
+          <p className="text-ink-soft">
             No lessons yet. Add your first lesson above.
           </p>
         </div>
@@ -193,17 +192,15 @@ export function LessonManager({
             return (
               <li
                 key={lesson.lessonId}
-                className="flex flex-col sm:flex-row items-start sm:items-center gap-4 rounded-xl border border-gray-200 dark:border-slate-700 bg-white dark:bg-slate-800 p-5 transition-colors hover:border-indigo-200 dark:hover:border-indigo-800"
+                className="flex flex-col sm:flex-row items-start sm:items-center gap-4 rounded-[4px] border-2 border-line bg-cream p-5 transition-colors hover:border-ink"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-indigo-100 dark:bg-indigo-900/30 text-sm font-bold text-indigo-700 dark:text-indigo-300">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[2px] border-2 border-ink bg-paper-soft font-display text-sm font-bold text-ink">
                   {index + 1}
                 </span>
 
                 <div className="flex-1 min-w-0 space-y-2">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <p className="font-semibold text-gray-900 dark:text-white">
-                      {lesson.title}
-                    </p>
+                    <p className="font-semibold text-ink">{lesson.title}</p>
                     {lesson.videoKey ? (
                       <Badge color="green" size="sm">
                         Video
@@ -223,19 +220,19 @@ export function LessonManager({
                   {/* Upload section */}
                   {upload?.status === "uploading" ? (
                     <div className="space-y-1.5">
-                      <div className="flex justify-between text-xs text-gray-500 dark:text-slate-400">
+                      <div className="flex justify-between text-xs text-ink-soft">
                         <span>Uploading…</span>
                         <span>{upload.progress}%</span>
                       </div>
-                      <div className="w-full bg-gray-200 dark:bg-slate-700 rounded-full h-2">
+                      <div className="w-full bg-ink/10 rounded-[1px] h-2 border border-ink/20 overflow-hidden">
                         <div
-                          className="bg-gradient-to-r from-indigo-500 to-purple-600 h-2 rounded-full transition-all duration-150"
+                          className="progress-fill h-2 transition-all duration-150"
                           style={{ width: `${upload.progress}%` }}
                         />
                       </div>
                     </div>
                   ) : upload?.status === "done" ? (
-                    <p className="text-xs text-green-600 dark:text-green-400 flex items-center gap-1">
+                    <p className="text-xs text-forest font-semibold flex items-center gap-1">
                       <svg
                         className="h-3 w-3"
                         fill="currentColor"
@@ -250,7 +247,7 @@ export function LessonManager({
                       Upload complete
                     </p>
                   ) : upload?.status === "error" ? (
-                    <p className="text-xs text-red-600 dark:text-red-400">
+                    <p className="text-xs text-terracotta font-semibold">
                       Upload failed. Try again.
                     </p>
                   ) : null}

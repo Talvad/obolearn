@@ -43,29 +43,31 @@ export function LoginForm() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-gray-50 dark:bg-slate-900 px-4 py-12">
-      <div className="w-full max-w-md">
+    <div className="grain flex min-h-screen items-center justify-center bg-paper px-4 py-12">
+      <div className="reveal w-full max-w-md">
         <div className="text-center mb-8">
           <Link
             href="/"
-            className="flex items-center justify-center gap-2 text-3xl font-bold text-indigo-600 dark:text-indigo-400 mb-2"
+            className="inline-flex items-center justify-center gap-3 mb-4 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracotta"
           >
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 text-white text-sm font-bold">
+            <span className="flex h-11 w-11 items-center justify-center rounded-[2px] border-2 border-ink bg-forest font-display text-base font-bold text-cream shadow-print-sm">
               Ob
-            </div>
-            <span>OboLearn</span>
+            </span>
+            <span className="font-display text-2xl font-semibold tracking-tight text-ink">
+              Obo<span className="italic text-terracotta">Learn</span>
+            </span>
           </Link>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">
+          <h1 className="font-display text-3xl font-semibold text-ink">
             Welcome back
           </h1>
-          <p className="mt-2 text-sm text-gray-600 dark:text-slate-400">
+          <p className="mt-2 text-sm text-ink-soft">
             Sign in to continue learning
           </p>
         </div>
 
         {error && <Alert type="error" message={error} className="mb-6" />}
 
-        <div className="bg-white dark:bg-slate-800 rounded-2xl shadow-xl shadow-indigo-500/10 border border-gray-200 dark:border-slate-700 p-8">
+        <div className="rounded-[4px] border-2 border-ink bg-cream p-8 shadow-print">
           <form onSubmit={handleSubmit} className="space-y-5">
             <Input
               id="email"
@@ -89,31 +91,29 @@ export function LoginForm() {
               autoComplete="current-password"
             />
 
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-end">
               <Link
                 href="/auth/forgot-password"
-                className="text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300"
+                className="text-sm font-semibold text-terracotta underline-offset-4 hover:underline"
               >
                 Forgot password?
               </Link>
             </div>
 
-            <Button
-              type="submit"
-              className="w-full shadow-lg shadow-indigo-500/30"
-              loading={isPending}
-            >
+            <Button type="submit" className="w-full" loading={isPending}>
               Sign in
             </Button>
 
-            <p className="text-center text-sm text-gray-600 dark:text-slate-400 mt-6">
-              Don&apos;t have an account?{" "}
-              <Link
-                href="/auth/register"
-                className="font-semibold text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300"
-              >
-                Create one
-              </Link>
+            <p className="text-center text-sm text-ink-soft pt-2 border-t-2 border-line">
+              <span className="block mt-4">
+                Don&apos;t have an account?{" "}
+                <Link
+                  href="/auth/register"
+                  className="font-semibold text-forest underline-offset-4 hover:underline"
+                >
+                  Create one
+                </Link>
+              </span>
             </p>
           </form>
         </div>
