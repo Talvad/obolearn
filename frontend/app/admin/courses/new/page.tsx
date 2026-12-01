@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { AdminAuthGuard } from "@/components/auth/AdminAuthGuard";
 import { NewCourseForm } from "@/components/admin/NewCourseForm";
+import { Header } from "@/components/ui/Header";
 
 export const metadata = { title: "New course — OboLearn Admin" };
 

@@ -8,6 +8,8 @@
 import { Suspense } from "react";
 import { listPublicCourses } from "@/lib/api/client";
 import { CourseCard } from "@/components/course/CourseCard";
+import { Header } from "@/components/ui/Header";
+import { Section } from "@/components/ui/Section";
 
 // Cache the course list; invalidated by revalidateTag('courses', 'max')
 async function getCourses() {
@@ -15,28 +17,42 @@ async function getCourses() {
   return listPublicCourses({ tags: ["public-courses"] });
 }
 
+function HeaderFallback() {
+  return (
+    <header className="sticky top-0 z-40 border-b border-gray-200 dark:border-slate-700 bg-white/80 dark:bg-slate-900/80 backdrop-blur">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex h-16 items-center justify-between">
+          <span className="text-xl font-bold text-indigo-600">OboLearn</span>
+        </div>
+      </div>
+    </header>
+  );
+}
+
 export const metadata = {
   title: "Browse Courses — OboLearn",
-  description: "Explore our library of free video courses.",
+  description: "Explore our growing library of free video courses.",
 };
 
 export default async function CoursesPage() {
   return (
-    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12">
-      {/* Static header */}
-      <div className="mb-10">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
-          Browse Courses
-        </h1>
-        <p className="mt-2 text-gray-600 dark:text-slate-400">
-          Explore our growing library of free video courses.
-        </p>
-      </div>
-
-      {/* Course grid — cached */}
-      <Suspense fallback={<CoursesGridSkeleton />}>
-        <CoursesGrid />
+    <div className="min-h-screen bg-gray-50 dark:bg-slate-900">
+      <Suspense fallback={<HeaderFallback />}>
+        <Header />
       </Suspense>
+      <main>
+        <Section
+          title="Browse Courses"
+          subtitle="Explore our growing library of free video courses"
+        >
+          <Suspense fallback={<CoursesGridFallback />}>
+            <CoursesGrid />
+          </Suspense>
+        </Section>
+      </main>
+      <footer className="border-t border-gray-200 dark:border-slate-700 py-8 text-center text-sm text-gray-500">
+        © 2025 OboLearn. All rights reserved.
+      </footer>
     </div>
   );
 }
@@ -46,14 +62,8 @@ async function CoursesGrid() {
 
   if (courses.length === 0) {
     return (
-      <div className="text-center py-24">
-        <p className="text-6xl mb-4">📚</p>
-        <h2 className="text-xl font-semibold text-gray-700 dark:text-slate-300">
-          No courses yet
-        </h2>
-        <p className="text-gray-500 mt-2">
-          Check back soon — courses are being added.
-        </p>
+      <div className="rounded-2xl border border-dashed border-gray-300 dark:border-slate-700 p-16 text-center text-gray-500 bg-white dark:bg-slate-800">
+        <p className="text-lg">Courses coming soon.</p>
       </div>
     );
   }
@@ -67,7 +77,7 @@ async function CoursesGrid() {
   );
 }
 
-function CoursesGridSkeleton() {
+function CoursesGridFallback() {
   return (
     <div
       className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
