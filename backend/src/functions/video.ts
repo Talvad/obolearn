@@ -29,7 +29,7 @@ const CLOUDFRONT_DOMAIN = process.env.CLOUDFRONT_DOMAIN!;
 const CLOUDFRONT_KEY_PAIR_ID = process.env.CLOUDFRONT_KEY_PAIR_ID!;
 const CLOUDFRONT_PRIVATE_KEY_SSM_PATH =
   process.env.CLOUDFRONT_PRIVATE_KEY_SSM_PATH!;
-const SIGNED_URL_TTL_SECONDS = 900; // 15 minutes
+const SIGNED_URL_TTL_SECONDS = 300; // 5 minutes
 
 /** Cache the private key between warm invocations. */
 let cachedPrivateKey: string | undefined;
