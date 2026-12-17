@@ -11,12 +11,13 @@ export const Card = forwardRef<HTMLDivElement, CardProps>(
     { variant = "default", padding = "md", className = "", children, ...props },
     ref,
   ) => {
-    const baseClasses = "rounded-xl border border-border bg-bg-primary";
+    const baseClasses = "rounded-[2px] border border-border bg-bg-primary";
 
     const variantClasses = {
-      default: "shadow-sm",
-      elevated: "shadow-md hover:shadow-lg transition-shadow duration-200",
-      outline: "bg-transparent border-2 border-border",
+      default: "shadow-sharp-muted",
+      elevated:
+        "border-border-strong shadow-sharp-sm hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-sharp transition-all duration-150",
+      outline: "bg-transparent border border-border-strong",
     };
 
     const paddingClasses = {

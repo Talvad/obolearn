@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
+import { ArrowRight, Check, Play } from "lucide-react";
 import { listPublicCourses } from "@/lib/api/client";
 import { CourseCard } from "@/components/course/CourseCard";
 import Header from "@/components/ui/Header";
@@ -7,8 +8,11 @@ import { Section } from "@/components/ui/Section";
 
 function HeaderFallback() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-bg-primary/80 backdrop-blur-md">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex h-16 items-center">
+    <header className="sticky top-0 z-40 border-b border-border bg-bg-primary/95 backdrop-blur-sm">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex h-16 items-center gap-3">
+        <span className="flex h-9 w-9 items-center justify-center rounded-[2px] border border-border-strong bg-text-primary font-mono text-xs font-bold text-bg-primary">
+          OB
+        </span>
         <span className="font-heading text-xl font-semibold text-text-primary">
           Obo<span className="italic text-primary">Learn</span>
         </span>
@@ -30,58 +34,138 @@ export default async function HomePage() {
         <Header />
       </Suspense>
       <main>
-        {/* Hero */}
-        <section className="relative overflow-hidden border-b border-border bg-bg-primary py-20 px-4">
-          <div className="mx-auto max-w-5xl text-left md:text-center space-y-8 relative z-10">
-            <div className="inline-flex items-center gap-2 rounded-lg border border-primary/20 bg-primary-light px-4 py-2 text-primary text-xs font-semibold uppercase tracking-widest shadow-sm">
-              New courses added weekly
-            </div>
-            <h1
-              className="font-heading text-4xl md:text-5xl lg:text-6xl font-semibold text-text-primary leading-[1.1] tracking-tight"
-            >
-              Learn at your own pace.
-              <br />
-              <span className="italic text-primary">For free.</span>
-            </h1>
-            <p
-              className="text-lg md:text-xl text-text-secondary max-w-2xl md:mx-auto leading-relaxed"
-            >
-              Master new skills with our comprehensive video courses. Track your
-              progress, earn certificates, and advance your career — all for
-              free.
-            </p>
-            <div className="flex items-center justify-start md:justify-center gap-4 flex-wrap">
-              <Link
-                href="/courses"
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-bg-primary px-8 py-3 text-text-primary font-semibold text-lg shadow-sm hover:bg-bg-tertiary transition-colors"
-              >
-                Browse courses
-              </Link>
-              <Link
-                href="/auth/register"
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-primary bg-primary px-8 py-3 text-white font-semibold text-lg hover:bg-primary-hover transition-colors"
-              >
-                Create account
-              </Link>
+        {/* Hero — Asymmetric Architectural Layout */}
+        <section className="relative overflow-hidden border-b border-border bg-bg-primary bg-arch-grid py-16 md:py-24 px-4">
+          <div className="mx-auto max-w-7xl sm:px-2 lg:px-4">
+            <div className="grid items-center gap-12 lg:grid-cols-12">
+              <div className="lg:col-span-7 space-y-7">
+                <div className="inline-flex items-center gap-2.5 rounded-[2px] border border-border-strong bg-bg-primary px-3 py-1.5 font-mono text-[11px] font-semibold uppercase tracking-widest text-text-primary shadow-sharp-sm">
+                  <span className="h-2 w-2 bg-primary" aria-hidden="true" />
+                  Open-access curriculum · Updated weekly
+                </div>
+
+                <h1 className="font-heading text-4xl sm:text-5xl lg:text-6xl font-semibold text-text-primary leading-[1.06] tracking-tight">
+                  Master modern skills,
+                  <br />
+                  <span className="italic text-primary">at your own pace.</span>
+                </h1>
+
+                <p className="text-base sm:text-lg text-text-secondary max-w-xl leading-relaxed">
+                  Focused video lessons, structured syllabi, and automatic
+                  progress tracking across every device. Zero paywalls, zero
+                  clutter.
+                </p>
+
+                <div className="flex items-center gap-3.5 flex-wrap pt-1">
+                  <Link
+                    href="/courses"
+                    className="inline-flex items-center justify-center gap-2.5 rounded-[2px] border border-border-strong bg-primary px-7 py-3.5 text-white font-semibold text-base shadow-sharp-sm hover:bg-primary-hover hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-sharp transition-all duration-150"
+                  >
+                    Browse courses
+                    <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                  </Link>
+                  <Link
+                    href="/auth/register"
+                    className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-border-strong bg-bg-primary px-7 py-3.5 text-text-primary font-semibold text-base hover:bg-bg-tertiary transition-colors"
+                  >
+                    Create free account
+                  </Link>
+                </div>
+              </div>
+
+              {/* Architectural Syllabus Preview Card */}
+              <div className="lg:col-span-5">
+                <div className="rounded-[2px] border border-border-strong bg-bg-primary shadow-sharp overflow-hidden">
+                  <div className="flex items-center justify-between border-b border-border bg-bg-tertiary px-4 py-3">
+                    <span className="font-mono text-[11px] font-semibold uppercase tracking-widest text-text-secondary">
+                      Study Workspace · Preview
+                    </span>
+                    <span className="font-mono text-[11px] font-semibold text-success">
+                      75% COMPLETE
+                    </span>
+                  </div>
+
+                  <div className="p-5 space-y-4">
+                    <div className="flex items-center justify-between gap-4 border border-border bg-bg-secondary p-3.5">
+                      <div className="min-w-0">
+                        <p className="font-mono text-[10px] uppercase tracking-widest text-primary">
+                          Module 03 · Active Lesson
+                        </p>
+                        <p className="font-heading text-base font-semibold text-text-primary truncate mt-0.5">
+                          State Machines &amp; Async Patterns
+                        </p>
+                      </div>
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] border border-border-strong bg-primary text-white">
+                        <Play className="h-4 w-4 fill-current" aria-hidden="true" />
+                      </span>
+                    </div>
+
+                    <div className="space-y-2">
+                      {[
+                        { num: "01", title: "Foundations & Core Mental Models", time: "12:40", done: true },
+                        { num: "02", title: "Composing Predictable Interfaces", time: "18:15", done: true },
+                        { num: "03", title: "State Machines & Async Patterns", time: "24:05", active: true },
+                        { num: "04", title: "Production Verification & Ship", time: "15:30", done: false },
+                      ].map((item) => (
+                        <div
+                          key={item.num}
+                          className={`flex items-center justify-between gap-3 px-3 py-2.5 border text-sm ${
+                            item.active
+                              ? "border-border-strong bg-primary-light/60"
+                              : "border-border bg-bg-primary"
+                          }`}
+                        >
+                          <div className="flex items-center gap-3 min-w-0">
+                            <span className="font-mono text-xs font-semibold tabular-nums text-text-muted">
+                              {item.num}
+                            </span>
+                            <span
+                              className={`truncate ${
+                                item.active
+                                  ? "font-semibold text-text-primary"
+                                  : "text-text-secondary"
+                              }`}
+                            >
+                              {item.title}
+                            </span>
+                          </div>
+                          <div className="flex items-center gap-2.5 shrink-0">
+                            <span className="font-mono text-xs tabular-nums text-text-muted">
+                              {item.time}
+                            </span>
+                            {item.done ? (
+                              <span className="flex h-5 w-5 items-center justify-center rounded-[2px] bg-success text-white">
+                                <Check className="h-3 w-3" aria-hidden="true" />
+                              </span>
+                            ) : (
+                              <span className="h-5 w-5 rounded-[2px] border border-border" />
+                            )}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </section>
 
         {/* Stats band */}
-        <section className="border-b border-border bg-bg-tertiary">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
-            <div className="grid grid-cols-2 md:grid-cols-4 divide-y divide-border md:divide-y-0 md:divide-x divide-x-border">
+        <section className="border-b border-border bg-bg-secondary">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="grid grid-cols-2 md:grid-cols-4 divide-y divide-border md:divide-y-0 md:divide-x">
               {[
-                ["50+", "Courses"],
-                ["10k+", "Learners"],
-                ["100%", "Free"],
-                ["24/7", "Access"],
+                ["50+", "Structured courses"],
+                ["10k+", "Active learners"],
+                ["100%", "Free forever"],
+                ["24/7", "Self-paced access"],
               ].map(([value, label]) => (
-                <div key={label} className="text-center py-4 md:py-0">
-                  <div className="text-2xl font-heading font-semibold text-text-primary">
+                <div key={label} className="px-6 py-8 text-left">
+                  <div className="font-mono text-2xl md:text-3xl font-bold tabular-nums text-text-primary">
                     {value}
                   </div>
-                  <div className="overline text-text-muted mt-1">{label}</div>
+                  <div className="overline text-text-muted mt-1.5">{label}</div>
                 </div>
               ))}
             </div>
@@ -94,7 +178,16 @@ export default async function HomePage() {
             <Section
               overline="From the catalog"
               title="Featured courses"
-              subtitle="Explore our most popular courses across different topics"
+              subtitle="Explore our most popular self-paced courses across engineering, design, and systems."
+              action={
+                <Link
+                  href="/courses"
+                  className="inline-flex items-center gap-2 rounded-[2px] border border-border-strong bg-bg-primary px-4 py-2 text-sm font-semibold text-text-primary hover:bg-bg-tertiary transition-colors"
+                >
+                  View all courses
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              }
             >
               <Suspense
                 fallback={
@@ -105,12 +198,12 @@ export default async function HomePage() {
                     {[1, 2, 3, 4].map((i) => (
                       <div
                         key={i}
-                        className="rounded-xl border border-border overflow-hidden animate-pulse"
+                        className="rounded-[2px] border border-border overflow-hidden animate-pulse"
                       >
                         <div className="h-48 bg-bg-tertiary" />
                         <div className="p-5 space-y-3">
-                          <div className="h-4 bg-border rounded w-3/4" />
-                          <div className="h-3 bg-border rounded w-full" />
+                          <div className="h-4 bg-border rounded-[2px] w-3/4" />
+                          <div className="h-3 bg-border rounded-[2px] w-full" />
                         </div>
                       </div>
                     ))}
@@ -124,26 +217,28 @@ export default async function HomePage() {
         </div>
 
         {/* CTA band */}
-        <section className="py-20 px-4 border-t border-border">
-          <div className="mx-auto max-w-4xl text-center space-y-6">
+        <section className="py-20 px-4 border-t border-border bg-bg-secondary">
+          <div className="mx-auto max-w-4xl border border-border-strong bg-bg-primary p-8 md:p-12 shadow-sharp text-center space-y-6">
+            <p className="overline text-primary">Start today</p>
             <h2 className="text-3xl md:text-4xl font-heading font-semibold text-text-primary">
-              Ready to start learning?
+              Ready to build real fluency?
             </h2>
-            <p className="text-lg text-text-secondary max-w-2xl mx-auto">
-              Join thousands of learners today. All courses are free to start.
+            <p className="text-base md:text-lg text-text-secondary max-w-xl mx-auto">
+              Create a free account to track lesson progress, resume right where
+              you left off, and learn without distractions.
             </p>
-            <div className="flex items-center justify-center gap-4 flex-wrap">
+            <div className="flex items-center justify-center gap-4 flex-wrap pt-2">
               <Link
                 href="/auth/register"
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-bg-primary px-6 py-3 text-text-primary font-semibold text-lg shadow-sm hover:bg-bg-tertiary transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-border-strong bg-primary px-7 py-3 text-white font-semibold text-base shadow-sharp-sm hover:bg-primary-hover transition-colors"
               >
                 Create free account
               </Link>
               <Link
                 href="/courses"
-                className="inline-flex items-center justify-center gap-2 rounded-lg border border-primary bg-primary px-6 py-3 text-white font-semibold text-lg hover:bg-primary-hover transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-[2px] border border-border-strong bg-bg-primary px-7 py-3 text-text-primary font-semibold text-base hover:bg-bg-tertiary transition-colors"
               >
-                View all courses
+                Explore catalog
               </Link>
             </div>
           </div>
@@ -151,10 +246,10 @@ export default async function HomePage() {
       </main>
       <footer className="border-t border-border bg-bg-primary py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-10">
             <div>
               <h3 className="overline text-text-primary mb-4">OboLearn</h3>
-              <ul className="space-y-2 text-sm text-text-muted">
+              <ul className="space-y-2 text-sm text-text-secondary">
                 <li>
                   <Link
                     href="/courses"
@@ -183,7 +278,7 @@ export default async function HomePage() {
             </div>
             <div>
               <h3 className="overline text-text-primary mb-4">Resources</h3>
-              <ul className="space-y-2 text-sm text-text-muted">
+              <ul className="space-y-2 text-sm text-text-secondary">
                 <li>
                   <Link
                     href="/blog"
@@ -212,7 +307,7 @@ export default async function HomePage() {
             </div>
             <div>
               <h3 className="overline text-text-primary mb-4">Company</h3>
-              <ul className="space-y-2 text-sm text-text-muted">
+              <ul className="space-y-2 text-sm text-text-secondary">
                 <li>
                   <Link
                     href="/careers"
@@ -248,7 +343,7 @@ export default async function HomePage() {
                 >
                   <span className="sr-only">Facebook</span>
                   <svg
-                    className="h-6 w-6"
+                    className="h-5 w-5"
                     fill="currentColor"
                     viewBox="0 0 24 24"
                     aria-hidden="true"
@@ -262,7 +357,7 @@ export default async function HomePage() {
                 >
                   <span className="sr-only">Twitter</span>
                   <svg
-                    className="h-6 w-6"
+                    className="h-5 w-5"
                     fill="currentColor"
                     viewBox="0 0 24 24"
                     aria-hidden="true"
@@ -276,7 +371,7 @@ export default async function HomePage() {
                 >
                   <span className="sr-only">LinkedIn</span>
                   <svg
-                    className="h-6 w-6"
+                    className="h-5 w-5"
                     fill="currentColor"
                     viewBox="0 0 24 24"
                     aria-hidden="true"
@@ -287,8 +382,8 @@ export default async function HomePage() {
               </div>
             </div>
           </div>
-          <div className="border-t border-border pt-8 text-center text-sm text-text-muted">
-            © 2025 OboLearn. All rights reserved.
+          <div className="border-t border-border pt-8 text-center font-mono text-xs uppercase tracking-wider text-text-muted">
+            © 2026 OboLearn — All rights reserved
           </div>
         </div>
       </footer>
@@ -301,7 +396,7 @@ async function FeaturedCourses() {
 
   if (courses.length === 0) {
     return (
-      <div className="rounded-xl border-2 border-dashed border-border/50 bg-bg-tertiary p-16 text-center text-text-muted">
+      <div className="rounded-[2px] border border-dashed border-border-strong/40 bg-bg-secondary p-16 text-center text-text-muted">
         <p className="font-heading text-xl">Courses coming soon.</p>
       </div>
     );

@@ -84,7 +84,7 @@ export function Alert({
   return (
     <div
       role={type === "error" ? "alert" : "status"}
-      className={`rounded-lg border p-4 ${alertStyles[type]} ${className}`}
+      className={`rounded-[2px] border p-4 ${alertStyles[type]} ${className}`}
     >
       <div className="flex gap-3">
         <div className="flex-shrink-0">{iconByType[type]}</div>

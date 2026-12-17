@@ -123,10 +123,10 @@ async function CourseDetailContent({ params }: PageProps) {
                 {lessons.map((lesson, index) => (
                   <li
                     key={lesson.lessonId}
-                    className="group flex items-start gap-4 rounded-lg border border-border bg-bg-primary p-4 transition-colors hover:border-primary"
+                    className="group flex items-start gap-4 rounded-[2px] border border-border bg-bg-primary p-4 transition-colors hover:border-border-strong"
                   >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-bg-tertiary font-heading text-sm font-bold text-text-primary">
-                      {index + 1}
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[2px] border border-border bg-bg-tertiary font-mono text-xs font-bold tabular-nums text-text-primary">
+                      {String(index + 1).padStart(2, "0")}
                     </div>
                     <div className="flex-1 min-w-0">
                       <p className="font-medium text-text-primary truncate">
@@ -138,7 +138,7 @@ async function CourseDetailContent({ params }: PageProps) {
                         </p>
                       )}
                       {lesson.videoDurationSeconds && (
-                        <p className="text-xs text-text-muted/70 mt-1">
+                        <p className="font-mono text-xs tabular-nums text-text-muted mt-1">
                           {formatDuration(lesson.videoDurationSeconds)}
                         </p>
                       )}
@@ -156,7 +156,7 @@ async function CourseDetailContent({ params }: PageProps) {
 
           {/* Sidebar */}
           <aside className="space-y-6">
-            <div className="sticky top-24 rounded-lg border border-border bg-bg-primary shadow-sm p-6 space-y-5">
+            <div className="sticky top-24 rounded-[2px] border border-border-strong bg-bg-primary shadow-sharp p-6 space-y-5">
               <div>
                 <div className="text-2xl font-heading font-semibold text-text-primary">
                   Free
@@ -174,7 +174,7 @@ async function CourseDetailContent({ params }: PageProps) {
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-3">
                     <span
-                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-border bg-bg-secondary text-text-primary"
+                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-[2px] border border-border bg-bg-secondary text-primary"
                       aria-hidden="true"
                     >
                       <svg
@@ -200,7 +200,7 @@ async function CourseDetailContent({ params }: PageProps) {
                 {/* Dynamic enrollment CTA — cookies() inside nested Suspense */}
                 <Suspense
                   fallback={
-                    <div className="h-12 rounded-md bg-bg-tertiary animate-pulse" />
+                    <div className="h-12 rounded-[2px] bg-bg-tertiary animate-pulse" />
                   }
                 >
                   <EnrollCTA courseId={courseId} />
@@ -224,7 +224,7 @@ async function EnrollCTA({ courseId }: { courseId: string }) {
     return (
       <Link
         href={`/courses/${courseId}/lessons`}
-        className="block w-full text-center rounded-lg border border-border bg-bg-primary px-6 py-3.5 text-text-primary font-medium text-lg shadow-sm hover:bg-bg-tertiary transition-colors"
+        className="block w-full text-center rounded-[2px] border border-border-strong bg-primary px-6 py-3.5 text-white font-semibold text-base shadow-sharp-sm hover:bg-primary-hover transition-colors"
       >
         Continue learning →
       </Link>

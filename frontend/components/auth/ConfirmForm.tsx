@@ -40,24 +40,24 @@ export function ConfirmForm() {
   };
 
   return (
-    <div className="grain flex min-h-screen items-center justify-center bg-paper px-4 py-12">
-      <div className="reveal w-full max-w-md">
+    <div className="flex min-h-screen items-center justify-center bg-bg-secondary bg-arch-grid px-4 py-12">
+      <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <Link
             href="/"
-            className="inline-flex items-center justify-center gap-3 mb-4 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracotta"
+            className="inline-flex items-center justify-center gap-3 mb-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
-            <span className="flex h-11 w-11 items-center justify-center rounded-[2px] border-2 border-ink bg-forest font-display text-base font-bold text-cream shadow-print-sm">
-              Ob
+            <span className="flex h-11 w-11 items-center justify-center rounded-[2px] border border-border-strong bg-text-primary font-mono text-sm font-bold text-bg-primary shadow-sharp-sm">
+              OB
             </span>
-            <span className="font-display text-2xl font-semibold tracking-tight text-ink">
-              Obo<span className="italic text-terracotta">Learn</span>
+            <span className="font-heading text-2xl font-semibold tracking-tight text-text-primary">
+              Obo<span className="italic text-primary">Learn</span>
             </span>
           </Link>
-          <h1 className="font-display text-3xl font-semibold text-ink">
+          <h1 className="font-heading text-3xl font-semibold text-text-primary">
             Verify your email
           </h1>
-          <p className="mt-2 text-sm text-ink-soft">
+          <p className="mt-2 text-sm text-text-secondary">
             We sent a 6-digit code to {emailParam || "your email"}
           </p>
         </div>
@@ -71,7 +71,7 @@ export function ConfirmForm() {
           />
         )}
 
-        <div className="rounded-[4px] border-2 border-ink bg-cream p-8 shadow-print">
+        <div className="rounded-[2px] border border-border-strong bg-bg-primary p-8 shadow-sharp">
           <form onSubmit={handleSubmit} className="space-y-5">
             {!emailParam && (
               <Input
@@ -101,13 +101,13 @@ export function ConfirmForm() {
               Verify email
             </Button>
 
-            <p className="text-center text-sm text-ink-soft pt-2 border-t-2 border-line">
+            <p className="text-center text-sm text-text-muted pt-2 border-t border-border">
               <span className="block mt-4">
                 Didn&apos;t get a code?{" "}
                 <button
                   type="button"
                   onClick={handleResend}
-                  className="font-semibold text-terracotta underline-offset-4 hover:underline"
+                  className="font-semibold text-primary underline-offset-4 hover:underline cursor-pointer"
                 >
                   Resend
                 </button>

@@ -7,17 +7,17 @@ export default function AdminLayout({
   children: React.ReactNode;
 }) {
   return (
-    <div className="grain min-h-screen bg-paper">
+    <div className="min-h-screen bg-bg-secondary">
       {/* Admin top bar */}
-      <header className="border-b-2 border-ink bg-forest text-cream">
+      <header className="border-b border-border-strong bg-text-primary text-bg-primary">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex h-14 items-center justify-between">
             <div className="flex items-center gap-6">
               <Link
                 href="/admin"
-                className="font-display text-lg font-semibold tracking-tight focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-terracotta"
+                className="font-heading text-lg font-semibold tracking-tight focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
               >
-                Admin Panel
+                Admin Studio
               </Link>
               <nav
                 className="flex items-center gap-4 text-sm"
@@ -25,7 +25,7 @@ export default function AdminLayout({
               >
                 <Link
                   href="/admin"
-                  className="font-semibold underline-offset-4 hover:underline"
+                  className="font-mono text-xs uppercase tracking-wider text-bg-primary/90 underline-offset-4 hover:underline"
                 >
                   Courses
                 </Link>
@@ -33,7 +33,7 @@ export default function AdminLayout({
             </div>
             <Link
               href="/"
-              className="text-sm font-semibold text-cream/90 underline-offset-4 hover:underline"
+              className="font-mono text-xs uppercase tracking-wider text-bg-primary/80 underline-offset-4 hover:text-bg-primary hover:underline"
             >
               ← Back to site
             </Link>

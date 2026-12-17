@@ -187,18 +187,18 @@ export function VideoPlayer({
   }, [handleLoadedMetadata, handleTimeUpdate, handlePause, handleEnded]);
 
   return (
-    <div className="relative bg-forest-deep rounded-[4px] overflow-hidden aspect-video border-2 border-ink shadow-print">
+    <div className="relative bg-text-primary rounded-[2px] overflow-hidden aspect-video border border-border-strong shadow-sharp">
       {error && (
-        <div className="absolute inset-0 flex items-center justify-center bg-forest-deep/90 z-10 text-cream">
+        <div className="absolute inset-0 flex items-center justify-center bg-text-primary/95 z-10 text-bg-primary">
           <p className="text-sm font-medium">
             Video unavailable — please refresh the page.
           </p>
         </div>
       )}
       {!isLoaded && !error && signedUrl ? (
-        <div className="absolute inset-0 flex items-center justify-center bg-forest-deep/90 z-10">
+        <div className="absolute inset-0 flex items-center justify-center bg-text-primary/95 z-10">
           <div
-            className="animate-spin h-10 w-10 rounded-full border-4 border-cream/20 border-t-cream"
+            className="animate-spin h-10 w-10 rounded-full border-4 border-bg-primary/20 border-t-bg-primary"
             aria-label="Loading video"
           />
         </div>

@@ -29,9 +29,9 @@ export function CourseCard({
             sizes="(max-width: 768px) 100vw, 400px"
           />
         ) : (
-          <div className="relative flex h-full items-center justify-center">
+          <div className="relative flex h-full items-center justify-center bg-arch-grid">
             <span
-              className="text-6xl font-heading font-semibold text-text-muted/30 select-none"
+              className="text-6xl font-heading font-semibold text-text-primary/15 select-none"
               aria-hidden="true"
             >
               {course.title.charAt(0).toUpperCase()}
@@ -40,7 +40,7 @@ export function CourseCard({
         )}
         {progressPercent !== undefined && (
           <div className="absolute inset-x-0 bottom-0 p-3">
-            <div className="w-full border border-border/40 bg-border/30 backdrop-blur-sm h-1.5 overflow-hidden">
+            <div className="w-full border border-border-strong/40 bg-bg-primary/90 h-1.5 overflow-hidden">
               <div
                 className="bg-primary h-1.5 transition-all duration-500"
                 style={{ width: `${progressPercent}%` }}
@@ -66,7 +66,7 @@ export function CourseCard({
 
         <div className="flex items-center justify-between pt-3 border-t border-border">
           <div className="flex items-center gap-2 min-w-0">
-            <div className="h-6 w-6 rounded-full border border-border bg-bg-secondary flex shrink-0 items-center justify-center text-[10px] font-bold text-text-muted"
+            <div className="h-6 w-6 rounded-[2px] border border-border bg-bg-secondary flex shrink-0 items-center justify-center font-mono text-[10px] font-bold text-text-secondary"
               aria-hidden="true"
             >
               {course.instructorName.charAt(0)}
@@ -76,7 +76,7 @@ export function CourseCard({
             </span>
           </div>
           <div className="flex items-center gap-2 shrink-0">
-            <span className="text-xs text-text-secondary">
+            <span className="font-mono text-[11px] tabular-nums text-text-muted">
               {course.lessonCount} lesson{course.lessonCount !== 1 ? "s" : ""}
             </span>
             <Badge variant="secondary" size="sm">
@@ -88,7 +88,7 @@ export function CourseCard({
     </>
   );
 
-  const shell = `group flex flex-col overflow-hidden rounded-xl border border-border bg-bg-primary transition-all duration-200 hover:-translate-y-2 hover:shadow-lg ${className}`;
+  const shell = `group flex flex-col overflow-hidden rounded-[2px] border border-border bg-bg-primary shadow-sharp-muted transition-all duration-150 hover:border-border-strong hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-sharp ${className}`;
 
   if (showEnrollButton === false) {
     return <div className={shell}>{card}</div>;

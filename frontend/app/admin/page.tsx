@@ -56,10 +56,8 @@ async function AdminCourseList() {
 
       {courses.length === 0 ? (
         <Card padding="lg" className="text-center">
-          <div className="mx-auto h-16 w-16 rounded-full border border-border bg-bg-tertiary flex items-center justify-center mb-4">
-            <span className="text-3xl" aria-hidden="true">
-              📚
-            </span>
+          <div className="mx-auto h-14 w-14 rounded-[2px] border border-border-strong bg-bg-tertiary flex items-center justify-center mb-4 font-mono text-xs font-bold text-text-primary">
+            00
           </div>
           <h3 className="text-xl font-heading font-semibold text-text-primary mb-2">
             No courses yet
@@ -69,13 +67,13 @@ async function AdminCourseList() {
           </p>
           <Link
             href="/admin/courses/new"
-            className="inline-flex items-center justify-center rounded-lg border border-border bg-bg-primary px-6 py-3 text-text-primary font-medium shadow-sm hover:bg-bg-tertiary transition-colors"
+            className="inline-flex items-center justify-center rounded-[2px] border border-border-strong bg-primary px-6 py-3 text-white font-semibold shadow-sharp-sm hover:bg-primary-hover transition-colors"
           >
             Create your first course
           </Link>
         </Card>
       ) : (
-        <div className="rounded-xl border border-border bg-bg-primary shadow-sm overflow-hidden">
+        <div className="rounded-[2px] border border-border-strong bg-bg-primary shadow-sharp-sm overflow-hidden">
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-border">
               <thead className="bg-bg-tertiary">

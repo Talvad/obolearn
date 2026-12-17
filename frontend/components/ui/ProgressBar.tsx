@@ -33,14 +33,14 @@ export const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
           <div className="flex items-center justify-between mb-2">
             <span className="text-sm font-medium text-text-primary">{label}</span>
             {showValue && (
-              <span className="text-sm font-semibold text-primary">
+              <span className="font-mono text-xs font-semibold tabular-nums text-primary">
                 {clamped}%
               </span>
             )}
           </div>
         )}
         <div
-          className={`w-full bg-bg-tertiary rounded-full overflow-hidden border border-border ${sizeClasses[size]}`}
+          className={`w-full bg-bg-tertiary rounded-none overflow-hidden border border-border ${sizeClasses[size]}`}
         >
           <div
             className={`bg-primary h-full transition-all duration-500 ease-out ${sizeClasses[size]}`}

@@ -29,13 +29,13 @@ export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
     return (
       <div
         ref={ref}
-        className={`inline-flex items-center justify-center rounded-full border border-border bg-bg-secondary font-heading font-medium text-text-primary text-center ${sizeClasses[size]} ${className}`}
+        className={`inline-flex items-center justify-center rounded-[2px] border border-border-strong bg-bg-secondary font-heading font-semibold text-text-primary text-center ${sizeClasses[size]} ${className}`}
       >
         {src ? (
           <img
             src={src}
             alt={alt || name || "User avatar"}
-            className="h-full w-full rounded-full object-cover"
+            className="h-full w-full rounded-[2px] object-cover"
           />
         ) : name ? (
           <span>{getInitials(name)}</span>

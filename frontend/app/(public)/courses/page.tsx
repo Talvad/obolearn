@@ -44,8 +44,8 @@ async function CoursesGrid() {
 
   if (courses.length === 0) {
     return (
-      <div className="rounded-xl border-2 border-dashed border-border/50 bg-bg-tertiary p-16 text-center text-text-muted">
-        <p className="text-xl">Courses coming soon.</p>
+      <div className="rounded-[2px] border border-dashed border-border-strong/40 bg-bg-primary p-16 text-center text-text-muted">
+        <p className="font-heading text-xl">Courses coming soon.</p>
       </div>
     );
   }
@@ -68,13 +68,13 @@ function CoursesGridFallback() {
       {Array.from({ length: 8 }).map((_, i) => (
         <div
           key={i}
-          className="rounded-xl border border-border overflow-hidden animate-pulse"
+          className="rounded-[2px] border border-border bg-bg-primary overflow-hidden animate-pulse"
         >
           <div className="h-48 bg-bg-tertiary" />
           <div className="p-5 space-y-3">
-            <div className="h-4 bg-border rounded w-3/4" />
-            <div className="h-3 bg-border rounded w-full" />
-            <div className="h-3 bg-border rounded w-1/2" />
+            <div className="h-4 bg-border rounded-[2px] w-3/4" />
+            <div className="h-3 bg-border rounded-[2px] w-full" />
+            <div className="h-3 bg-border rounded-[2px] w-1/2" />
           </div>
         </div>
       ))}

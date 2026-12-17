@@ -62,10 +62,8 @@ async function EnrolledCourses() {
   if (enrollments.length === 0) {
     return (
       <Card padding="lg" className="text-center">
-        <div className="mx-auto h-24 w-24 rounded-full border border-border bg-bg-tertiary flex items-center justify-center mb-6 shadow-sm">
-          <span className="text-5xl" aria-hidden="true">
-            🎓
-          </span>
+        <div className="mx-auto h-16 w-16 rounded-[2px] border border-border-strong bg-bg-tertiary flex items-center justify-center mb-6 font-mono text-sm font-bold text-text-primary">
+          00
         </div>
         <h2 className="text-2xl font-heading font-semibold text-text-primary mb-2">
           No courses yet
@@ -76,7 +74,7 @@ async function EnrolledCourses() {
         </p>
         <Link
           href="/courses"
-          className="inline-flex items-center justify-center rounded-lg border border-border bg-bg-primary px-6 py-3 text-text-primary font-medium shadow-sm hover:bg-bg-tertiary transition-colors"
+          className="inline-flex items-center justify-center rounded-[2px] border border-border-strong bg-primary px-6 py-3 text-white font-semibold shadow-sharp-sm hover:bg-primary-hover transition-colors"
         >
           Browse courses
         </Link>
@@ -125,9 +123,9 @@ async function EnrolledCourses() {
         return (
           <Card
             key={course.courseId}
-            variant="default"
+            variant="elevated"
             padding="none"
-            className="flex flex-col shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-200"
+            className="flex flex-col"
           >
             <div className="p-6 flex-1 space-y-4">
               <div className="flex items-start justify-between gap-2">
@@ -163,20 +161,20 @@ async function EnrolledCourses() {
               )}
             </div>
 
-            <div className="px-6 pb-6 pt-2 border-t border-border">
+            <div className="px-6 py-4 border-t border-border bg-bg-secondary/60">
               {nextLesson ? (
                 <Link
                   href={`/courses/${course.courseId}/lessons/${nextLesson.lessonId}`}
-                  className="block w-full text-center rounded-lg border border-border bg-bg-primary px-4 py-3 text-sm font-medium text-text-primary shadow-sm hover:bg-bg-tertiary transition-colors"
+                  className="block w-full text-center rounded-[2px] border border-border-strong bg-bg-primary px-4 py-2.5 text-sm font-semibold text-text-primary hover:bg-text-primary hover:text-bg-primary transition-colors"
                 >
                   {progress?.courseCompleted
                     ? "Review course"
-                    : "Continue learning"}
+                    : "Continue learning →"}
                 </Link>
               ) : (
                 <Link
                   href={`/courses/${course.courseId}`}
-                  className="block w-full text-center rounded-lg border border-border bg-bg-primary px-4 py-3 text-sm font-medium text-text-primary shadow-sm hover:bg-bg-tertiary transition-colors"
+                  className="block w-full text-center rounded-[2px] border border-border-strong bg-bg-primary px-4 py-2.5 text-sm font-semibold text-text-primary hover:bg-text-primary hover:text-bg-primary transition-colors"
                 >
                   View course details
                 </Link>

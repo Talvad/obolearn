@@ -126,9 +126,9 @@ export function UserMenu({ user }: UserMenuProps) {
           onPointerEnter={handleTriggerPointerEnter}
           onPointerLeave={scheduleClose}
           onPointerDown={handleTriggerPointerDown}
-          className="group flex items-center gap-2 rounded-full border border-border bg-bg-primary p-1 pr-2.5 transition-colors hover:border-primary/30 hover:bg-bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 data-[state=open]:border-primary/30 data-[state=open]:bg-bg-secondary"
+          className="group flex items-center gap-2 rounded-[2px] border border-border bg-bg-primary p-1 pr-2.5 transition-colors hover:border-border-strong hover:bg-bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 data-[state=open]:border-border-strong data-[state=open]:bg-bg-secondary"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 font-heading text-sm font-bold text-primary">
+          <span className="flex h-8 w-8 items-center justify-center rounded-[2px] border border-border bg-primary-light font-mono text-xs font-bold text-primary">
             {initial}
           </span>
           <ChevronDown
@@ -159,7 +159,7 @@ export function UserMenu({ user }: UserMenuProps) {
       >
         <MenuLabel>
           <div className="flex items-center gap-3">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 font-heading text-sm font-bold text-primary">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] border border-border bg-primary-light font-mono text-xs font-bold text-primary">
               {initial}
             </span>
             <div className="min-w-0">

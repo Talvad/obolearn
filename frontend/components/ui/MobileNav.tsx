@@ -43,18 +43,18 @@ export function MobileNav({
   return (
     <>
       <div
-        className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm"
+        className="fixed inset-0 z-40 bg-text-primary/40 backdrop-blur-[2px]"
         onClick={onClose}
         aria-hidden="true"
       />
       <div
-        className="fixed inset-y-0 left-0 z-50 w-full max-w-md bg-bg-primary border-r border-border shadow-xl transform transition-transform duration-300 translate-x-0"
+        className="fixed inset-y-0 left-0 z-50 w-full max-w-sm bg-bg-primary border-r border-border-strong shadow-sharp"
         aria-label="Mobile navigation"
       >
         <div className="flex h-16 items-center justify-between px-4 border-b border-border">
-          <Link href="/" onClick={onClose} className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary font-heading text-sm font-bold text-white shadow-sm">
-              Ob
+          <Link href="/" onClick={onClose} className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-[2px] border border-border-strong bg-text-primary font-mono text-xs font-bold text-bg-primary">
+              OB
             </span>
             <span className="font-heading text-lg font-semibold tracking-tight text-text-primary">
               Obo<span className="text-primary italic">Learn</span>
@@ -77,24 +77,24 @@ export function MobileNav({
             </svg>
           </Button>
         </div>
-        <nav className="p-6 space-y-4" aria-label="Mobile navigation">
+        <nav className="p-5 space-y-2" aria-label="Mobile navigation">
           <Link
             href="/courses"
             onClick={onClose}
-            className={`block px-3 py-3 rounded-xl font-medium transition-colors ${
+            className={`block px-3 py-2.5 rounded-[2px] border text-sm font-medium transition-colors ${
               pathname === "/courses"
-                ? "bg-primary/10 text-primary"
-                : "text-text-secondary hover:bg-bg-tertiary hover:text-primary"
+                ? "border-border-strong bg-bg-tertiary text-text-primary"
+                : "border-transparent text-text-secondary hover:bg-bg-tertiary hover:text-text-primary"
             }`}
           >
             Browse
           </Link>
           {user ? (
-            <div className="pt-4 border-t border-border">
+            <div className="pt-3 mt-3 border-t border-border space-y-1">
               <Link
                 href="/dashboard"
                 onClick={onClose}
-                className="block px-3 py-3 rounded-xl font-medium text-text-secondary hover:bg-bg-tertiary hover:text-primary transition-colors"
+                className="block px-3 py-2.5 rounded-[2px] text-sm font-medium text-text-secondary hover:bg-bg-tertiary hover:text-text-primary transition-colors"
               >
                 Dashboard
               </Link>
@@ -102,7 +102,7 @@ export function MobileNav({
                 <Link
                   href="/admin"
                   onClick={onClose}
-                  className="block px-3 py-3 rounded-xl font-medium text-text-secondary hover:bg-bg-tertiary hover:text-primary transition-colors"
+                  className="block px-3 py-2.5 rounded-[2px] text-sm font-medium text-text-secondary hover:bg-bg-tertiary hover:text-text-primary transition-colors"
                 >
                   Admin
                 </Link>
@@ -110,24 +110,24 @@ export function MobileNav({
               <button
                 type="button"
                 onClick={handleSignOut}
-                className="w-full text-left block px-3 py-3 rounded-xl font-medium text-error hover:bg-error/5 hover:text-error transition-colors"
+                className="w-full text-left block px-3 py-2.5 rounded-[2px] text-sm font-medium text-error hover:bg-error-light transition-colors cursor-pointer"
               >
                 Sign out
               </button>
             </div>
           ) : (
-            <div className="pt-4 border-t border-border space-y-3">
+            <div className="pt-4 mt-4 border-t border-border space-y-2.5">
               <Link
                 href="/auth/login"
                 onClick={onClose}
-                className="block px-3 py-3 rounded-xl font-medium text-text-primary text-center border border-border hover:bg-bg-tertiary transition-colors"
+                className="block px-3 py-2.5 rounded-[2px] text-sm font-medium text-text-primary text-center border border-border-strong hover:bg-bg-tertiary transition-colors"
               >
                 Sign in
               </Link>
               <Link
                 href="/auth/register"
                 onClick={onClose}
-                className="block px-3 py-3 rounded-xl font-medium text-white text-center bg-primary hover:bg-primary-hover transition-colors"
+                className="block px-3 py-2.5 rounded-[2px] border border-border-strong text-sm font-semibold text-white text-center bg-primary shadow-sharp-sm hover:bg-primary-hover transition-colors"
               >
                 Get started
               </Link>

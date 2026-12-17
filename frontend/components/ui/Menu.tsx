@@ -27,7 +27,7 @@ function cx(...classes: Array<string | false | null | undefined>) {
 }
 
 const itemBase =
-  "relative flex cursor-pointer select-none items-center gap-2.5 rounded-lg px-3 py-2 text-sm outline-none transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&>svg]:h-4 [&>svg]:w-4 [&>svg]:shrink-0";
+  "relative flex cursor-pointer select-none items-center gap-2.5 rounded-[2px] px-3 py-2 text-sm outline-none transition-colors data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&>svg]:h-4 [&>svg]:w-4 [&>svg]:shrink-0";
 
 type MenuContentProps = React.ComponentPropsWithoutRef<
   typeof DropdownMenuPrimitive.Content
@@ -39,7 +39,7 @@ function MenuContent({ className, sideOffset = 8, ...props }: MenuContentProps) 
       <DropdownMenuPrimitive.Content
         sideOffset={sideOffset}
         className={cx(
-          "z-50 min-w-[13rem] overflow-hidden rounded-xl border border-border bg-bg-primary p-1.5 shadow-lg shadow-slate-900/10",
+          "z-50 min-w-[13rem] overflow-hidden rounded-[2px] border border-border-strong bg-bg-primary p-1.5 shadow-sharp-sm",
           "origin-[var(--radix-dropdown-menu-content-transform-origin)]",
           "data-[state=open]:animate-menu-in data-[state=closed]:animate-menu-out",
           className,

@@ -2,22 +2,22 @@ import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 
 const buttonVariants = cva(
-  "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
+  "inline-flex items-center justify-center gap-2 rounded-[2px] font-medium tracking-tight transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 cursor-pointer",
   {
     variants: {
       variant: {
         primary:
-          "bg-primary text-white hover:bg-primary-hover focus-visible:ring-primary shadow-sm hover:shadow-md",
+          "border border-border-strong bg-primary text-white hover:bg-primary-hover shadow-sharp-sm hover:translate-x-[-1px] hover:translate-y-[-1px] hover:shadow-sharp active:translate-x-0 active:translate-y-0 active:shadow-none focus-visible:ring-primary",
         secondary:
-          "bg-bg-tertiary text-text-primary border border-border hover:bg-text-primary/5 focus-visible:ring-primary",
+          "bg-bg-tertiary text-text-primary border border-border hover:border-border-strong hover:bg-bg-primary focus-visible:ring-primary",
         outline:
-          "border border-border text-text-primary hover:bg-bg-tertiary focus-visible:ring-primary",
+          "border border-border-strong bg-bg-primary text-text-primary hover:bg-bg-tertiary focus-visible:ring-primary",
         ghost:
           "text-text-secondary hover:bg-bg-tertiary hover:text-text-primary focus-visible:ring-primary",
         danger:
-          "bg-error text-white hover:bg-error/90 focus-visible:ring-error shadow-sm",
+          "border border-border-strong bg-error text-white hover:bg-error/90 shadow-sharp-sm focus-visible:ring-error",
         success:
-          "bg-success text-white hover:bg-success/90 focus-visible:ring-success shadow-sm",
+          "border border-border-strong bg-success text-white hover:bg-success/90 shadow-sharp-sm focus-visible:ring-success",
       },
       size: {
         sm: "px-3 py-1.5 text-xs",

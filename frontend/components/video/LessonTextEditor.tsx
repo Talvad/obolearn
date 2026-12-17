@@ -173,9 +173,9 @@ export function LessonTextEditor({
   if (!editor) return null;
 
   return (
-    <div className={`rounded-[2px] border-2 border-line bg-cream ${className}`}>
+    <div className={`rounded-[2px] border border-border bg-bg-primary ${className}`}>
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center gap-1 px-2 py-1.5 border-b-2 border-line bg-cream/50">
+      <div className="flex flex-wrap items-center gap-1 px-2 py-1.5 border-b border-border bg-bg-secondary">
         {TOOLBAR_BUTTONS.map((btn) => {
           const active = btn.isActive ? btn.isActive(editor) : false;
           const btnDisabled =
@@ -188,7 +188,7 @@ export function LessonTextEditor({
               onClick={() => btn.command(editor)}
               disabled={btnDisabled}
               className={`h-7 w-7 p-0 ${
-                active ? "bg-ink text-cream border-ink" : ""
+                active ? "bg-text-primary text-bg-primary border-border-strong" : ""
               }`}
               aria-pressed={active}
             >
@@ -205,7 +205,7 @@ export function LessonTextEditor({
       />
       {isEmptyHtml(value) && (
         <p
-          className="absolute -inset-px flex items-center justify-center pointer-events-none text-ink-soft/50"
+          className="absolute -inset-px flex items-center justify-center pointer-events-none text-text-muted/60"
         >
           {placeholder}
         </p>

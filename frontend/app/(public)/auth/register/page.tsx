@@ -8,7 +8,7 @@ export default function RegisterPage() {
     <Suspense
       fallback={
         <div className="flex min-h-screen items-center justify-center">
-          <div className="animate-spin h-8 w-8 rounded-full border-4 border-line border-t-terracotta" />
+          <div className="animate-spin h-8 w-8 rounded-full border-4 border-border border-t-primary" />
         </div>
       }
     >

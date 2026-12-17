@@ -3,8 +3,11 @@ import Header from "@/components/ui/Header";
 
 function HeaderFallback() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-bg-primary/80 backdrop-blur-md">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex h-16 items-center">
+    <header className="sticky top-0 z-40 border-b border-border bg-bg-primary/95 backdrop-blur-sm">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex h-16 items-center gap-3">
+        <span className="flex h-9 w-9 items-center justify-center rounded-[2px] border border-border-strong bg-text-primary font-mono text-xs font-bold text-bg-primary">
+          OB
+        </span>
         <span className="font-heading text-xl font-semibold text-text-primary">
           Obo<span className="italic text-primary">Learn</span>
         </span>
@@ -24,8 +27,8 @@ export default function PublicLayout({
         <Header />
       </Suspense>
       <main className="flex-1">{children}</main>
-      <footer className="border-t border-border bg-bg-primary py-8 text-center text-sm text-text-muted">
-        © 2025 OboLearn. All rights reserved.
+      <footer className="border-t border-border bg-bg-primary py-8 text-center font-mono text-xs uppercase tracking-wider text-text-muted">
+        © 2026 OboLearn — All rights reserved
       </footer>
     </>
   );

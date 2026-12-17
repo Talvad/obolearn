@@ -26,9 +26,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
             ref={ref}
             id={id}
             className={[
-              "block w-full rounded-lg border bg-bg-primary px-3 py-2 text-sm text-text-primary placeholder:text-text-muted/60",
-              "transition-colors duration-150",
-              "focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary",
+              "block w-full rounded-[2px] border bg-bg-primary px-3 py-2.5 text-sm text-text-primary placeholder:text-text-muted/70",
+              "transition-all duration-150",
+              "focus:outline-none focus:border-border-strong focus:ring-1 focus:ring-border-strong",
               "disabled:bg-bg-tertiary disabled:text-text-muted disabled:cursor-not-allowed disabled:shadow-none",
               error ? "border-error focus:border-error focus:ring-error" : "border-border",
               icon ? "pl-10" : "",

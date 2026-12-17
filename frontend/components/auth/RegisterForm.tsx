@@ -32,15 +32,15 @@ export function RegisterForm() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-bg-secondary px-4 py-12">
+    <div className="flex min-h-screen items-center justify-center bg-bg-secondary bg-arch-grid px-4 py-12">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <Link
             href="/"
             className="inline-flex items-center justify-center gap-3 mb-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
-            <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary font-heading text-base font-bold text-white shadow-sm">
-              Ob
+            <span className="flex h-11 w-11 items-center justify-center rounded-[2px] border border-border-strong bg-text-primary font-mono text-sm font-bold text-bg-primary shadow-sharp-sm">
+              OB
             </span>
             <span className="font-heading text-2xl font-semibold tracking-tight text-text-primary">
               Obo<span className="italic text-primary">Learn</span>
@@ -54,7 +54,7 @@ export function RegisterForm() {
 
         {error && <Alert type="error" message={error} className="mb-6" />}
 
-        <div className="rounded-xl border border-border bg-bg-primary p-8 shadow-sm">
+        <div className="rounded-[2px] border border-border-strong bg-bg-primary p-8 shadow-sharp">
           <form onSubmit={handleSubmit} className="space-y-5">
             <Input
               id="name"
