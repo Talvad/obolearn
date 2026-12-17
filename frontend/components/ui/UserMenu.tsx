@@ -1,12 +1,33 @@
 "use client";
 
 /**
- * UserMenu — Client component for the user profile dropdown.
+ * UserMenu — Avatar dropdown for the signed-in user.
+ *
+ * Click the avatar to open (keyboard and touch friendly). On devices with a
+ * mouse the menu also opens on hover and closes shortly after the pointer
+ * leaves both the trigger and the panel.
+ *
+ * Contents: name/email, Dashboard, Admin (admins only), Sign out.
  */
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { Button } from "@/components/ui/Button";
+import {
+  ChevronDown,
+  LayoutDashboard,
+  LogOut,
+  ShieldCheck,
+} from "lucide-react";
+import {
+  Menu,
+  MenuTrigger,
+  MenuContent,
+  MenuItem,
+  MenuSeparator,
+  MenuLabel,
+} from "@/components/ui/Menu";
+
+const HOVER_CLOSE_DELAY_MS = 160;
 
 interface UserMenuProps {
   user: {
@@ -18,76 +39,110 @@ interface UserMenuProps {
 }
 
 export function UserMenu({ user }: UserMenuProps) {
-  const [isOpen, setIsOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const cancelClose = () => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+  };
+
+  const openMenu = () => {
+    cancelClose();
+    setOpen(true);
+  };
+
+  const scheduleClose = () => {
+    cancelClose();
+    closeTimer.current = setTimeout(() => setOpen(false), HOVER_CLOSE_DELAY_MS);
+  };
+
+  // Clear any pending timer when the menu unmounts.
+  useEffect(() => cancelClose, []);
+
+  const handleHoverOpen = (event: React.PointerEvent) => {
+    // Touch and pen taps should not trigger the hover behaviour.
+    if (event.pointerType === "mouse") openMenu();
+  };
+
+  const displayName = user.name?.trim() || user.email;
+  const initial = displayName.charAt(0).toUpperCase();
+  const isAdmin = user.groups.includes("admin");
 
   return (
-    <div className="relative flex items-center gap-3">
-      <div className="hidden md:flex flex-col items-end">
-        <span className="text-sm font-medium text-text-primary">
-          {user.name || user.email}
-        </span>
-        <span className="overline text-primary">
-          {user.groups.includes("admin") ? "Admin" : "Learner"}
-        </span>
-      </div>
-      <Button
-        size="sm"
-        variant="ghost"
-        onClick={() => setIsOpen((v) => !v)}
-        aria-label="User profile menu"
-        aria-haspopup="true"
-        aria-expanded={isOpen}
-      >
-        <div
-          className="h-8 w-8 rounded-full border border-border bg-bg-secondary flex items-center justify-center font-heading text-sm font-bold text-text-primary"
-          aria-hidden="true"
+    <Menu open={open} onOpenChange={setOpen}>
+      <MenuTrigger asChild>
+        <button
+          type="button"
+          aria-label="Open user menu"
+          onPointerEnter={handleHoverOpen}
+          onPointerLeave={scheduleClose}
+          className="group flex items-center gap-2 rounded-full border border-border bg-bg-primary p-1 pr-2.5 transition-colors hover:border-primary/30 hover:bg-bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 data-[state=open]:border-primary/30 data-[state=open]:bg-bg-secondary"
         >
-          {user.name?.charAt(0).toUpperCase() ||
-            user.email.charAt(0).toUpperCase()}
-        </div>
-      </Button>
+          <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 font-heading text-sm font-bold text-primary">
+            {initial}
+          </span>
+          <ChevronDown
+            className="h-4 w-4 text-text-muted transition-transform duration-200 group-data-[state=open]:rotate-180"
+            aria-hidden="true"
+          />
+        </button>
+      </MenuTrigger>
 
-      {isOpen && (
-        <div className="absolute right-0 mt-2 w-48 rounded-xl border border-border bg-bg-primary shadow-lg z-50">
-          <div className="px-4 py-3 border-b border-border">
-            <p className="text-sm font-medium text-text-primary">
-              {user.name || user.email}
-            </p>
-            <p className="text-xs text-text-muted">{user.email}</p>
+      <MenuContent
+        align="end"
+        alignOffset={-4}
+        className="w-64"
+        onPointerEnter={openMenu}
+        onPointerLeave={scheduleClose}
+      >
+        <MenuLabel>
+          <div className="flex items-center gap-3">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 font-heading text-sm font-bold text-primary">
+              {initial}
+            </span>
+            <div className="min-w-0">
+              <p className="truncate text-sm font-semibold text-text-primary">
+                {displayName}
+              </p>
+              {user.name ? (
+                <p className="truncate text-xs font-normal text-text-muted">
+                  {user.email}
+                </p>
+              ) : null}
+            </div>
           </div>
-          <div className="py-2">
-            <Link
-              href="/dashboard"
-              className="flex items-center gap-3 px-4 py-2 text-sm text-text-secondary hover:bg-bg-tertiary hover:text-primary transition-colors"
-            >
-              <span className="h-5 w-5 flex items-center justify-center rounded bg-primary/10 text-primary">
-                📊
-              </span>
-              Dashboard
+        </MenuLabel>
+
+        <MenuSeparator />
+
+        <MenuItem asChild>
+          <Link href="/dashboard">
+            <LayoutDashboard className="h-4 w-4 text-primary" aria-hidden="true" />
+            Dashboard
+          </Link>
+        </MenuItem>
+
+        {isAdmin ? (
+          <MenuItem asChild>
+            <Link href="/admin">
+              <ShieldCheck className="h-4 w-4 text-primary" aria-hidden="true" />
+              Admin
             </Link>
-            {user.groups.includes("admin") && (
-              <Link
-                href="/admin"
-                className="flex items-center gap-3 px-4 py-2 text-sm text-text-secondary hover:bg-bg-tertiary hover:text-primary transition-colors"
-              >
-                <span className="h-5 w-5 flex items-center justify-center rounded bg-primary/10 text-primary">
-                  ⚙️
-                </span>
-                Admin
-              </Link>
-            )}
-            <Link
-              href="/auth/logout"
-              className="flex items-center gap-3 px-4 py-2 text-sm text-error hover:bg-error/5 hover:text-error transition-colors"
-            >
-              <span className="h-5 w-5 flex items-center justify-center rounded bg-error/10 text-error">
-                🚪
-              </span>
-              Sign out
-            </Link>
-          </div>
-        </div>
-      )}
-    </div>
+          </MenuItem>
+        ) : null}
+
+        <MenuSeparator />
+
+        <MenuItem asChild variant="destructive">
+          <Link href="/auth/logout">
+            <LogOut className="h-4 w-4" aria-hidden="true" />
+            Sign out
+          </Link>
+        </MenuItem>
+      </MenuContent>
+    </Menu>
   );
 }

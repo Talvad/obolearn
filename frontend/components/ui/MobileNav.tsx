@@ -2,6 +2,10 @@
 
 /**
  * MobileNav — Client component for the full-screen mobile navigation overlay.
+ *
+ * Layout:
+ *   Top: Brand + Browse
+ *   Bottom section: Dashboard / Admin / Sign out (or Sign in / Get started)
  */
 
 import { useState } from "react";
@@ -76,17 +80,6 @@ export function MobileNav({
             }`}
           >
             Browse
-          </Link>
-          <Link
-            href="/dashboard"
-            onClick={onClose}
-            className={`block px-3 py-3 rounded-xl font-medium transition-colors ${
-              pathname === "/dashboard"
-                ? "bg-primary/10 text-primary"
-                : "text-text-secondary hover:bg-bg-tertiary hover:text-primary"
-            }`}
-          >
-            Dashboard
           </Link>
           {user ? (
             <div className="pt-4 border-t border-border">
