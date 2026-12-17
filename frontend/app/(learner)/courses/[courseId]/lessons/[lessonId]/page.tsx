@@ -9,7 +9,6 @@ import Link from "next/link";
 import {
   getCourse,
   listLessons,
-  getVideoSignedUrl,
   getCourseProgress,
   getEnrollment,
 } from "@/lib/api/client";
@@ -50,16 +49,6 @@ async function LessonContent({ params }: PageProps) {
 
   const lesson = lessons.find((l) => l.lessonId === lessonId);
   if (!lesson) notFound();
-
-  let signedUrl: string | null = null;
-  if (lesson.videoKey) {
-    try {
-      const result = await getVideoSignedUrl(lessonId, courseId, token);
-      signedUrl = result.signedUrl;
-    } catch {
-      // Video might not be available yet
-    }
-  }
 
   const progressByLesson = new Map(
     progressData?.lessons.map((p) => [p.lessonId, p]) ?? [],
@@ -108,9 +97,8 @@ async function LessonContent({ params }: PageProps) {
         <div className="grid gap-8 lg:grid-cols-3">
           {/* Video + controls */}
           <div className="lg:col-span-2 space-y-6">
-            {signedUrl ? (
+            {lesson.videoKey ? (
               <VideoPlayer
-                signedUrl={signedUrl}
                 courseId={courseId}
                 lessonId={lessonId}
                 lastPositionSeconds={myProgress?.lastPositionSeconds}

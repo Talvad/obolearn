@@ -3,15 +3,18 @@
 /**
  * VideoPlayer — Task 10.
  *
+ * - Fetches its own CloudFront signed URL client-side (never embedded in SSR HTML).
+ * - Auto-refreshes the signed URL before it expires so seeking/resume keeps working
+ *   after the short TTL.
  * - Resumes from lastPositionSeconds on load.
  * - Syncs progress every SYNC_INTERVAL_SECONDS and on pause/end.
  * - Reports watchPercentage as (currentTime / duration * 100).
  */
 
 import { useRef, useEffect, useCallback, useState } from "react";
+import { getVideoSignedUrl } from "@/lib/api/client";
 
 interface VideoPlayerProps {
-  signedUrl: string;
   courseId: string;
   lessonId: string;
   lastPositionSeconds?: number;
@@ -20,10 +23,12 @@ interface VideoPlayerProps {
 }
 
 const SYNC_INTERVAL_SECONDS = 10;
+// Refresh the signed URL this many seconds before it expires, so in-flight
+// range requests (seeks/resumes) never hit an expired URL.
+const SIGNED_URL_REFRESH_BUFFER_SECONDS = 30;
 const API_URL = process.env.NEXT_PUBLIC_API_URL!;
 
 export function VideoPlayer({
-  signedUrl,
   courseId,
   lessonId,
   lastPositionSeconds = 0,
@@ -34,7 +39,62 @@ export function VideoPlayer({
   const lastSyncedAt = useRef<number>(0);
   const isSyncing = useRef(false);
   const hasCalledComplete = useRef(false);
+  const refreshTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [isLoaded, setIsLoaded] = useState(false);
+  const [signedUrl, setSignedUrl] = useState<string | null>(null);
+  const [expiresAtMs, setExpiresAtMs] = useState<number | null>(null);
+  const [error, setError] = useState(false);
+
+  /** Fetch a fresh signed URL from the backend and schedule the next refresh. */
+  const fetchSignedUrl = useCallback(async () => {
+    if (!lessonId || !courseId || !token) {
+      setError(true);
+      return;
+    }
+    try {
+      setError(false);
+      const result = await getVideoSignedUrl(lessonId, courseId, token);
+      const url = result.signedUrl;
+      const expMs = result.expiresAt
+        ? new Date(result.expiresAt).getTime()
+        : Date.now() + 300_000;
+      setSignedUrl(url);
+      setExpiresAtMs(expMs);
+      scheduleRefresh(expMs);
+    } catch {
+      setError(true);
+    }
+  }, [lessonId, courseId, token]);
+
+  /** Schedule a refresh before the current signed URL expires. */
+  const scheduleRefresh = useCallback(
+    (expiresAtMsValue: number) => {
+      if (refreshTimeoutRef.current) {
+        clearTimeout(refreshTimeoutRef.current);
+      }
+      const bufferMs = SIGNED_URL_REFRESH_BUFFER_SECONDS * 1000;
+      const delay = Math.max(
+        expiresAtMsValue - Date.now() - bufferMs,
+        1000,
+      );
+      refreshTimeoutRef.current = setTimeout(() => {
+        fetchSignedUrl();
+      }, delay);
+    },
+    [fetchSignedUrl],
+  );
+
+  /** Fetch the initial signed URL on mount. */
+  useEffect(() => {
+    fetchSignedUrl();
+
+    return () => {
+      if (refreshTimeoutRef.current) {
+        clearTimeout(refreshTimeoutRef.current);
+        refreshTimeoutRef.current = null;
+      }
+    };
+  }, [fetchSignedUrl]);
 
   /** Send progress to the backend. */
   const syncProgress = useCallback(
@@ -128,24 +188,34 @@ export function VideoPlayer({
 
   return (
     <div className="relative bg-forest-deep rounded-[4px] overflow-hidden aspect-video border-2 border-ink shadow-print">
-      {!isLoaded && (
+      {error && (
+        <div className="absolute inset-0 flex items-center justify-center bg-forest-deep/90 z-10 text-cream">
+          <p className="text-sm font-medium">
+            Video unavailable — please refresh the page.
+          </p>
+        </div>
+      )}
+      {!isLoaded && !error && signedUrl ? (
         <div className="absolute inset-0 flex items-center justify-center bg-forest-deep/90 z-10">
           <div
             className="animate-spin h-10 w-10 rounded-full border-4 border-cream/20 border-t-cream"
             aria-label="Loading video"
           />
         </div>
-      )}
+      ) : null}
       {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
-      <video
-        ref={videoRef}
-        src={signedUrl}
-        controls
-        className="w-full h-full"
-        playsInline
-        preload="metadata"
-        aria-label="Course video player"
-      />
+      {signedUrl && (
+        <video
+          ref={videoRef}
+          src={signedUrl}
+          controls
+          controlsList="nodownload"
+          className="w-full h-full"
+          playsInline
+          preload="metadata"
+          aria-label="Course video player"
+        />
+      )}
     </div>
   );
 }
