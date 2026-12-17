@@ -6,9 +6,11 @@
  * - Uses @tiptap/starter-kit (bold, italic, lists, headings, links, code, etc.)
  * - Outputs HTML, sanitized with DOMPurify before being emitted via onChange.
  * - Placeholder text when empty.
+ * - Controlled externally via `value` prop, but the editor is only initialized
+ *   once (content is not passed as a changing prop) so typing doesn't lose focus.
  */
 
-import { useCallback, useEffect } from "react";
+import { useCallback, useEffect, useRef } from "react";
 import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { sanitizeHtml, isEmptyHtml } from "@/lib/utils/sanitize-html";
@@ -28,27 +30,30 @@ export function LessonTextEditor({
   disabled = false,
   className = "",
 }: LessonTextEditorProps) {
+  const isMountedRef = useRef(false);
+
   const editor = useEditor({
     extensions: [StarterKit],
-    content: value || undefined,
-    editorProps: {
-      attributes: {
-        class: "prose prose-ink max-w-none focus:outline-none",
-      },
-    },
     onUpdate: ({ editor: ed }) => {
       const html = ed.getHTML();
-      onChange(sanitizeHtml(html));
+      // Guard against update loops: only propagate if content actually differs
+      if (html !== value) {
+        onChange(sanitizeHtml(html));
+      }
     },
   });
 
-  // Sync externally-provided value into the editor (e.g. initial load or prop change).
+  // Set initial content on mount, and sync externally-provided value changes.
+  // content is intentionally NOT passed to useEditor options so the editor
+  // is not re-created on every keystroke (which would lose focus).
   const syncContent = useCallback(() => {
-    if (!editor) return;
+    if (!editor || !isMountedRef.current) return;
+
     if (isEmptyHtml(value)) {
       editor.commands.setContent("");
       return;
     }
+
     const current = editor.getHTML();
     if (current !== value) {
       editor.commands.setContent(value);
@@ -56,6 +61,7 @@ export function LessonTextEditor({
   }, [editor, value]);
 
   useEffect(() => {
+    isMountedRef.current = true;
     syncContent();
   }, [syncContent]);
 

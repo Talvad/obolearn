@@ -38,6 +38,7 @@ export function LessonManager({
   const [newDescription, setNewDescription] = useState("");
   const [newContentType, setNewContentType] = useState<ContentType>("video");
   const [newTextContent, setNewTextContent] = useState("");
+  const [newVideoFile, setNewVideoFile] = useState<File | null>(null);
   const [creating, startCreate] = useTransition();
   const [uploadStates, setUploadStates] = useState<
     Record<
@@ -46,6 +47,35 @@ export function LessonManager({
     >
   >({});
   const fileInputRefs = useRef<Record<string, HTMLInputElement | null>>({});
+
+  const contentTypeLabel = (ct: ContentType) => {
+    switch (ct) {
+      case "video":
+        return "Video";
+      case "text":
+        return "Text";
+      case "both":
+        return "Video + Text";
+    }
+  };
+
+  const contentTypeColor = (ct: ContentType) => {
+    switch (ct) {
+      case "video":
+        return "green";
+      case "text":
+        return "blue";
+      case "both":
+        return "yellow";
+      default:
+        return "gray";
+    }
+  };
+
+  const hasVideo = (lesson: Lesson) =>
+    lesson.contentType === "video" || lesson.contentType === "both";
+  const hasText = (lesson: Lesson) =>
+    lesson.contentType === "text" || lesson.contentType === "both";
 
   const contentTypeButtons = CONTENT_TYPE_OPTIONS.map((ct) => (
     <Button
@@ -78,6 +108,14 @@ export function LessonManager({
         setNewDescription("");
         setNewContentType("video");
         setNewTextContent("");
+        setNewVideoFile(null);
+
+        // Upload video immediately if one was selected (video/both content type)
+        if (newVideoFile && (newContentType === "video" || newContentType === "both")) {
+          await handleUpload(lesson.lessonId, newVideoFile);
+          setNewVideoFile(null);
+        }
+
         setShowForm(false);
         router.refresh();
       } catch {
@@ -157,35 +195,6 @@ export function LessonManager({
     }
   };
 
-  const contentTypeLabel = (ct: ContentType) => {
-    switch (ct) {
-      case "video":
-        return "Video";
-      case "text":
-        return "Text";
-      case "both":
-        return "Video + Text";
-    }
-  };
-
-  const contentTypeColor = (ct: ContentType) => {
-    switch (ct) {
-      case "video":
-        return "green";
-      case "text":
-        return "blue";
-      case "both":
-        return "yellow";
-      default:
-        return "gray";
-    }
-  };
-
-  const hasVideo = (lesson: Lesson) =>
-    lesson.contentType === "video" || lesson.contentType === "both";
-  const hasText = (lesson: Lesson) =>
-    lesson.contentType === "text" || lesson.contentType === "both";
-
   return (
     <section className="space-y-4">
       <div className="flex items-center justify-between">
@@ -242,6 +251,32 @@ export function LessonManager({
                 value={newTextContent}
                 onChange={(html) => setNewTextContent(html)}
               />
+            </div>
+          )}
+
+          {/* Video upload (shown for video/both) */}
+          {(newContentType === "video" || newContentType === "both") && (
+            <div className="flex flex-col gap-1.5">
+              <label className="overline text-ink-soft">Video file</label>
+              <input
+                id="lesson-video"
+                type="file"
+                accept="video/mp4,video/*"
+                className="block w-full text-sm text-ink file:mr-4 file:py-2 file:px-4 file:rounded-[2px] file:border-0 file:text-sm file:font-semibold file:bg-ink file:text-cream hover:file:bg-ink/90"
+                onChange={(e) => {
+                  const file = e.target.files?.[0];
+                  if (file) setNewVideoFile(file);
+                  else setNewVideoFile(null);
+                }}
+              />
+              {newVideoFile && (
+                <p className="text-xs text-ink-soft">
+                  {newVideoFile.name}
+                  {" ("}
+                  {Math.round((newVideoFile.size / 1024 / 1024) * 100) / 100}
+                  MB{" )"}
+                </p>
+              )}
             </div>
           )}
 
