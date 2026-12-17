@@ -8,9 +8,10 @@
  *   Bottom section: Dashboard / Admin / Sign out (or Sign in / Get started)
  */
 
-import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
+import { signOutAndRedirect } from "@/lib/auth/cognito";
 
 interface MobileNavProps {
   user: {
@@ -30,7 +31,14 @@ export function MobileNav({
   onClose,
   pathname,
 }: MobileNavProps) {
+  const router = useRouter();
+
   if (!isOpen) return null;
+
+  const handleSignOut = () => {
+    onClose();
+    void signOutAndRedirect(router);
+  };
 
   return (
     <>
@@ -44,7 +52,7 @@ export function MobileNav({
         aria-label="Mobile navigation"
       >
         <div className="flex h-16 items-center justify-between px-4 border-b border-border">
-          <Link href="/" className="flex items-center gap-2">
+          <Link href="/" onClick={onClose} className="flex items-center gap-2">
             <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary font-heading text-sm font-bold text-white shadow-sm">
               Ob
             </span>
@@ -85,6 +93,7 @@ export function MobileNav({
             <div className="pt-4 border-t border-border">
               <Link
                 href="/dashboard"
+                onClick={onClose}
                 className="block px-3 py-3 rounded-xl font-medium text-text-secondary hover:bg-bg-tertiary hover:text-primary transition-colors"
               >
                 Dashboard
@@ -92,28 +101,32 @@ export function MobileNav({
               {user.groups.includes("admin") && (
                 <Link
                   href="/admin"
+                  onClick={onClose}
                   className="block px-3 py-3 rounded-xl font-medium text-text-secondary hover:bg-bg-tertiary hover:text-primary transition-colors"
                 >
                   Admin
                 </Link>
               )}
-              <Link
-                href="/auth/logout"
-                className="block px-3 py-3 rounded-xl font-medium text-error hover:bg-error/5 hover:text-error transition-colors"
+              <button
+                type="button"
+                onClick={handleSignOut}
+                className="w-full text-left block px-3 py-3 rounded-xl font-medium text-error hover:bg-error/5 hover:text-error transition-colors"
               >
                 Sign out
-              </Link>
+              </button>
             </div>
           ) : (
             <div className="pt-4 border-t border-border space-y-3">
               <Link
                 href="/auth/login"
+                onClick={onClose}
                 className="block px-3 py-3 rounded-xl font-medium text-text-primary text-center border border-border hover:bg-bg-tertiary transition-colors"
               >
                 Sign in
               </Link>
               <Link
                 href="/auth/register"
+                onClick={onClose}
                 className="block px-3 py-3 rounded-xl font-medium text-white text-center bg-primary hover:bg-primary-hover transition-colors"
               >
                 Get started

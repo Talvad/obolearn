@@ -108,6 +108,27 @@ export function signOut(): void {
   if (user) user.signOut();
 }
 
+/** Sign out from Cognito and clear the server-side session cookie. */
+export async function signOutAndClearSession(): Promise<void> {
+  signOut();
+  await fetch("/api/auth/signout", { method: "POST" });
+}
+
+/** Sign out, clear the session cookie, and return to the home page. */
+export async function signOutAndRedirect(router: {
+  push: (href: string) => void;
+  refresh: () => void;
+}): Promise<void> {
+  try {
+    await signOutAndClearSession();
+  } catch (err) {
+    console.error("Sign out failed:", err);
+  } finally {
+    router.push("/");
+    router.refresh();
+  }
+}
+
 /** Get the current session (refreshes tokens if needed). Returns null if not signed in. */
 export async function getCurrentSession(): Promise<CognitoUserSession | null> {
   return new Promise((resolve) => {

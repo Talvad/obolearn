@@ -12,6 +12,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ChevronDown,
   LayoutDashboard,
@@ -26,8 +27,9 @@ import {
   MenuSeparator,
   MenuLabel,
 } from "@/components/ui/Menu";
+import { signOutAndRedirect } from "@/lib/auth/cognito";
 
-const HOVER_CLOSE_DELAY_MS = 160;
+const HOVER_CLOSE_DELAY_MS = 180;
 
 interface UserMenuProps {
   user: {
@@ -40,7 +42,12 @@ interface UserMenuProps {
 
 export function UserMenu({ user }: UserMenuProps) {
   const [open, setOpen] = useState(false);
+  const router = useRouter();
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const openedByHover = useRef(false);
+  const closedByHover = useRef(false);
+  const ignoreNextClose = useRef(false);
 
   const cancelClose = () => {
     if (closeTimer.current) {
@@ -49,22 +56,60 @@ export function UserMenu({ user }: UserMenuProps) {
     }
   };
 
-  const openMenu = () => {
+  const handleOpenChange = (nextOpen: boolean) => {
+    if (!nextOpen && ignoreNextClose.current) {
+      ignoreNextClose.current = false;
+      return;
+    }
     cancelClose();
-    setOpen(true);
+    if (!nextOpen) {
+      openedByHover.current = false;
+    }
+    setOpen(nextOpen);
   };
 
-  const scheduleClose = () => {
+  const scheduleClose = (event: React.PointerEvent) => {
+    // Only auto-close on pointer leave when the menu was opened via mouse hover.
+    if (event.pointerType !== "mouse" || !openedByHover.current) return;
     cancelClose();
-    closeTimer.current = setTimeout(() => setOpen(false), HOVER_CLOSE_DELAY_MS);
+    closeTimer.current = setTimeout(() => {
+      openedByHover.current = false;
+      closedByHover.current = true;
+      setOpen(false);
+    }, HOVER_CLOSE_DELAY_MS);
   };
 
   // Clear any pending timer when the menu unmounts.
   useEffect(() => cancelClose, []);
 
-  const handleHoverOpen = (event: React.PointerEvent) => {
+  const handleTriggerPointerEnter = (event: React.PointerEvent) => {
     // Touch and pen taps should not trigger the hover behaviour.
-    if (event.pointerType === "mouse") openMenu();
+    if (event.pointerType !== "mouse") return;
+    cancelClose();
+    if (!open) {
+      openedByHover.current = true;
+      setOpen(true);
+    }
+  };
+
+  const handleTriggerPointerDown = (event: React.PointerEvent) => {
+    if (event.button === 0 && !event.ctrlKey && openedByHover.current) {
+      // Pin a hover-opened menu open when clicked instead of immediately toggling it closed.
+      openedByHover.current = false;
+      if (open) {
+        ignoreNextClose.current = true;
+      }
+    }
+  };
+
+  const handleContentPointerEnter = (event: React.PointerEvent) => {
+    if (event.pointerType === "mouse") {
+      cancelClose();
+    }
+  };
+
+  const handleSignOut = () => {
+    void signOutAndRedirect(router);
   };
 
   const displayName = user.name?.trim() || user.email;
@@ -72,13 +117,15 @@ export function UserMenu({ user }: UserMenuProps) {
   const isAdmin = user.groups.includes("admin");
 
   return (
-    <Menu open={open} onOpenChange={setOpen}>
+    <Menu modal={false} open={open} onOpenChange={handleOpenChange}>
       <MenuTrigger asChild>
         <button
+          ref={triggerRef}
           type="button"
           aria-label="Open user menu"
-          onPointerEnter={handleHoverOpen}
+          onPointerEnter={handleTriggerPointerEnter}
           onPointerLeave={scheduleClose}
+          onPointerDown={handleTriggerPointerDown}
           className="group flex items-center gap-2 rounded-full border border-border bg-bg-primary p-1 pr-2.5 transition-colors hover:border-primary/30 hover:bg-bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 data-[state=open]:border-primary/30 data-[state=open]:bg-bg-secondary"
         >
           <span className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 font-heading text-sm font-bold text-primary">
@@ -95,8 +142,20 @@ export function UserMenu({ user }: UserMenuProps) {
         align="end"
         alignOffset={-4}
         className="w-64"
-        onPointerEnter={openMenu}
+        onPointerEnter={handleContentPointerEnter}
         onPointerLeave={scheduleClose}
+        onCloseAutoFocus={(event) => {
+          if (closedByHover.current) {
+            closedByHover.current = false;
+            event.preventDefault();
+          }
+        }}
+        onPointerDownOutside={(event) => {
+          const target = event.detail.originalEvent.target;
+          if (target instanceof Node && triggerRef.current?.contains(target)) {
+            event.preventDefault();
+          }
+        }}
       >
         <MenuLabel>
           <div className="flex items-center gap-3">
@@ -136,11 +195,9 @@ export function UserMenu({ user }: UserMenuProps) {
 
         <MenuSeparator />
 
-        <MenuItem asChild variant="destructive">
-          <Link href="/auth/logout">
-            <LogOut className="h-4 w-4" aria-hidden="true" />
-            Sign out
-          </Link>
+        <MenuItem variant="destructive" onSelect={handleSignOut}>
+          <LogOut className="h-4 w-4" aria-hidden="true" />
+          Sign out
         </MenuItem>
       </MenuContent>
     </Menu>
