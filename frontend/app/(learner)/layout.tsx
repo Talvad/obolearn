@@ -1,12 +1,12 @@
 import { Suspense } from "react";
-import { Header } from "@/components/ui/Header";
+import Header from "@/components/ui/Header";
 
 function HeaderFallback() {
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-ink bg-paper-soft/95">
+    <header className="sticky top-0 z-40 border-b border-border bg-bg-primary/80 backdrop-blur-md">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex h-16 items-center">
-        <span className="font-display text-xl font-semibold text-ink">
-          Obo<span className="italic text-terracotta">Learn</span>
+        <span className="font-heading text-xl font-semibold text-text-primary">
+          Obo<span className="italic text-primary">Learn</span>
         </span>
       </div>
     </header>

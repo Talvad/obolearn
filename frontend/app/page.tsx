@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { listPublicCourses } from "@/lib/api/client";
 import { CourseCard } from "@/components/course/CourseCard";
-import { Header } from "@/components/ui/Header";
+import Header from "@/components/ui/Header";
 import { Section } from "@/components/ui/Section";
 
 function HeaderFallback() {
