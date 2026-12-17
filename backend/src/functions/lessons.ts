@@ -59,6 +59,8 @@ export const createLesson: RouteHandler = async (event) => {
       order,
       title: body.title,
       description: body.description,
+      contentType: body.contentType ?? "video",
+      textContent: body.textContent,
       videoDurationSeconds: body.videoDurationSeconds,
       createdAt: new Date().toISOString(),
       updatedAt: new Date().toISOString(),
@@ -138,6 +140,8 @@ export const updateLesson: RouteHandler = async (event) => {
     const allowedFields = [
       "title",
       "description",
+      "contentType",
+      "textContent",
       "videoDurationSeconds",
       "order",
       "videoKey",
