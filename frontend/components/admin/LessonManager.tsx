@@ -15,6 +15,8 @@ import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Badge } from "@/components/ui/Badge";
 import { ProgressBar } from "@/components/ui/ProgressBar";
+import { LessonTextEditor } from "@/components/video/LessonTextEditor";
+import { sanitizeHtml } from "@/lib/utils/sanitize-html";
 
 const CONTENT_TYPE_OPTIONS: ContentType[] = ["video", "text", "both"];
 
@@ -67,7 +69,7 @@ export function LessonManager({
             title: newTitle,
             description: newDescription,
             contentType: newContentType,
-            textContent: newTextContent || undefined,
+            textContent: newTextContent ? sanitizeHtml(newTextContent) : undefined,
           },
           token,
         );
@@ -141,7 +143,12 @@ export function LessonManager({
 
   const handleTextSave = async (lessonId: string, textContent: string) => {
     try {
-      const updated = await updateLesson(courseId, lessonId, { textContent }, token);
+      const updated = await updateLesson(
+        courseId,
+        lessonId,
+        { textContent: sanitizeHtml(textContent) },
+        token,
+      );
       setLessons((prev) =>
         prev.map((l) => (l.lessonId === lessonId ? updated : l)),
       );
@@ -231,13 +238,9 @@ export function LessonManager({
               <label htmlFor="lesson-text" className="overline text-ink-soft">
                 Lesson text
               </label>
-              <textarea
-                id="lesson-text"
+              <LessonTextEditor
                 value={newTextContent}
-                onChange={(e) => setNewTextContent(e.target.value)}
-                rows={6}
-                className="block w-full rounded-[2px] border-2 border-line bg-cream px-4 py-2.5 text-sm text-ink transition-colors focus:outline-none focus:border-ink focus:shadow-print-sm"
-                placeholder="Write your lesson text here…"
+                onChange={(html) => setNewTextContent(html)}
               />
             </div>
           )}
@@ -305,13 +308,11 @@ export function LessonManager({
                   {/* Text editor for existing text/both lessons */}
                   {hasText(lesson) && (
                     <div className="flex flex-col gap-1.5">
-                      <textarea
+                      <LessonTextEditor
                         value={lesson.textContent ?? ""}
-                        onChange={(e) =>
-                          handleTextSave(lesson.lessonId, e.target.value)
+                        onChange={(html) =>
+                          handleTextSave(lesson.lessonId, html)
                         }
-                        rows={3}
-                        className="block w-full rounded-[2px] border-2 border-line bg-cream px-3 py-2 text-sm text-ink transition-colors focus:outline-none focus:border-ink focus:shadow-print-sm"
                         placeholder="No lesson text"
                       />
                     </div>

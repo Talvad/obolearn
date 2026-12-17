@@ -118,13 +118,12 @@ async function LessonContent({ params }: PageProps) {
               />
             )}
             {lesson.textContent && (
-              <div className="rounded-[4px] border-2 border-ink bg-paper-deep p-6 text-ink-soft leading-relaxed whitespace-pre-line">
-                {lesson.textContent.split("\n\n").map((para, i) => (
-                  <p key={i} className="mb-4">
-                    {para}
-                  </p>
-                ))}
-              </div>
+              <div
+                className="rounded-[4px] border-2 border-ink bg-paper-deep p-6 text-ink-soft leading-relaxed"
+                dangerouslySetInnerHTML={{
+                  __html: lesson.textContent,
+                }}
+              />
             )}
             {!lesson.videoKey && !lesson.textContent && (
               <div className="rounded-[4px] border-2 border-ink bg-paper-deep flex flex-col items-center justify-center gap-4 text-ink-soft min-h-[300px]">
