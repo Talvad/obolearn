@@ -7,9 +7,9 @@ interface IconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const variants: Record<string, string> = {
-  default: "bg-ink text-cream hover:bg-forest",
-  outline: "border-2 border-ink text-ink hover:bg-ink hover:text-cream",
-  ghost: "text-ink-soft hover:bg-ink/5 hover:text-ink",
+  default: "bg-primary text-white hover:bg-primary-hover",
+  outline: "border border-border text-foreground hover:bg-surface",
+  ghost: "text-muted-soft hover:bg-surface hover:text-foreground",
 };
 
 const sizes: Record<string, string> = {
@@ -26,7 +26,7 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(
     return (
       <button
         ref={ref}
-        className={`${variants[variant]} ${sizes[size]} rounded-[2px] flex items-center justify-center transition-colors duration-150 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta ${className}`}
+        className={`${variants[variant]} ${sizes[size]} rounded-md flex items-center justify-center transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary ${className}`}
         {...props}
       >
         {icon}

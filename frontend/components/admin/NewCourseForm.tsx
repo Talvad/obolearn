@@ -49,16 +49,16 @@ export function NewCourseForm() {
   return (
     <div className="max-w-2xl">
       <div className="mb-6">
-        <p className="overline text-terracotta mb-2">Studio</p>
-        <h1 className="font-display text-3xl font-semibold text-ink tracking-tight mb-2">
+        <p className="overline text-accent mb-2">Studio</p>
+        <h1 className="text-2xl font-semibold text-foreground tracking-tight mb-2">
           New course
         </h1>
-        <p className="text-sm text-ink-soft">
+        <p className="text-sm text-muted">
           Create a new course to start teaching
         </p>
       </div>
 
-      <div className="rounded-[4px] border-2 border-ink bg-cream shadow-print p-8">
+      <div className="rounded-lg border border-border bg-background shadow-sm p-8">
         {error && <Alert type="error" message={error} className="mb-6" />}
 
         <form onSubmit={handleSubmit} className="space-y-5">
@@ -72,7 +72,7 @@ export function NewCourseForm() {
           />
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="description" className="overline text-ink-soft">
+            <label htmlFor="description" className="text-sm font-medium text-foreground">
               Description
             </label>
             <textarea
@@ -82,7 +82,7 @@ export function NewCourseForm() {
               required
               rows={5}
               placeholder="What will learners take away from this course?"
-              className="block w-full rounded-[2px] border-2 border-line bg-cream px-4 py-2.5 text-sm text-ink placeholder:text-ink-soft/60 transition-colors focus:outline-none focus:border-ink focus:shadow-print-sm"
+              className="block w-full rounded-md border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-soft/60 transition-colors focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
             />
           </div>
 
@@ -105,10 +105,10 @@ export function NewCourseForm() {
             hint="Use a high-quality image (16:9 aspect ratio recommended)"
           />
 
-          <div className="flex justify-end gap-3 pt-4 border-t-2 border-line">
+          <div className="flex justify-end gap-3 pt-4 border-t border-border">
             <Button
               type="button"
-              variant="secondary"
+              variant="outline"
               onClick={() => router.back()}
             >
               Cancel

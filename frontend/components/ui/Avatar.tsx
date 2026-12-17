@@ -11,8 +11,8 @@ interface AvatarProps {
 const sizeClasses: Record<string, string> = {
   sm: "h-8 w-8 text-xs",
   md: "h-10 w-10 text-sm",
-  lg: "h-14 w-14 text-base",
-  xl: "h-20 w-20 text-lg",
+  lg: "h-12 w-12 text-base",
+  xl: "h-14 w-14 text-lg",
 };
 
 export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
@@ -29,7 +29,7 @@ export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
     return (
       <div
         ref={ref}
-        className={`inline-flex items-center justify-center rounded-full border-2 border-ink bg-forest font-display font-semibold text-cream text-center shadow-print-sm ${sizeClasses[size]} ${className}`}
+        className={`inline-flex items-center justify-center rounded-full border border-border bg-surface font-medium text-foreground text-center ${sizeClasses[size]} ${className}`}
       >
         {src ? (
           <img
@@ -41,7 +41,7 @@ export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
           <span>{getInitials(name)}</span>
         ) : (
           <svg
-            className="h-1/2 w-1/2 mx-auto"
+            className="h-1/2 w-1/2 mx-auto text-muted-soft"
             fill="currentColor"
             viewBox="0 0 24 24"
             aria-hidden="true"

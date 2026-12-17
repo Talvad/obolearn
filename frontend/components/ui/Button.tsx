@@ -2,24 +2,24 @@ import * as React from "react";
 import { cva, type VariantProps } from "class-variance-authority";
 
 const buttonVariants = cva(
-  "press inline-flex items-center justify-center gap-2 rounded-[2px] font-semibold tracking-wide focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta disabled:cursor-not-allowed disabled:opacity-60 disabled:shadow-none disabled:translate-y-0",
+  "inline-flex items-center justify-center gap-2 rounded-md font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50",
   {
     variants: {
       variant: {
         primary:
-          "bg-forest text-cream border-2 border-ink shadow-print-sm hover:shadow-print hover:bg-forest-deep",
+          "bg-primary text-white hover:bg-primary-hover focus-visible:ring-primary",
         secondary:
-          "bg-cream text-ink border-2 border-ink shadow-print-sm hover:shadow-print hover:bg-paper-soft",
-        danger:
-          "bg-terracotta text-cream border-2 border-ink shadow-print-sm hover:shadow-print hover:brightness-95",
-        ghost:
-          "text-ink underline-offset-4 hover:underline hover:bg-ink/5 border-2 border-transparent",
+          "bg-surface text-foreground border border-border hover:bg-surface-soft focus-visible:ring-primary",
         outline:
-          "bg-transparent text-ink border-2 border-ink hover:bg-ink hover:text-cream disabled:hover:bg-transparent disabled:hover:text-ink",
+          "border border-border text-foreground hover:bg-surface focus-visible:ring-primary",
+        ghost:
+          "text-foreground hover:bg-surface-soft hover:text-primary focus-visible:ring-primary",
+        danger:
+          "bg-error text-white hover:bg-error/90 focus-visible:ring-error",
       },
       size: {
-        sm: "px-3 py-1.5 text-xs uppercase tracking-wider",
-        md: "px-5 py-2.5 text-sm",
+        sm: "px-3 py-1.5 text-xs",
+        md: "px-4 py-2 text-sm",
         lg: "px-6 py-3 text-base",
       },
     },
@@ -51,7 +51,7 @@ const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
       >
         {loading && (
           <svg
-            className="animate-spin h-5 w-5"
+            className="animate-spin h-4 w-4 mr-2"
             xmlns="http://www.w3.org/2000/svg"
             fill="none"
             viewBox="0 0 24 24"

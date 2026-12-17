@@ -7,10 +7,10 @@ import { Section } from "@/components/ui/Section";
 
 function HeaderFallback() {
   return (
-    <header className="sticky top-0 z-40 border-b-2 border-ink bg-paper-soft/95">
+    <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex h-16 items-center">
-        <span className="font-display text-xl font-semibold text-ink">
-          Obo<span className="italic text-terracotta">Learn</span>
+        <span className="font-display text-xl font-semibold text-foreground">
+          Obo<span className="italic text-accent">Learn</span>
         </span>
       </div>
     </header>
@@ -31,50 +31,35 @@ export default async function HomePage() {
       </Suspense>
       <main>
         {/* Hero */}
-        <section className="grain relative overflow-hidden border-b-2 border-ink bg-paper py-24 px-4">
-          {/* Decorative corner rule */}
-          <div
-            className="absolute top-8 right-8 hidden lg:block h-32 w-32 border-t-2 border-r-2 border-terracotta"
-            aria-hidden="true"
-          />
-          <div
-            className="absolute bottom-8 left-8 hidden lg:block h-32 w-32 border-b-2 border-l-2 border-forest"
-            aria-hidden="true"
-          />
-
+        <section className="relative overflow-hidden border-b border-border bg-background py-20 px-4">
           <div className="mx-auto max-w-5xl text-left md:text-center space-y-8 relative z-10">
-            <div className="reveal inline-flex items-center gap-2 rounded-[2px] border-2 border-ink bg-gold px-4 py-2 text-ink text-xs font-semibold uppercase tracking-widest shadow-print-sm">
+            <div className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-4 py-2 text-foreground text-xs font-semibold uppercase tracking-widest shadow-sm">
               New courses added weekly
             </div>
             <h1
-              className="reveal font-display text-5xl md:text-6xl lg:text-7xl font-semibold text-ink leading-[1.05] tracking-tight"
-              style={{ animationDelay: "0.08s" }}
+              className="font-display text-4xl md:text-5xl lg:text-6xl font-semibold text-foreground leading-[1.1] tracking-tight"
             >
               Learn at your own pace.
               <br />
-              <span className="italic text-terracotta">For free.</span>
+              <span className="italic text-accent">For free.</span>
             </h1>
             <p
-              className="reveal text-lg md:text-xl text-ink-soft max-w-2xl md:mx-auto leading-relaxed"
-              style={{ animationDelay: "0.16s" }}
+              className="text-lg md:text-xl text-muted max-w-2xl md:mx-auto leading-relaxed"
             >
               Master new skills with our comprehensive video courses. Track your
               progress, earn certificates, and advance your career — all for
               free.
             </p>
-            <div
-              className="reveal flex items-center justify-start md:justify-center gap-4 flex-wrap"
-              style={{ animationDelay: "0.24s" }}
-            >
+            <div className="flex items-center justify-start md:justify-center gap-4 flex-wrap">
               <Link
                 href="/courses"
-                className="press inline-flex items-center justify-center gap-2 rounded-[2px] border-2 border-ink bg-forest px-8 py-3 text-cream font-semibold text-lg shadow-print hover:shadow-print-terracotta transition-all"
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-background px-8 py-3 text-foreground font-semibold text-lg shadow-sm hover:bg-surface transition-colors"
               >
                 Browse courses
               </Link>
               <Link
                 href="/auth/register"
-                className="press inline-flex items-center justify-center gap-2 rounded-[2px] border-2 border-ink bg-cream px-8 py-3 text-ink font-semibold text-lg shadow-print-sm hover:shadow-print transition-all"
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-primary bg-primary px-8 py-3 text-white font-semibold text-lg hover:bg-primary-hover transition-colors"
               >
                 Create account
               </Link>
@@ -83,9 +68,9 @@ export default async function HomePage() {
         </section>
 
         {/* Stats band */}
-        <section className="border-b-2 border-ink bg-forest text-cream">
+        <section className="border-b border-border bg-surface">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
-            <div className="grid grid-cols-2 md:grid-cols-4 divide-y-2 md:divide-y-0 md:divide-x-2 divide-cream/25">
+            <div className="grid grid-cols-2 md:grid-cols-4 divide-y divide-border md:divide-y-0 md:divide-x divide-x-border">
               {[
                 ["50+", "Courses"],
                 ["10k+", "Learners"],
@@ -93,10 +78,10 @@ export default async function HomePage() {
                 ["24/7", "Access"],
               ].map(([value, label]) => (
                 <div key={label} className="text-center py-4 md:py-0">
-                  <div className="font-display text-3xl font-semibold">
+                  <div className="text-2xl font-semibold text-foreground">
                     {value}
                   </div>
-                  <div className="overline text-cream/80 mt-1">{label}</div>
+                  <div className="overline text-muted-soft mt-1">{label}</div>
                 </div>
               ))}
             </div>
@@ -104,7 +89,7 @@ export default async function HomePage() {
         </section>
 
         {/* Featured courses */}
-        <div className="bg-paper-soft">
+        <div className="bg-background">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Section
               overline="From the catalog"
@@ -120,12 +105,12 @@ export default async function HomePage() {
                     {[1, 2, 3, 4].map((i) => (
                       <div
                         key={i}
-                        className="rounded-[4px] border-2 border-line overflow-hidden animate-pulse"
+                        className="rounded-lg border border-border overflow-hidden animate-pulse"
                       >
-                        <div className="h-44 bg-line/60" />
+                        <div className="h-44 bg-border-soft" />
                         <div className="p-5 space-y-3">
-                          <div className="h-5 bg-line/60 rounded w-3/4" />
-                          <div className="h-3 bg-line/60 rounded w-full" />
+                          <div className="h-4 bg-border-soft rounded w-3/4" />
+                          <div className="h-3 bg-border-soft rounded w-full" />
                         </div>
                       </div>
                     ))}
@@ -139,24 +124,24 @@ export default async function HomePage() {
         </div>
 
         {/* CTA band */}
-        <section className="hatch border-t-2 border-ink bg-terracotta py-20 px-4">
+        <section className="py-20 px-4 border-t border-border">
           <div className="mx-auto max-w-4xl text-center space-y-6">
-            <h2 className="font-display text-3xl md:text-4xl font-semibold text-cream">
+            <h2 className="text-3xl md:text-4xl font-semibold text-foreground">
               Ready to start learning?
             </h2>
-            <p className="text-lg text-cream/90 max-w-2xl mx-auto">
+            <p className="text-lg text-muted max-w-2xl mx-auto">
               Join thousands of learners today. All courses are free to start.
             </p>
             <div className="flex items-center justify-center gap-4 flex-wrap">
               <Link
                 href="/auth/register"
-                className="press inline-flex items-center justify-center gap-2 rounded-[2px] border-2 border-ink bg-cream px-6 py-3 text-ink font-semibold text-lg shadow-print-sm hover:shadow-print transition-all"
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-background px-6 py-3 text-foreground font-semibold text-lg shadow-sm hover:bg-surface transition-colors"
               >
                 Create free account
               </Link>
               <Link
                 href="/courses"
-                className="press inline-flex items-center justify-center gap-2 rounded-[2px] border-2 border-ink bg-forest px-6 py-3 text-cream font-semibold text-lg shadow-print-sm hover:shadow-print transition-all"
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-primary bg-primary px-6 py-3 text-white font-semibold text-lg hover:bg-primary-hover transition-colors"
               >
                 View all courses
               </Link>
@@ -164,16 +149,16 @@ export default async function HomePage() {
           </div>
         </section>
       </main>
-      <footer className="border-t-2 border-ink bg-paper py-12">
+      <footer className="border-t border-border bg-background py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
             <div>
-              <h3 className="overline text-ink mb-4">OboLearn</h3>
-              <ul className="space-y-2 text-sm text-ink-soft">
+              <h3 className="overline text-foreground mb-4">OboLearn</h3>
+              <ul className="space-y-2 text-sm text-muted">
                 <li>
                   <Link
                     href="/courses"
-                    className="hover:text-terracotta underline-offset-4 hover:underline transition-colors"
+                    className="hover:text-primary underline-offset-4 hover:underline transition-colors"
                   >
                     Courses
                   </Link>
@@ -181,7 +166,7 @@ export default async function HomePage() {
                 <li>
                   <Link
                     href="/about"
-                    className="hover:text-terracotta underline-offset-4 hover:underline transition-colors"
+                    className="hover:text-primary underline-offset-4 hover:underline transition-colors"
                   >
                     About
                   </Link>
@@ -189,7 +174,7 @@ export default async function HomePage() {
                 <li>
                   <Link
                     href="/contact"
-                    className="hover:text-terracotta underline-offset-4 hover:underline transition-colors"
+                    className="hover:text-primary underline-offset-4 hover:underline transition-colors"
                   >
                     Contact
                   </Link>
@@ -197,12 +182,12 @@ export default async function HomePage() {
               </ul>
             </div>
             <div>
-              <h3 className="overline text-ink mb-4">Resources</h3>
-              <ul className="space-y-2 text-sm text-ink-soft">
+              <h3 className="overline text-foreground mb-4">Resources</h3>
+              <ul className="space-y-2 text-sm text-muted">
                 <li>
                   <Link
                     href="/blog"
-                    className="hover:text-terracotta underline-offset-4 hover:underline transition-colors"
+                    className="hover:text-primary underline-offset-4 hover:underline transition-colors"
                   >
                     Blog
                   </Link>
@@ -210,7 +195,7 @@ export default async function HomePage() {
                 <li>
                   <Link
                     href="/faq"
-                    className="hover:text-terracotta underline-offset-4 hover:underline transition-colors"
+                    className="hover:text-primary underline-offset-4 hover:underline transition-colors"
                   >
                     FAQ
                   </Link>
@@ -218,7 +203,7 @@ export default async function HomePage() {
                 <li>
                   <Link
                     href="/help"
-                    className="hover:text-terracotta underline-offset-4 hover:underline transition-colors"
+                    className="hover:text-primary underline-offset-4 hover:underline transition-colors"
                   >
                     Help Center
                   </Link>
@@ -226,12 +211,12 @@ export default async function HomePage() {
               </ul>
             </div>
             <div>
-              <h3 className="overline text-ink mb-4">Company</h3>
-              <ul className="space-y-2 text-sm text-ink-soft">
+              <h3 className="overline text-foreground mb-4">Company</h3>
+              <ul className="space-y-2 text-sm text-muted">
                 <li>
                   <Link
                     href="/careers"
-                    className="hover:text-terracotta underline-offset-4 hover:underline transition-colors"
+                    className="hover:text-primary underline-offset-4 hover:underline transition-colors"
                   >
                     Careers
                   </Link>
@@ -239,7 +224,7 @@ export default async function HomePage() {
                 <li>
                   <Link
                     href="/privacy"
-                    className="hover:text-terracotta underline-offset-4 hover:underline transition-colors"
+                    className="hover:text-primary underline-offset-4 hover:underline transition-colors"
                   >
                     Privacy
                   </Link>
@@ -247,7 +232,7 @@ export default async function HomePage() {
                 <li>
                   <Link
                     href="/terms"
-                    className="hover:text-terracotta underline-offset-4 hover:underline transition-colors"
+                    className="hover:text-primary underline-offset-4 hover:underline transition-colors"
                   >
                     Terms
                   </Link>
@@ -255,11 +240,11 @@ export default async function HomePage() {
               </ul>
             </div>
             <div>
-              <h3 className="overline text-ink mb-4">Connect</h3>
+              <h3 className="overline text-foreground mb-4">Connect</h3>
               <div className="flex gap-4">
                 <a
                   href="#"
-                  className="text-ink-soft hover:text-terracotta transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
+                  className="text-muted hover:text-primary transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
                 >
                   <span className="sr-only">Facebook</span>
                   <svg
@@ -273,7 +258,7 @@ export default async function HomePage() {
                 </a>
                 <a
                   href="#"
-                  className="text-ink-soft hover:text-terracotta transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
+                  className="text-muted hover:text-primary transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
                 >
                   <span className="sr-only">Twitter</span>
                   <svg
@@ -287,7 +272,7 @@ export default async function HomePage() {
                 </a>
                 <a
                   href="#"
-                  className="text-ink-soft hover:text-terracotta transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
+                  className="text-muted hover:text-primary transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
                 >
                   <span className="sr-only">LinkedIn</span>
                   <svg
@@ -302,7 +287,7 @@ export default async function HomePage() {
               </div>
             </div>
           </div>
-          <div className="border-t-2 border-line pt-8 text-center text-sm text-ink-soft">
+          <div className="border-t border-border pt-8 text-center text-sm text-muted">
             © 2025 OboLearn. All rights reserved.
           </div>
         </div>
@@ -316,14 +301,14 @@ async function FeaturedCourses() {
 
   if (courses.length === 0) {
     return (
-      <div className="rounded-[4px] border-2 border-dashed border-ink/40 bg-cream p-16 text-center text-ink-soft">
+      <div className="rounded-lg border-2 border-dashed border-border/50 bg-surface p-16 text-center text-muted">
         <p className="font-display text-xl">Courses coming soon.</p>
       </div>
     );
   }
 
   return (
-    <div className="stagger grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
       {courses.map((course) => (
         <CourseCard key={course.courseId} course={course} />
       ))}

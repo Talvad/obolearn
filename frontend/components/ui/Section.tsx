@@ -18,21 +18,20 @@ export function Section({
   id,
 }: SectionProps) {
   return (
-    <section id={id} className={`py-16 ${className}`}>
+    <section id={id} className={`py-12 ${className}`}>
       {(title || subtitle) && (
-        <div className="mb-10 max-w-2xl">
+        <div className="mb-8 max-w-2xl">
           {overline && (
-            <p className="overline text-terracotta mb-3">{overline}</p>
+            <p className="overline text-muted-soft mb-2">{overline}</p>
           )}
           {title && (
-            <h2 className="font-display text-3xl md:text-4xl font-semibold text-ink mb-3 leading-tight tracking-tight">
+            <h2 className="text-2xl md:text-3xl font-semibold text-foreground mb-2 leading-tight tracking-tight">
               {title}
             </h2>
           )}
           {subtitle && (
-            <p className="text-lg text-ink-soft leading-relaxed">{subtitle}</p>
+            <p className="text-muted leading-relaxed">{subtitle}</p>
           )}
-          <div className="mt-6 h-[3px] w-16 bg-terracotta" aria-hidden="true" />
         </div>
       )}
       {children}

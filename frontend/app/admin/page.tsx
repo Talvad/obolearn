@@ -16,7 +16,7 @@ export const metadata = { title: "Admin — OboLearn" };
 export default function AdminPage() {
   return (
     <Suspense
-      fallback={<div className="animate-pulse h-32 bg-line/60 rounded-[4px]" />}
+      fallback={<div className="animate-pulse h-32 bg-border-soft rounded-lg" />}
     >
       <AdminContent />
     </Suspense>
@@ -24,7 +24,6 @@ export default function AdminPage() {
 }
 
 async function AdminContent() {
-  // AdminAuthGuard calls cookies() — safe inside this Suspense boundary
   return (
     <AdminAuthGuard>
       <AdminCourseList />
@@ -40,30 +39,16 @@ async function AdminCourseList() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <p className="overline text-terracotta mb-2">Studio</p>
-          <h1 className="font-display text-3xl font-semibold text-ink tracking-tight">
+          <p className="overline text-accent mb-2">Studio</p>
+          <h1 className="text-2xl font-semibold text-foreground tracking-tight">
             Courses
           </h1>
-          <p className="text-sm text-ink-soft mt-1">
+          <p className="text-sm text-muted mt-1">
             Manage your course content and lessons
           </p>
         </div>
         <Link href="/admin/courses/new">
-          <Button>
-            <svg
-              className="h-5 w-5"
-              fill="none"
-              viewBox="0 0 24 24"
-              stroke="currentColor"
-              aria-hidden="true"
-            >
-              <path
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth={2}
-                d="M12 4v16m8-8H4"
-              />
-            </svg>
+          <Button size="sm">
             New course
           </Button>
         </Link>
@@ -71,40 +56,40 @@ async function AdminCourseList() {
 
       {courses.length === 0 ? (
         <Card padding="lg" className="text-center">
-          <div className="mx-auto h-16 w-16 rounded-full border-2 border-ink bg-paper-soft flex items-center justify-center mb-4">
+          <div className="mx-auto h-16 w-16 rounded-full border border-border bg-surface flex items-center justify-center mb-4">
             <span className="text-3xl" aria-hidden="true">
               📚
             </span>
           </div>
-          <h3 className="font-display text-xl font-semibold text-ink mb-2">
+          <h3 className="text-xl font-semibold text-foreground mb-2">
             No courses yet
           </h3>
-          <p className="text-ink-soft mb-6">
+          <p className="text-muted mb-6">
             Create your first course to get started
           </p>
           <Link
             href="/admin/courses/new"
-            className="press inline-flex items-center justify-center rounded-[2px] border-2 border-ink bg-forest px-6 py-3 text-cream font-semibold shadow-print-sm hover:shadow-print transition-all"
+            className="inline-flex items-center justify-center rounded-md border border-border bg-background px-6 py-3 text-foreground font-semibold shadow-sm hover:bg-surface transition-colors"
           >
             Create your first course
           </Link>
         </Card>
       ) : (
-        <div className="rounded-[4px] border-2 border-ink bg-cream shadow-print-sm overflow-hidden">
+        <div className="rounded-lg border border-border bg-background shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="min-w-full divide-y-2 divide-line">
-              <thead className="bg-paper-soft">
+            <table className="min-w-full divide-y divide-border">
+              <thead className="bg-surface">
                 <tr>
-                  <th className="px-6 py-4 text-left overline text-ink-soft">
+                  <th className="px-6 py-4 text-left text-xs font-medium text-muted-soft uppercase tracking-wider">
                     Title
                   </th>
-                  <th className="px-6 py-4 text-left overline text-ink-soft">
+                  <th className="px-6 py-4 text-left text-xs font-medium text-muted-soft uppercase tracking-wider">
                     Status
                   </th>
-                  <th className="px-6 py-4 text-left overline text-ink-soft">
+                  <th className="px-6 py-4 text-left text-xs font-medium text-muted-soft uppercase tracking-wider">
                     Lessons
                   </th>
-                  <th className="px-6 py-4 text-left overline text-ink-soft">
+                  <th className="px-6 py-4 text-left text-xs font-medium text-muted-soft uppercase tracking-wider">
                     Updated
                   </th>
                   <th className="relative px-6 py-3">
@@ -112,39 +97,39 @@ async function AdminCourseList() {
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y-2 divide-line">
+              <tbody className="divide-y divide-border">
                 {courses.map((course) => (
                   <tr
                     key={course.courseId}
-                    className="hover:bg-paper-soft/60 transition-colors"
+                    className="hover:bg-surface-soft transition-colors"
                   >
                     <td className="px-6 py-4">
                       <div>
-                        <p className="font-semibold text-ink">{course.title}</p>
-                        <p className="text-sm text-ink-soft truncate max-w-xs">
+                        <p className="font-medium text-foreground">{course.title}</p>
+                        <p className="text-sm text-muted truncate max-w-xs">
                           {course.description}
                         </p>
                       </div>
                     </td>
                     <td className="px-6 py-4">
                       <Badge
-                        color={
-                          course.status === "published" ? "green" : "yellow"
+                        variant={
+                          course.status === "published" ? "success" : "warning"
                         }
                       >
                         {course.status}
                       </Badge>
                     </td>
-                    <td className="px-6 py-4 text-sm text-ink-soft">
+                    <td className="px-6 py-4 text-sm text-muted">
                       {course.lessonCount}
                     </td>
-                    <td className="px-6 py-4 text-sm text-ink-soft">
+                    <td className="px-6 py-4 text-sm text-muted">
                       {new Date(course.updatedAt).toLocaleDateString()}
                     </td>
                     <td className="px-6 py-4 text-right">
                       <Link
                         href={`/admin/courses/${course.courseId}`}
-                        className="inline-flex items-center gap-2 text-sm font-semibold text-forest underline-offset-4 hover:underline"
+                        className="inline-flex items-center gap-2 text-sm font-medium text-primary underline-offset-4 hover:underline"
                       >
                         Manage
                         <svg

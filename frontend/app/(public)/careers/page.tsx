@@ -52,15 +52,15 @@ const perks = [
 
 export default function CareersPage() {
   return (
-    <div className="grain bg-paper">
+    <div className="min-h-screen bg-background">
       {/* Hero */}
-      <section className="border-b-2 border-ink py-20 px-4">
+      <section className="border-b border-border py-16 px-4">
         <div className="mx-auto max-w-3xl">
-          <p className="overline text-terracotta mb-4">Join the team</p>
-          <h1 className="font-display text-5xl md:text-6xl font-semibold text-ink leading-[1.05] tracking-tight mb-6">
+          <p className="overline text-accent mb-4">Join the team</p>
+          <h1 className="text-4xl md:text-5xl font-semibold text-foreground leading-[1.1] tracking-tight mb-6">
             Help us change how the world learns
           </h1>
-          <p className="text-xl text-ink-soft leading-relaxed max-w-2xl">
+          <p className="text-lg text-muted leading-relaxed max-w-2xl">
             We&apos;re a small, fully-remote team on a mission to make
             education free for everyone. If you&apos;re excited by that
             mission, we&apos;d love to hear from you.
@@ -69,19 +69,19 @@ export default function CareersPage() {
       </section>
 
       {/* Perks */}
-      <section className="border-b-2 border-line py-14 px-4 bg-cream">
+      <section className="border-b border-border py-12 px-4 bg-surface">
         <div className="mx-auto max-w-5xl">
-          <p className="overline text-ink-soft mb-6">What we offer</p>
+          <p className="overline text-muted-soft mb-6">What we offer</p>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
             {perks.map((p) => (
               <div
                 key={p.label}
-                className="flex flex-col items-center text-center rounded-[4px] border-2 border-line bg-paper-soft p-4 gap-2"
+                className="flex flex-col items-center text-center rounded-lg border border-border bg-background p-4 gap-2"
               >
                 <span className="text-2xl" aria-hidden="true">
                   {p.emoji}
                 </span>
-                <span className="text-sm font-semibold text-ink">{p.label}</span>
+                <span className="text-sm font-semibold text-foreground">{p.label}</span>
               </div>
             ))}
           </div>
@@ -89,11 +89,11 @@ export default function CareersPage() {
       </section>
 
       {/* Openings */}
-      <section className="py-20 px-4">
+      <section className="py-16 px-4">
         <div className="mx-auto max-w-4xl space-y-8">
           <div>
-            <p className="overline text-terracotta mb-3">Open roles</p>
-            <h2 className="font-display text-3xl font-semibold text-ink tracking-tight">
+            <p className="overline text-accent mb-3">Open roles</p>
+            <h2 className="text-2xl font-semibold text-foreground tracking-tight">
               Current openings
             </h2>
           </div>
@@ -102,44 +102,44 @@ export default function CareersPage() {
             {openings.map((job) => (
               <div
                 key={job.title}
-                className="rounded-[4px] border-2 border-ink bg-cream p-6 shadow-print-sm"
+                className="rounded-lg border border-border bg-background p-6 shadow-sm"
               >
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div>
-                    <h3 className="font-display text-xl font-semibold text-ink mb-1">
+                    <h3 className="text-lg font-semibold text-foreground mb-1">
                       {job.title}
                     </h3>
                     <div className="flex flex-wrap gap-2">
-                      <span className="inline-flex rounded-[2px] border border-ink bg-forest px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-cream">
+                      <span className="inline-flex rounded-md border border-border px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-muted">
                         {job.team}
                       </span>
-                      <span className="inline-flex rounded-[2px] border border-line px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-ink-soft">
+                      <span className="inline-flex rounded-md border border-border px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-muted">
                         {job.type}
                       </span>
-                      <span className="inline-flex rounded-[2px] border border-line px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-ink-soft">
+                      <span className="inline-flex rounded-md border border-border px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider text-muted">
                         {job.location}
                       </span>
                     </div>
                   </div>
                   <Link
                     href="/contact"
-                    className="press shrink-0 inline-flex items-center justify-center rounded-[2px] border-2 border-ink bg-terracotta px-4 py-2 text-sm text-cream font-semibold shadow-print-sm hover:shadow-print transition-all"
+                    className="shrink-0 inline-flex items-center justify-center rounded-md border border-border bg-background px-4 py-2 text-sm font-medium shadow-sm hover:bg-surface transition-colors"
                   >
                     Apply
                   </Link>
                 </div>
-                <p className="mt-4 text-ink-soft leading-relaxed">
+                <p className="mt-4 text-muted leading-relaxed">
                   {job.description}
                 </p>
               </div>
             ))}
           </div>
 
-          <p className="text-sm text-ink-soft">
+          <p className="text-sm text-muted">
             Don&apos;t see a role that fits?{" "}
             <Link
               href="/contact"
-              className="font-semibold text-terracotta underline-offset-4 hover:underline"
+              className="font-medium text-primary underline-offset-4 hover:underline"
             >
               Send us a speculative application
             </Link>{" "}

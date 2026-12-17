@@ -20,8 +20,8 @@ export default function AdminCourseDetailPage({ params }: PageProps) {
     <Suspense
       fallback={
         <div className="animate-pulse space-y-4">
-          <div className="h-12 bg-line/60 rounded-[4px]" />
-          <div className="h-64 bg-line/60 rounded-[4px]" />
+          <div className="h-12 bg-border-soft rounded-lg" />
+          <div className="h-64 bg-border-soft rounded-lg" />
         </div>
       }
     >
@@ -51,18 +51,20 @@ async function AdminCourseDetail({ params }: PageProps) {
   if (!course) notFound();
 
   return (
-    <div className="space-y-8">
+    <div className="max-w-4xl space-y-8">
       <div className="flex items-start justify-between gap-4">
         <div>
           <div className="flex items-center gap-3 mb-1">
-            <h1 className="font-display text-3xl font-semibold text-ink tracking-tight">
+            <h1 className="text-2xl font-semibold text-foreground tracking-tight">
               {course.title}
             </h1>
-            <Badge color={course.status === "published" ? "green" : "yellow"}>
+            <Badge
+              variant={course.status === "published" ? "success" : "warning"}
+            >
               {course.status}
             </Badge>
           </div>
-          <p className="text-sm text-ink-soft">By {course.instructorName}</p>
+          <p className="text-sm text-muted">By {course.instructorName}</p>
         </div>
         <AdminCourseActions course={course} token={token} />
       </div>

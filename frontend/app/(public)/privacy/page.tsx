@@ -74,18 +74,18 @@ Despite these measures, no system is 100% secure. If you discover a vulnerabilit
 
 export default function PrivacyPage() {
   return (
-    <div className="grain bg-paper">
+    <div className="min-h-screen bg-background">
       {/* Header */}
-      <section className="border-b-2 border-ink py-20 px-4">
+      <section className="border-b border-border py-16 px-4">
         <div className="mx-auto max-w-3xl">
-          <p className="overline text-terracotta mb-4">Legal</p>
-          <h1 className="font-display text-5xl md:text-6xl font-semibold text-ink leading-[1.05] tracking-tight mb-6">
+          <p className="overline text-accent mb-4">Legal</p>
+          <h1 className="text-4xl md:text-5xl font-semibold text-foreground leading-[1.1] tracking-tight mb-6">
             Privacy Policy
           </h1>
-          <p className="text-sm text-ink-soft">
+          <p className="text-sm text-muted">
             Effective date: <strong>1 January 2025</strong>
           </p>
-          <p className="mt-4 text-lg text-ink-soft leading-relaxed">
+          <p className="mt-4 text-lg text-muted leading-relaxed">
             We believe in plain-language privacy policies. This document
             explains exactly what data we collect, why, and how you can
             control it.
@@ -93,17 +93,17 @@ export default function PrivacyPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-3xl px-4 py-16 grid gap-10 lg:grid-cols-[200px_1fr]">
+      <div className="mx-auto max-w-3xl px-4 py-12 grid gap-10 lg:grid-cols-[200px_1fr]">
         {/* Table of contents */}
         <aside className="hidden lg:block">
           <nav aria-label="Page contents" className="sticky top-24">
-            <p className="overline text-ink-soft mb-4">Contents</p>
+            <p className="overline text-muted mb-4">Contents</p>
             <ol className="space-y-2 text-sm">
               {sections.map((s) => (
                 <li key={s.id}>
                   <a
                     href={`#${s.id}`}
-                    className="text-ink-soft underline-offset-4 hover:text-terracotta hover:underline transition-colors"
+                    className="text-muted underline-offset-4 hover:text-primary hover:underline transition-colors"
                   >
                     {s.title}
                   </a>
@@ -117,21 +117,21 @@ export default function PrivacyPage() {
         <article className="space-y-10">
           {sections.map((s) => (
             <section key={s.id} id={s.id}>
-              <h2 className="font-display text-2xl font-semibold text-ink mb-4 tracking-tight">
+              <h2 className="text-xl font-semibold text-foreground mb-4 tracking-tight">
                 {s.title}
               </h2>
-              <div className="text-ink-soft leading-relaxed whitespace-pre-line">
+              <div className="text-muted leading-relaxed whitespace-pre-line">
                 {s.content}
               </div>
             </section>
           ))}
 
-          <div className="pt-6 border-t-2 border-line">
-            <p className="text-sm text-ink-soft">
+          <div className="pt-6 border-t border-border">
+            <p className="text-sm text-muted">
               Questions about this policy?{" "}
               <Link
                 href="/contact"
-                className="font-semibold text-terracotta underline-offset-4 hover:underline"
+                className="font-medium text-primary underline-offset-4 hover:underline"
               >
                 Contact us
               </Link>

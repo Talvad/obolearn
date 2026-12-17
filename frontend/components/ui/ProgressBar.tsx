@@ -10,8 +10,8 @@ interface ProgressBarProps {
 
 const sizeClasses: Record<string, string> = {
   sm: "h-1.5",
-  md: "h-2.5",
-  lg: "h-3.5",
+  md: "h-2",
+  lg: "h-2.5",
 };
 
 export const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
@@ -31,19 +31,19 @@ export const ProgressBar = forwardRef<HTMLDivElement, ProgressBarProps>(
       >
         {label && (
           <div className="flex items-center justify-between mb-2">
-            <span className="overline text-ink-soft">{label}</span>
+            <span className="text-sm font-medium text-foreground">{label}</span>
             {showValue && (
-              <span className="text-sm font-semibold font-display text-ink">
+              <span className="text-sm font-semibold text-primary">
                 {clamped}%
               </span>
             )}
           </div>
         )}
         <div
-          className={`w-full bg-ink/10 rounded-[1px] overflow-hidden border border-ink/20 ${sizeClasses[size]}`}
+          className={`w-full bg-border-soft rounded-full overflow-hidden border border-border ${sizeClasses[size]}`}
         >
           <div
-            className={`progress-fill h-full transition-all duration-500 ease-out ${sizeClasses[size]}`}
+            className={`bg-primary h-full transition-all duration-500 ease-out ${sizeClasses[size]}`}
             style={{ width }}
           />
         </div>

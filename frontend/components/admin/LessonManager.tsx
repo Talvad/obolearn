@@ -62,13 +62,13 @@ export function LessonManager({
   const contentTypeColor = (ct: ContentType) => {
     switch (ct) {
       case "video":
-        return "green";
+        return "default";
       case "text":
-        return "blue";
+        return "secondary";
       case "both":
-        return "yellow";
+        return "success";
       default:
-        return "gray";
+        return "secondary";
     }
   };
 
@@ -82,7 +82,7 @@ export function LessonManager({
       key={ct}
       type="button"
       size="sm"
-      variant={newContentType === ct ? "secondary" : "outline"}
+      variant={newContentType === ct ? "primary" : "outline"}
       onClick={() => setNewContentType(ct)}
     >
       {contentTypeLabel(ct)}
@@ -198,9 +198,9 @@ export function LessonManager({
   return (
     <section className="space-y-4">
       <div className="flex items-center justify-between">
-        <h2 className="font-display text-2xl font-semibold text-ink">
+        <h2 className="text-xl font-semibold text-foreground">
           Lessons{" "}
-          <span className="text-sm font-normal text-ink-soft ml-2">
+          <span className="text-sm font-normal text-muted ml-2">
             ({lessons.length})
           </span>
         </h2>
@@ -211,7 +211,7 @@ export function LessonManager({
 
       {/* New lesson form */}
       {showForm && (
-        <div className="rounded-[4px] border-2 border-ink bg-paper-soft p-6 space-y-4">
+        <div className="rounded-lg border border-border bg-background shadow-sm p-6 space-y-4">
           <Input
             id="lesson-title"
             label="Lesson title"
@@ -221,7 +221,7 @@ export function LessonManager({
             placeholder="e.g. Variables and Types"
           />
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="lesson-desc" className="overline text-ink-soft">
+            <label htmlFor="lesson-desc" className="text-sm font-medium text-foreground">
               Description (optional)
             </label>
             <textarea
@@ -229,13 +229,13 @@ export function LessonManager({
               value={newDescription}
               onChange={(e) => setNewDescription(e.target.value)}
               rows={2}
-              className="block w-full rounded-[2px] border-2 border-line bg-cream px-4 py-2.5 text-sm text-ink transition-colors focus:outline-none focus:border-ink focus:shadow-print-sm"
+              className="block w-full rounded-md border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-soft/60 transition-colors focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
             />
           </div>
 
           {/* Content type selector */}
           <div className="flex flex-col gap-1.5">
-            <label className="overline text-ink-soft">Content type</label>
+            <label className="overline text-muted">Content type</label>
             <div className="flex gap-2">
               {contentTypeButtons}
             </div>
@@ -244,7 +244,7 @@ export function LessonManager({
           {/* Text editor (shown for text/both) */}
           {(newContentType === "text" || newContentType === "both") && (
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="lesson-text" className="overline text-ink-soft">
+              <label htmlFor="lesson-text" className="text-sm font-medium text-foreground">
                 Lesson text
               </label>
               <LessonTextEditor
@@ -257,12 +257,12 @@ export function LessonManager({
           {/* Video upload (shown for video/both) */}
           {(newContentType === "video" || newContentType === "both") && (
             <div className="flex flex-col gap-1.5">
-              <label className="overline text-ink-soft">Video file</label>
+              <label className="text-sm font-medium text-foreground">Video file</label>
               <input
                 id="lesson-video"
                 type="file"
                 accept="video/mp4,video/*"
-                className="block w-full text-sm text-ink file:mr-4 file:py-2 file:px-4 file:rounded-[2px] file:border-0 file:text-sm file:font-semibold file:bg-ink file:text-cream hover:file:bg-ink/90"
+                className="block w-full text-sm text-foreground file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-white hover:file:bg-primary-hover"
                 onChange={(e) => {
                   const file = e.target.files?.[0];
                   if (file) setNewVideoFile(file);
@@ -270,7 +270,7 @@ export function LessonManager({
                 }}
               />
               {newVideoFile && (
-                <p className="text-xs text-ink-soft">
+                <p className="text-xs text-muted">
                   {newVideoFile.name}
                   {" ("}
                   {Math.round((newVideoFile.size / 1024 / 1024) * 100) / 100}
@@ -283,7 +283,7 @@ export function LessonManager({
           <div className="flex justify-end gap-3">
             <Button
               type="button"
-              variant="secondary"
+              variant="outline"
               size="sm"
               onClick={() => setShowForm(false)}
             >
@@ -304,12 +304,12 @@ export function LessonManager({
       {/* Lesson list */}
       {lessons.length === 0 ? (
         <div className="text-center py-12">
-          <div className="mx-auto h-16 w-16 rounded-full border-2 border-ink bg-paper-soft flex items-center justify-center mb-4">
+          <div className="mx-auto h-16 w-16 rounded-full border border-border bg-surface flex items-center justify-center mb-4">
             <span className="text-3xl" aria-hidden="true">
               📝
             </span>
           </div>
-          <p className="text-ink-soft">
+          <p className="text-muted">
             No lessons yet. Add your first lesson above.
           </p>
         </div>
@@ -321,21 +321,21 @@ export function LessonManager({
             return (
               <li
                 key={lesson.lessonId}
-                className="flex flex-col sm:flex-row items-start sm:items-center gap-4 rounded-[4px] border-2 border-line bg-cream p-5 transition-colors hover:border-ink"
+                className="flex flex-col sm:flex-row items-start sm:items-center gap-4 rounded-lg border border-border bg-background p-5 transition-colors hover:border-primary"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[2px] border-2 border-ink bg-paper-soft font-display text-sm font-bold text-ink">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border bg-surface font-display text-sm font-bold text-foreground">
                   {index + 1}
                 </span>
 
                 <div className="flex-1 min-w-0 space-y-2">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <p className="font-semibold text-ink">{lesson.title}</p>
-                    <Badge color={contentTypeColor(ct)} size="sm">
+                    <p className="font-semibold text-foreground">{lesson.title}</p>
+                    <Badge variant={contentTypeColor(ct)} size="sm">
                       {contentTypeLabel(ct)}
                     </Badge>
                   </div>
                   {lesson.description && (
-                    <p className="text-sm text-gray-600 dark:text-slate-400 line-clamp-1">
+                    <p className="text-sm text-muted line-clamp-1">
                       {lesson.description}
                     </p>
                   )}
@@ -358,19 +358,19 @@ export function LessonManager({
                     <>
                       {upload?.status === "uploading" ? (
                         <div className="space-y-1.5">
-                          <div className="flex justify-between text-xs text-ink-soft">
+                          <div className="flex justify-between text-xs text-muted">
                             <span>Uploading…</span>
                             <span>{upload.progress}%</span>
                           </div>
-                          <div className="w-full bg-ink/10 rounded-[1px] h-2 border border-ink/20 overflow-hidden">
+                          <div className="w-full bg-border-soft rounded-full overflow-hidden border border-border h-2">
                             <div
-                              className="progress-fill h-2 transition-all duration-150"
+                              className="bg-primary h-full transition-all duration-150"
                               style={{ width: `${upload.progress}%` }}
                             />
                           </div>
                         </div>
                       ) : upload?.status === "done" ? (
-                        <p className="text-xs text-forest font-semibold flex items-center gap-1">
+                        <p className="text-xs text-success font-semibold flex items-center gap-1">
                           <svg
                             className="h-3 w-3"
                             fill="currentColor"
@@ -385,7 +385,7 @@ export function LessonManager({
                           Upload complete
                         </p>
                       ) : upload?.status === "error" ? (
-                        <p className="text-xs text-terracotta font-semibold">
+                        <p className="text-xs text-error font-semibold">
                           Upload failed. Try again.
                         </p>
                       ) : null}
@@ -411,7 +411,7 @@ export function LessonManager({
                     />
                     <Button
                       size="sm"
-                      variant="secondary"
+                      variant="outline"
                       onClick={() =>
                         fileInputRefs.current[lesson.lessonId]?.click()
                       }

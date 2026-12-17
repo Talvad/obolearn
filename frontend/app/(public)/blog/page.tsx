@@ -71,53 +71,53 @@ const posts = [
 ];
 
 const tagColor: Record<string, string> = {
-  Mission: "bg-terracotta text-cream border-ink",
-  Engineering: "bg-forest text-cream border-ink",
-  Design: "bg-gold text-cream border-ink",
-  Teaching: "bg-ink text-cream border-ink",
-  Milestone: "bg-terracotta text-cream border-ink",
-  Accessibility: "bg-forest text-cream border-ink",
+  Mission: "bg-accent text-white border border-accent",
+  Engineering: "bg-primary text-white border border-primary",
+  Design: "bg-accent text-white border border-accent",
+  Teaching: "bg-primary text-white border border-primary",
+  Milestone: "bg-accent text-white border border-accent",
+  Accessibility: "bg-primary text-white border border-primary",
 };
 
 export default function BlogPage() {
   const [featured, ...rest] = posts;
 
   return (
-    <div className="grain bg-paper">
+    <div className="min-h-screen bg-background">
       {/* Header */}
-      <section className="border-b-2 border-ink py-20 px-4">
+      <section className="border-b border-border py-16 px-4">
         <div className="mx-auto max-w-5xl">
-          <p className="overline text-terracotta mb-4">From the desk</p>
-          <h1 className="font-display text-5xl md:text-6xl font-semibold text-ink leading-[1.05] tracking-tight">
+          <p className="overline text-accent mb-4">From the desk</p>
+          <h1 className="text-4xl md:text-5xl font-semibold text-foreground leading-[1.1] tracking-tight">
             The OboLearn Blog
           </h1>
         </div>
       </section>
 
-      <div className="mx-auto max-w-5xl px-4 py-16 space-y-16">
+      <div className="mx-auto max-w-5xl px-4 py-12 space-y-12">
         {/* Featured post */}
         <article>
-          <p className="overline text-ink-soft mb-6">Latest post</p>
+          <p className="overline text-muted-soft mb-6">Latest post</p>
           <Link
             href={`/blog/${featured.slug}`}
-            className="group block rounded-[4px] border-2 border-ink bg-cream p-8 shadow-print transition-all hover:-translate-y-1 hover:shadow-print-terracotta focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
+            className="group block rounded-lg border border-border bg-background p-6 shadow-sm transition-all hover:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             <div className="flex flex-wrap items-center gap-3 mb-4">
               <span
-                className={`inline-flex rounded-[2px] border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${tagColor[featured.tag]}`}
+                className={`inline-flex rounded-md border px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider ${tagColor[featured.tag]}`}
               >
                 {featured.tag}
               </span>
-              <span className="text-xs text-ink-soft">{featured.date}</span>
-              <span className="text-xs text-ink-soft">· {featured.readTime} read</span>
+              <span className="text-xs text-muted">{featured.date}</span>
+              <span className="text-xs text-muted">· {featured.readTime} read</span>
             </div>
-            <h2 className="font-display text-3xl font-semibold text-ink group-hover:text-forest transition-colors leading-snug mb-3">
+            <h2 className="text-2xl font-semibold text-foreground group-hover:text-primary transition-colors leading-snug mb-3">
               {featured.title}
             </h2>
-            <p className="text-ink-soft leading-relaxed mb-4">
+            <p className="text-muted leading-relaxed mb-4">
               {featured.excerpt}
             </p>
-            <p className="text-sm font-semibold text-terracotta">
+            <p className="text-sm font-semibold text-primary">
               By {featured.author}
             </p>
           </Link>
@@ -125,29 +125,29 @@ export default function BlogPage() {
 
         {/* Post grid */}
         <div>
-          <p className="overline text-ink-soft mb-6">More articles</p>
-          <div className="stagger grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <p className="overline text-muted-soft mb-6">More articles</p>
+          <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {rest.map((post) => (
               <article key={post.slug}>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="group flex flex-col h-full rounded-[4px] border-2 border-line bg-cream p-6 shadow-print-sm transition-all hover:border-ink hover:-translate-y-1 hover:shadow-print focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
+                  className="group flex flex-col h-full rounded-lg border border-border bg-background p-6 shadow-sm transition-all hover:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 >
                   <div className="flex flex-wrap items-center gap-2 mb-3">
                     <span
-                      className={`inline-flex rounded-[2px] border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${tagColor[post.tag]}`}
+                      className={`inline-flex rounded-md border px-2 py-0.5 text-[10px] font-medium uppercase tracking-wider ${tagColor[post.tag]}`}
                     >
                       {post.tag}
                     </span>
-                    <span className="text-xs text-ink-soft">{post.date}</span>
+                    <span className="text-xs text-muted">{post.date}</span>
                   </div>
-                  <h3 className="font-display text-lg font-semibold text-ink group-hover:text-forest transition-colors leading-snug mb-2 flex-1">
+                  <h3 className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors leading-snug mb-2 flex-1">
                     {post.title}
                   </h3>
-                  <p className="text-sm text-ink-soft leading-relaxed mb-4 line-clamp-2">
+                  <p className="text-sm text-muted leading-relaxed mb-4 line-clamp-2">
                     {post.excerpt}
                   </p>
-                  <p className="text-xs font-semibold text-terracotta">
+                  <p className="text-xs font-semibold text-primary">
                     {post.author} · {post.readTime} read
                   </p>
                 </Link>

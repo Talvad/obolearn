@@ -30,25 +30,25 @@ const channels = [
 
 export default function ContactPage() {
   return (
-    <div className="grain bg-paper">
+    <div className="min-h-screen bg-background">
       {/* Hero */}
-      <section className="border-b-2 border-ink py-20 px-4">
+      <section className="border-b border-border py-16 px-4">
         <div className="mx-auto max-w-3xl">
-          <p className="overline text-terracotta mb-4">Say hello</p>
-          <h1 className="font-display text-5xl md:text-6xl font-semibold text-ink leading-[1.05] tracking-tight mb-6">
+          <p className="overline text-accent mb-4">Say hello</p>
+          <h1 className="text-4xl md:text-5xl font-semibold text-foreground leading-[1.1] tracking-tight mb-6">
             Get in touch
           </h1>
-          <p className="text-xl text-ink-soft leading-relaxed max-w-2xl">
+          <p className="text-lg text-muted leading-relaxed max-w-2xl">
             We&apos;re a small team and we read every message. Expect a reply
             within one business day.
           </p>
         </div>
       </section>
 
-      <div className="mx-auto max-w-5xl px-4 py-20 grid gap-12 lg:grid-cols-2">
+      <div className="mx-auto max-w-5xl px-4 py-16 grid gap-12 lg:grid-cols-2">
         {/* Contact form */}
         <div className="space-y-6">
-          <h2 className="font-display text-2xl font-semibold text-ink tracking-tight">
+          <h2 className="text-xl font-semibold text-foreground tracking-tight">
             Send us a message
           </h2>
           <ContactForm />
@@ -56,25 +56,25 @@ export default function ContactPage() {
 
         {/* Contact channels */}
         <div className="space-y-6">
-          <h2 className="font-display text-2xl font-semibold text-ink tracking-tight">
+          <h2 className="text-xl font-semibold text-foreground tracking-tight">
             Other ways to reach us
           </h2>
           <div className="space-y-4">
             {channels.map((c) => (
               <div
                 key={c.title}
-                className="rounded-[4px] border-2 border-ink bg-cream p-6 shadow-print-sm"
+                className="rounded-lg border border-border bg-background p-6 shadow-sm"
               >
                 <span className="text-2xl" aria-hidden="true">
                   {c.emoji}
                 </span>
-                <h3 className="font-display text-lg font-semibold text-ink mt-2 mb-1">
+                <h3 className="text-lg font-semibold text-foreground mt-2 mb-1">
                   {c.title}
                 </h3>
-                <p className="text-sm text-ink-soft mb-2">{c.description}</p>
+                <p className="text-sm text-muted mb-2">{c.description}</p>
                 <a
                   href={`mailto:${c.detail}`}
-                  className="text-sm font-semibold text-terracotta underline-offset-4 hover:underline"
+                  className="text-sm font-medium text-primary underline-offset-4 hover:underline"
                 >
                   {c.detail}
                 </a>
@@ -82,12 +82,12 @@ export default function ContactPage() {
             ))}
           </div>
 
-          <div className="rounded-[4px] border-2 border-line bg-paper-soft p-6">
-            <p className="overline text-ink-soft mb-2">Office hours</p>
-            <p className="font-display text-lg font-semibold text-ink">
+          <div className="rounded-lg border border-border bg-surface p-6">
+            <p className="overline text-muted mb-2">Office hours</p>
+            <p className="text-lg font-semibold text-foreground">
               Monday – Friday
             </p>
-            <p className="text-ink-soft">9:00 am – 6:00 pm UTC</p>
+            <p className="text-muted">9:00 am – 6:00 pm UTC</p>
           </div>
         </div>
       </div>

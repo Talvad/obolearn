@@ -9,10 +9,10 @@ interface AlertProps {
 }
 
 const alertStyles = {
-  success: "bg-forest/10 border-forest text-forest-deep",
-  error: "bg-terracotta/10 border-terracotta text-terracotta",
-  warning: "bg-gold/10 border-gold text-gold",
-  info: "bg-ink/5 border-ink text-ink",
+  success: "bg-success/5 border-success/20 text-success",
+  error: "bg-error/5 border-error/20 text-error",
+  warning: "bg-warning/5 border-warning/20 text-warning",
+  info: "bg-primary/5 border-primary/20 text-primary",
 };
 
 const iconByType = {
@@ -84,7 +84,7 @@ export function Alert({
   return (
     <div
       role={type === "error" ? "alert" : "status"}
-      className={`rounded-[2px] border-2 p-4 ${alertStyles[type]} ${className}`}
+      className={`rounded-md border p-4 ${alertStyles[type]} ${className}`}
     >
       <div className="flex gap-3">
         <div className="flex-shrink-0">{iconByType[type]}</div>
@@ -95,7 +95,7 @@ export function Alert({
         {onClose && (
           <button
             onClick={onClose}
-            className="flex-shrink-0 opacity-60 hover:opacity-100 transition-opacity focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            className="flex-shrink-0 opacity-60 hover:opacity-100 transition-opacity focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
             aria-label="Close alert"
           >
             <svg
@@ -106,7 +106,7 @@ export function Alert({
             >
               <path
                 fillRule="evenodd"
-                d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z"
+                d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293-4.293a1 1 0 010-1.414z"
                 clipRule="evenodd"
               />
             </svg>

@@ -50,15 +50,15 @@ const faqs: { q: string; a: string }[] = [
 const FaqItem: FC<{ q: string; a: string }> = ({ q, a }) => {
   const [open, setOpen] = useState(false);
   return (
-    <div className="border-2 border-line rounded-[2px] bg-cream overflow-hidden">
+    <div className="border border-border rounded-lg bg-background overflow-hidden shadow-sm">
       <button
-        className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-semibold text-ink hover:bg-paper-soft transition-colors focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-terracotta"
+        className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-medium text-foreground hover:bg-surface transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
       >
         <span>{q}</span>
         <span
-          className="shrink-0 h-6 w-6 flex items-center justify-center rounded-[2px] border border-ink text-ink text-xs font-bold transition-transform duration-200"
+          className="shrink-0 h-6 w-6 flex items-center justify-center rounded-md border border-border text-foreground text-xs font-medium transition-transform duration-200"
           style={{ transform: open ? "rotate(45deg)" : "none" }}
           aria-hidden="true"
         >
@@ -66,7 +66,7 @@ const FaqItem: FC<{ q: string; a: string }> = ({ q, a }) => {
         </span>
       </button>
       {open && (
-        <div className="px-6 pb-6 text-ink-soft leading-relaxed border-t-2 border-line pt-4">
+        <div className="px-6 pb-6 text-muted leading-relaxed border-t border-border pt-4">
           {a}
         </div>
       )}
@@ -76,20 +76,20 @@ const FaqItem: FC<{ q: string; a: string }> = ({ q, a }) => {
 
 export default function FaqPage() {
   return (
-    <div className="grain bg-paper">
+    <div className="min-h-screen bg-background">
       {/* Header */}
-      <section className="border-b-2 border-ink py-20 px-4">
+      <section className="border-b border-border py-16 px-4">
         <div className="mx-auto max-w-3xl">
-          <p className="overline text-terracotta mb-4">Common questions</p>
-          <h1 className="font-display text-5xl md:text-6xl font-semibold text-ink leading-[1.05] tracking-tight mb-6">
+          <p className="overline text-accent mb-4">Common questions</p>
+          <h1 className="text-4xl md:text-5xl font-semibold text-foreground leading-[1.1] tracking-tight mb-6">
             FAQ
           </h1>
-          <p className="text-xl text-ink-soft leading-relaxed">
+          <p className="text-lg text-muted leading-relaxed">
             Answers to the questions we get most often. Can&apos;t find what
             you need?{" "}
             <Link
               href="/contact"
-              className="font-semibold text-terracotta underline-offset-4 hover:underline"
+              className="font-medium text-primary underline-offset-4 hover:underline"
             >
               Contact us
             </Link>
@@ -98,24 +98,24 @@ export default function FaqPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-3xl px-4 py-16 space-y-3">
+      <div className="mx-auto max-w-3xl px-4 py-12 space-y-3">
         {faqs.map((faq) => (
           <FaqItem key={faq.q} q={faq.q} a={faq.a} />
         ))}
       </div>
 
       {/* Still need help */}
-      <div className="mx-auto max-w-3xl px-4 pb-20">
-        <div className="rounded-[4px] border-2 border-ink bg-cream p-8 shadow-print text-center space-y-4">
-          <h2 className="font-display text-2xl font-semibold text-ink">
+      <div className="mx-auto max-w-3xl px-4 pb-12">
+        <div className="rounded-lg border border-border bg-background p-8 shadow-sm text-center space-y-4">
+          <h2 className="text-xl font-semibold text-foreground">
             Still have questions?
           </h2>
-          <p className="text-ink-soft">
+          <p className="text-muted">
             Our team usually replies within one business day.
           </p>
           <Link
             href="/contact"
-            className="press inline-flex items-center justify-center rounded-[2px] border-2 border-ink bg-terracotta px-6 py-3 text-cream font-semibold shadow-print-sm hover:shadow-print transition-all"
+            className="inline-flex items-center justify-center rounded-md border border-border bg-background px-6 py-3 text-foreground font-medium shadow-sm hover:bg-surface transition-colors"
           >
             Send us a message
           </Link>
