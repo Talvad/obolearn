@@ -12,6 +12,8 @@ export interface Course {
   lessonCount: number;
 }
 
+export type ContentType = "video" | "text" | "both";
+
 export interface Lesson {
   lessonId: string;
   courseId: string;
@@ -20,6 +22,10 @@ export interface Lesson {
   description?: string;
   videoKey?: string;
   videoDurationSeconds?: number;
+  /** What content this lesson contains. Defaults to "video" for backward compat. */
+  contentType?: ContentType;
+  /** Plain text lesson body, used when contentType is "text" or "both". */
+  textContent?: string;
   createdAt: string;
   updatedAt: string;
 }

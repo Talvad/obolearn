@@ -3,17 +3,20 @@
 /**
  * LessonManager — Task 12.
  *
- * Add lessons, upload videos via presigned S3 URL.
+ * Add lessons with content type: video, text, or both.
+ * Upload videos via presigned S3 URL; store text inline.
  */
 
 import { useState, useTransition, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { createLesson, getUploadUrl, updateLesson } from "@/lib/api/client";
-import { Lesson } from "@/types";
+import { ContentType, Lesson } from "@/types";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Badge } from "@/components/ui/Badge";
 import { ProgressBar } from "@/components/ui/ProgressBar";
+
+const CONTENT_TYPE_OPTIONS: ContentType[] = ["video", "text", "both"];
 
 interface LessonManagerProps {
   courseId: string;
@@ -31,6 +34,8 @@ export function LessonManager({
   const [showForm, setShowForm] = useState(false);
   const [newTitle, setNewTitle] = useState("");
   const [newDescription, setNewDescription] = useState("");
+  const [newContentType, setNewContentType] = useState<ContentType>("video");
+  const [newTextContent, setNewTextContent] = useState("");
   const [creating, startCreate] = useTransition();
   const [uploadStates, setUploadStates] = useState<
     Record<
@@ -40,18 +45,37 @@ export function LessonManager({
   >({});
   const fileInputRefs = useRef<Record<string, HTMLInputElement | null>>({});
 
+  const contentTypeButtons = CONTENT_TYPE_OPTIONS.map((ct) => (
+    <Button
+      key={ct}
+      type="button"
+      size="sm"
+      variant={newContentType === ct ? "secondary" : "outline"}
+      onClick={() => setNewContentType(ct)}
+    >
+      {contentTypeLabel(ct)}
+    </Button>
+  ));
+
   const handleCreateLesson = (e: React.FormEvent) => {
     e.preventDefault();
     startCreate(async () => {
       try {
         const lesson = await createLesson(
           courseId,
-          { title: newTitle, description: newDescription },
+          {
+            title: newTitle,
+            description: newDescription,
+            contentType: newContentType,
+            textContent: newTextContent || undefined,
+          },
           token,
         );
         setLessons((prev) => [...prev, lesson]);
         setNewTitle("");
         setNewDescription("");
+        setNewContentType("video");
+        setNewTextContent("");
         setShowForm(false);
         router.refresh();
       } catch {
@@ -115,6 +139,46 @@ export function LessonManager({
     }
   };
 
+  const handleTextSave = async (lessonId: string, textContent: string) => {
+    try {
+      const updated = await updateLesson(courseId, lessonId, { textContent }, token);
+      setLessons((prev) =>
+        prev.map((l) => (l.lessonId === lessonId ? updated : l)),
+      );
+    } catch {
+      // Error handling in a real app would show a toast
+    }
+  };
+
+  const contentTypeLabel = (ct: ContentType) => {
+    switch (ct) {
+      case "video":
+        return "Video";
+      case "text":
+        return "Text";
+      case "both":
+        return "Video + Text";
+    }
+  };
+
+  const contentTypeColor = (ct: ContentType) => {
+    switch (ct) {
+      case "video":
+        return "green";
+      case "text":
+        return "blue";
+      case "both":
+        return "yellow";
+      default:
+        return "gray";
+    }
+  };
+
+  const hasVideo = (lesson: Lesson) =>
+    lesson.contentType === "video" || lesson.contentType === "both";
+  const hasText = (lesson: Lesson) =>
+    lesson.contentType === "text" || lesson.contentType === "both";
+
   return (
     <section className="space-y-4">
       <div className="flex items-center justify-between">
@@ -152,6 +216,32 @@ export function LessonManager({
               className="block w-full rounded-[2px] border-2 border-line bg-cream px-4 py-2.5 text-sm text-ink transition-colors focus:outline-none focus:border-ink focus:shadow-print-sm"
             />
           </div>
+
+          {/* Content type selector */}
+          <div className="flex flex-col gap-1.5">
+            <label className="overline text-ink-soft">Content type</label>
+            <div className="flex gap-2">
+              {contentTypeButtons}
+            </div>
+          </div>
+
+          {/* Text editor (shown for text/both) */}
+          {(newContentType === "text" || newContentType === "both") && (
+            <div className="flex flex-col gap-1.5">
+              <label htmlFor="lesson-text" className="overline text-ink-soft">
+                Lesson text
+              </label>
+              <textarea
+                id="lesson-text"
+                value={newTextContent}
+                onChange={(e) => setNewTextContent(e.target.value)}
+                rows={6}
+                className="block w-full rounded-[2px] border-2 border-line bg-cream px-4 py-2.5 text-sm text-ink transition-colors focus:outline-none focus:border-ink focus:shadow-print-sm"
+                placeholder="Write your lesson text here…"
+              />
+            </div>
+          )}
+
           <div className="flex justify-end gap-3">
             <Button
               type="button"
@@ -178,7 +268,7 @@ export function LessonManager({
         <div className="text-center py-12">
           <div className="mx-auto h-16 w-16 rounded-full border-2 border-ink bg-paper-soft flex items-center justify-center mb-4">
             <span className="text-3xl" aria-hidden="true">
-              🎬
+              📝
             </span>
           </div>
           <p className="text-ink-soft">
@@ -189,6 +279,7 @@ export function LessonManager({
         <ol className="space-y-4">
           {lessons.map((lesson, index) => {
             const upload = uploadStates[lesson.lessonId];
+            const ct = lesson.contentType ?? "video";
             return (
               <li
                 key={lesson.lessonId}
@@ -201,15 +292,9 @@ export function LessonManager({
                 <div className="flex-1 min-w-0 space-y-2">
                   <div className="flex items-center gap-2 flex-wrap">
                     <p className="font-semibold text-ink">{lesson.title}</p>
-                    {lesson.videoKey ? (
-                      <Badge color="green" size="sm">
-                        Video
-                      </Badge>
-                    ) : (
-                      <Badge color="yellow" size="sm">
-                        No video
-                      </Badge>
-                    )}
+                    <Badge color={contentTypeColor(ct)} size="sm">
+                      {contentTypeLabel(ct)}
+                    </Badge>
                   </div>
                   {lesson.description && (
                     <p className="text-sm text-gray-600 dark:text-slate-400 line-clamp-1">
@@ -217,68 +302,89 @@ export function LessonManager({
                     </p>
                   )}
 
-                  {/* Upload section */}
-                  {upload?.status === "uploading" ? (
-                    <div className="space-y-1.5">
-                      <div className="flex justify-between text-xs text-ink-soft">
-                        <span>Uploading…</span>
-                        <span>{upload.progress}%</span>
-                      </div>
-                      <div className="w-full bg-ink/10 rounded-[1px] h-2 border border-ink/20 overflow-hidden">
-                        <div
-                          className="progress-fill h-2 transition-all duration-150"
-                          style={{ width: `${upload.progress}%` }}
-                        />
-                      </div>
+                  {/* Text editor for existing text/both lessons */}
+                  {hasText(lesson) && (
+                    <div className="flex flex-col gap-1.5">
+                      <textarea
+                        value={lesson.textContent ?? ""}
+                        onChange={(e) =>
+                          handleTextSave(lesson.lessonId, e.target.value)
+                        }
+                        rows={3}
+                        className="block w-full rounded-[2px] border-2 border-line bg-cream px-3 py-2 text-sm text-ink transition-colors focus:outline-none focus:border-ink focus:shadow-print-sm"
+                        placeholder="No lesson text"
+                      />
                     </div>
-                  ) : upload?.status === "done" ? (
-                    <p className="text-xs text-forest font-semibold flex items-center gap-1">
-                      <svg
-                        className="h-3 w-3"
-                        fill="currentColor"
-                        viewBox="0 0 20 20"
-                      >
-                        <path
-                          fillRule="evenodd"
-                          d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
-                          clipRule="evenodd"
-                        />
-                      </svg>
-                      Upload complete
-                    </p>
-                  ) : upload?.status === "error" ? (
-                    <p className="text-xs text-terracotta font-semibold">
-                      Upload failed. Try again.
-                    </p>
-                  ) : null}
+                  )}
+
+                  {/* Upload section */}
+                  {hasVideo(lesson) && (
+                    <>
+                      {upload?.status === "uploading" ? (
+                        <div className="space-y-1.5">
+                          <div className="flex justify-between text-xs text-ink-soft">
+                            <span>Uploading…</span>
+                            <span>{upload.progress}%</span>
+                          </div>
+                          <div className="w-full bg-ink/10 rounded-[1px] h-2 border border-ink/20 overflow-hidden">
+                            <div
+                              className="progress-fill h-2 transition-all duration-150"
+                              style={{ width: `${upload.progress}%` }}
+                            />
+                          </div>
+                        </div>
+                      ) : upload?.status === "done" ? (
+                        <p className="text-xs text-forest font-semibold flex items-center gap-1">
+                          <svg
+                            className="h-3 w-3"
+                            fill="currentColor"
+                            viewBox="0 0 20 20"
+                          >
+                            <path
+                              fillRule="evenodd"
+                              d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                              clipRule="evenodd"
+                            />
+                          </svg>
+                          Upload complete
+                        </p>
+                      ) : upload?.status === "error" ? (
+                        <p className="text-xs text-terracotta font-semibold">
+                          Upload failed. Try again.
+                        </p>
+                      ) : null}
+                    </>
+                  )}
                 </div>
 
-                {/* Upload button */}
-                <div className="shrink-0">
-                  <input
-                    ref={(el) => {
-                      fileInputRefs.current[lesson.lessonId] = el;
-                    }}
-                    type="file"
-                    accept="video/mp4,video/*"
-                    className="sr-only"
-                    aria-label={`Upload video for ${lesson.title}`}
-                    onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      if (file) handleUpload(lesson.lessonId, file);
-                    }}
-                  />
-                  <Button
-                    size="sm"
-                    variant="secondary"
-                    onClick={() =>
-                      fileInputRefs.current[lesson.lessonId]?.click()
-                    }
-                    disabled={upload?.status === "uploading"}
-                  >
-                    {lesson.videoKey ? "Replace video" : "Upload video"}
-                  </Button>
-                </div>
+                {/* Upload / replace video button */}
+                {hasVideo(lesson) && (
+                  <div className="shrink-0">
+                    <input
+                      ref={(el) => {
+                        fileInputRefs.current[lesson.lessonId] = el;
+                      }}
+                      type="file"
+                      accept="video/mp4,video/*"
+                      className="sr-only"
+                      aria-label={`Upload video for ${lesson.title}`}
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (file) handleUpload(lesson.lessonId, file);
+                      }}
+                    />
+                    <Button
+                      size="sm"
+                      variant="secondary"
+                      onClick={() =>
+                        fileInputRefs.current[lesson.lessonId]?.click()
+                      }
+                      disabled={upload?.status === "uploading"}
+                    >
+                      {lesson.videoKey ? "Replace video" : "Upload video"}
+                    </Button>
+                  </div>
+                )}
               </li>
             );
           })}

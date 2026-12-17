@@ -15,6 +15,7 @@ import {
 import { getTokenFromCookie } from "@/lib/auth/session";
 import { VideoPlayer } from "@/components/video/VideoPlayer";
 import { Badge } from "@/components/ui/Badge";
+import { ContentType } from "@/types";
 
 interface PageProps {
   params: Promise<{ courseId: string; lessonId: string }>;
@@ -95,22 +96,43 @@ async function LessonContent({ params }: PageProps) {
         </nav>
 
         <div className="grid gap-8 lg:grid-cols-3">
-          {/* Video + controls */}
+          {/* Lesson content: video, text, or both */}
           <div className="lg:col-span-2 space-y-6">
-            {lesson.videoKey ? (
+            {lesson.contentType === "text" && (
+              <div className="rounded-[4px] border-2 border-ink bg-paper-deep p-6 flex flex-col items-center justify-center gap-4 text-ink-soft min-h-[300px]">
+                <span className="text-6xl" aria-hidden="true">
+                  📝
+                </span>
+                <p className="font-display text-xl font-semibold">
+                  Text lesson — no video
+                </p>
+              </div>
+            )}
+            {(lesson.contentType === "video" ||
+              lesson.contentType === "both") && lesson.videoKey && (
               <VideoPlayer
                 courseId={courseId}
                 lessonId={lessonId}
                 lastPositionSeconds={myProgress?.lastPositionSeconds}
                 token={token}
               />
-            ) : (
-              <div className="aspect-video rounded-[4px] border-2 border-ink bg-paper-deep flex flex-col items-center justify-center gap-4 text-ink-soft">
+            )}
+            {lesson.textContent && (
+              <div className="rounded-[4px] border-2 border-ink bg-paper-deep p-6 text-ink-soft leading-relaxed whitespace-pre-line">
+                {lesson.textContent.split("\n\n").map((para, i) => (
+                  <p key={i} className="mb-4">
+                    {para}
+                  </p>
+                ))}
+              </div>
+            )}
+            {!lesson.videoKey && !lesson.textContent && (
+              <div className="rounded-[4px] border-2 border-ink bg-paper-deep flex flex-col items-center justify-center gap-4 text-ink-soft min-h-[300px]">
                 <span className="text-6xl" aria-hidden="true">
-                  🎬
+                  📝
                 </span>
                 <p className="font-display text-xl font-semibold">
-                  Video coming soon
+                  No content yet
                 </p>
               </div>
             )}
