@@ -16,7 +16,7 @@ export const metadata = { title: "Admin — OboLearn" };
 export default function AdminPage() {
   return (
     <Suspense
-      fallback={<div className="animate-pulse h-32 bg-border-soft rounded-lg" />}
+      fallback={<div className="animate-pulse h-32 bg-bg-tertiary rounded-xl" />}
     >
       <AdminContent />
     </Suspense>
@@ -39,11 +39,11 @@ async function AdminCourseList() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <p className="overline text-accent mb-2">Studio</p>
-          <h1 className="text-2xl font-semibold text-foreground tracking-tight">
+          <p className="overline text-primary mb-2">Studio</p>
+          <h1 className="text-2xl font-heading font-semibold text-text-primary tracking-tight">
             Courses
           </h1>
-          <p className="text-sm text-muted mt-1">
+          <p className="text-sm text-text-secondary mt-1">
             Manage your course content and lessons
           </p>
         </div>
@@ -56,40 +56,40 @@ async function AdminCourseList() {
 
       {courses.length === 0 ? (
         <Card padding="lg" className="text-center">
-          <div className="mx-auto h-16 w-16 rounded-full border border-border bg-surface flex items-center justify-center mb-4">
+          <div className="mx-auto h-16 w-16 rounded-full border border-border bg-bg-tertiary flex items-center justify-center mb-4">
             <span className="text-3xl" aria-hidden="true">
               📚
             </span>
           </div>
-          <h3 className="text-xl font-semibold text-foreground mb-2">
+          <h3 className="text-xl font-heading font-semibold text-text-primary mb-2">
             No courses yet
           </h3>
-          <p className="text-muted mb-6">
+          <p className="text-text-secondary mb-6">
             Create your first course to get started
           </p>
           <Link
             href="/admin/courses/new"
-            className="inline-flex items-center justify-center rounded-md border border-border bg-background px-6 py-3 text-foreground font-semibold shadow-sm hover:bg-surface transition-colors"
+            className="inline-flex items-center justify-center rounded-lg border border-border bg-bg-primary px-6 py-3 text-text-primary font-medium shadow-sm hover:bg-bg-tertiary transition-colors"
           >
             Create your first course
           </Link>
         </Card>
       ) : (
-        <div className="rounded-lg border border-border bg-background shadow-sm overflow-hidden">
+        <div className="rounded-xl border border-border bg-bg-primary shadow-sm overflow-hidden">
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-border">
-              <thead className="bg-surface">
+              <thead className="bg-bg-tertiary">
                 <tr>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-muted-soft uppercase tracking-wider">
+                  <th className="px-6 py-4 text-left text-xs font-medium text-text-muted uppercase tracking-wider">
                     Title
                   </th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-muted-soft uppercase tracking-wider">
+                  <th className="px-6 py-4 text-left text-xs font-medium text-text-muted uppercase tracking-wider">
                     Status
                   </th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-muted-soft uppercase tracking-wider">
+                  <th className="px-6 py-4 text-left text-xs font-medium text-text-muted uppercase tracking-wider">
                     Lessons
                   </th>
-                  <th className="px-6 py-4 text-left text-xs font-medium text-muted-soft uppercase tracking-wider">
+                  <th className="px-6 py-4 text-left text-xs font-medium text-text-muted uppercase tracking-wider">
                     Updated
                   </th>
                   <th className="relative px-6 py-3">
@@ -101,12 +101,12 @@ async function AdminCourseList() {
                 {courses.map((course) => (
                   <tr
                     key={course.courseId}
-                    className="hover:bg-surface-soft transition-colors"
+                    className="hover:bg-bg-tertiary transition-colors"
                   >
                     <td className="px-6 py-4">
                       <div>
-                        <p className="font-medium text-foreground">{course.title}</p>
-                        <p className="text-sm text-muted truncate max-w-xs">
+                        <p className="font-medium text-text-primary">{course.title}</p>
+                        <p className="text-sm text-text-secondary truncate max-w-xs">
                           {course.description}
                         </p>
                       </div>
@@ -120,10 +120,10 @@ async function AdminCourseList() {
                         {course.status}
                       </Badge>
                     </td>
-                    <td className="px-6 py-4 text-sm text-muted">
+                    <td className="px-6 py-4 text-sm text-text-secondary">
                       {course.lessonCount}
                     </td>
-                    <td className="px-6 py-4 text-sm text-muted">
+                    <td className="px-6 py-4 text-sm text-text-secondary">
                       {new Date(course.updatedAt).toLocaleDateString()}
                     </td>
                     <td className="px-6 py-4 text-right">

@@ -7,10 +7,10 @@ import { Section } from "@/components/ui/Section";
 
 function HeaderFallback() {
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-border bg-bg-primary/80 backdrop-blur-md">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 flex h-16 items-center">
-        <span className="font-display text-xl font-semibold text-foreground">
-          Obo<span className="italic text-accent">Learn</span>
+        <span className="font-heading text-xl font-semibold text-text-primary">
+          Obo<span className="italic text-primary">Learn</span>
         </span>
       </div>
     </header>
@@ -31,20 +31,20 @@ export default async function HomePage() {
       </Suspense>
       <main>
         {/* Hero */}
-        <section className="relative overflow-hidden border-b border-border bg-background py-20 px-4">
+        <section className="relative overflow-hidden border-b border-border bg-bg-primary py-20 px-4">
           <div className="mx-auto max-w-5xl text-left md:text-center space-y-8 relative z-10">
-            <div className="inline-flex items-center gap-2 rounded-md border border-border bg-surface px-4 py-2 text-foreground text-xs font-semibold uppercase tracking-widest shadow-sm">
+            <div className="inline-flex items-center gap-2 rounded-lg border border-primary/20 bg-primary-light px-4 py-2 text-primary text-xs font-semibold uppercase tracking-widest shadow-sm">
               New courses added weekly
             </div>
             <h1
-              className="font-display text-4xl md:text-5xl lg:text-6xl font-semibold text-foreground leading-[1.1] tracking-tight"
+              className="font-heading text-4xl md:text-5xl lg:text-6xl font-semibold text-text-primary leading-[1.1] tracking-tight"
             >
               Learn at your own pace.
               <br />
-              <span className="italic text-accent">For free.</span>
+              <span className="italic text-primary">For free.</span>
             </h1>
             <p
-              className="text-lg md:text-xl text-muted max-w-2xl md:mx-auto leading-relaxed"
+              className="text-lg md:text-xl text-text-secondary max-w-2xl md:mx-auto leading-relaxed"
             >
               Master new skills with our comprehensive video courses. Track your
               progress, earn certificates, and advance your career — all for
@@ -53,13 +53,13 @@ export default async function HomePage() {
             <div className="flex items-center justify-start md:justify-center gap-4 flex-wrap">
               <Link
                 href="/courses"
-                className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-background px-8 py-3 text-foreground font-semibold text-lg shadow-sm hover:bg-surface transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-bg-primary px-8 py-3 text-text-primary font-semibold text-lg shadow-sm hover:bg-bg-tertiary transition-colors"
               >
                 Browse courses
               </Link>
               <Link
                 href="/auth/register"
-                className="inline-flex items-center justify-center gap-2 rounded-md border border-primary bg-primary px-8 py-3 text-white font-semibold text-lg hover:bg-primary-hover transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-primary bg-primary px-8 py-3 text-white font-semibold text-lg hover:bg-primary-hover transition-colors"
               >
                 Create account
               </Link>
@@ -68,7 +68,7 @@ export default async function HomePage() {
         </section>
 
         {/* Stats band */}
-        <section className="border-b border-border bg-surface">
+        <section className="border-b border-border bg-bg-tertiary">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10">
             <div className="grid grid-cols-2 md:grid-cols-4 divide-y divide-border md:divide-y-0 md:divide-x divide-x-border">
               {[
@@ -78,10 +78,10 @@ export default async function HomePage() {
                 ["24/7", "Access"],
               ].map(([value, label]) => (
                 <div key={label} className="text-center py-4 md:py-0">
-                  <div className="text-2xl font-semibold text-foreground">
+                  <div className="text-2xl font-heading font-semibold text-text-primary">
                     {value}
                   </div>
-                  <div className="overline text-muted-soft mt-1">{label}</div>
+                  <div className="overline text-text-muted mt-1">{label}</div>
                 </div>
               ))}
             </div>
@@ -89,7 +89,7 @@ export default async function HomePage() {
         </section>
 
         {/* Featured courses */}
-        <div className="bg-background">
+        <div className="bg-bg-primary">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <Section
               overline="From the catalog"
@@ -105,12 +105,12 @@ export default async function HomePage() {
                     {[1, 2, 3, 4].map((i) => (
                       <div
                         key={i}
-                        className="rounded-lg border border-border overflow-hidden animate-pulse"
+                        className="rounded-xl border border-border overflow-hidden animate-pulse"
                       >
-                        <div className="h-44 bg-border-soft" />
+                        <div className="h-48 bg-bg-tertiary" />
                         <div className="p-5 space-y-3">
-                          <div className="h-4 bg-border-soft rounded w-3/4" />
-                          <div className="h-3 bg-border-soft rounded w-full" />
+                          <div className="h-4 bg-border rounded w-3/4" />
+                          <div className="h-3 bg-border rounded w-full" />
                         </div>
                       </div>
                     ))}
@@ -126,22 +126,22 @@ export default async function HomePage() {
         {/* CTA band */}
         <section className="py-20 px-4 border-t border-border">
           <div className="mx-auto max-w-4xl text-center space-y-6">
-            <h2 className="text-3xl md:text-4xl font-semibold text-foreground">
+            <h2 className="text-3xl md:text-4xl font-heading font-semibold text-text-primary">
               Ready to start learning?
             </h2>
-            <p className="text-lg text-muted max-w-2xl mx-auto">
+            <p className="text-lg text-text-secondary max-w-2xl mx-auto">
               Join thousands of learners today. All courses are free to start.
             </p>
             <div className="flex items-center justify-center gap-4 flex-wrap">
               <Link
                 href="/auth/register"
-                className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-background px-6 py-3 text-foreground font-semibold text-lg shadow-sm hover:bg-surface transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-bg-primary px-6 py-3 text-text-primary font-semibold text-lg shadow-sm hover:bg-bg-tertiary transition-colors"
               >
                 Create free account
               </Link>
               <Link
                 href="/courses"
-                className="inline-flex items-center justify-center gap-2 rounded-md border border-primary bg-primary px-6 py-3 text-white font-semibold text-lg hover:bg-primary-hover transition-colors"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border border-primary bg-primary px-6 py-3 text-white font-semibold text-lg hover:bg-primary-hover transition-colors"
               >
                 View all courses
               </Link>
@@ -149,12 +149,12 @@ export default async function HomePage() {
           </div>
         </section>
       </main>
-      <footer className="border-t border-border bg-background py-12">
+      <footer className="border-t border-border bg-bg-primary py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mb-8">
             <div>
-              <h3 className="overline text-foreground mb-4">OboLearn</h3>
-              <ul className="space-y-2 text-sm text-muted">
+              <h3 className="overline text-text-primary mb-4">OboLearn</h3>
+              <ul className="space-y-2 text-sm text-text-muted">
                 <li>
                   <Link
                     href="/courses"
@@ -182,8 +182,8 @@ export default async function HomePage() {
               </ul>
             </div>
             <div>
-              <h3 className="overline text-foreground mb-4">Resources</h3>
-              <ul className="space-y-2 text-sm text-muted">
+              <h3 className="overline text-text-primary mb-4">Resources</h3>
+              <ul className="space-y-2 text-sm text-text-muted">
                 <li>
                   <Link
                     href="/blog"
@@ -211,8 +211,8 @@ export default async function HomePage() {
               </ul>
             </div>
             <div>
-              <h3 className="overline text-foreground mb-4">Company</h3>
-              <ul className="space-y-2 text-sm text-muted">
+              <h3 className="overline text-text-primary mb-4">Company</h3>
+              <ul className="space-y-2 text-sm text-text-muted">
                 <li>
                   <Link
                     href="/careers"
@@ -240,11 +240,11 @@ export default async function HomePage() {
               </ul>
             </div>
             <div>
-              <h3 className="overline text-foreground mb-4">Connect</h3>
+              <h3 className="overline text-text-primary mb-4">Connect</h3>
               <div className="flex gap-4">
                 <a
                   href="#"
-                  className="text-muted hover:text-primary transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+                  className="text-text-muted hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
                 >
                   <span className="sr-only">Facebook</span>
                   <svg
@@ -258,7 +258,7 @@ export default async function HomePage() {
                 </a>
                 <a
                   href="#"
-                  className="text-muted hover:text-primary transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+                  className="text-text-muted hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
                 >
                   <span className="sr-only">Twitter</span>
                   <svg
@@ -272,7 +272,7 @@ export default async function HomePage() {
                 </a>
                 <a
                   href="#"
-                  className="text-muted hover:text-primary transition-colors focus:outline-none focus-visible:ring-1 focus-visible:ring-primary"
+                  className="text-text-muted hover:text-primary transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-primary"
                 >
                   <span className="sr-only">LinkedIn</span>
                   <svg
@@ -287,7 +287,7 @@ export default async function HomePage() {
               </div>
             </div>
           </div>
-          <div className="border-t border-border pt-8 text-center text-sm text-muted">
+          <div className="border-t border-border pt-8 text-center text-sm text-text-muted">
             © 2025 OboLearn. All rights reserved.
           </div>
         </div>
@@ -301,8 +301,8 @@ async function FeaturedCourses() {
 
   if (courses.length === 0) {
     return (
-      <div className="rounded-lg border-2 border-dashed border-border/50 bg-surface p-16 text-center text-muted">
-        <p className="font-display text-xl">Courses coming soon.</p>
+      <div className="rounded-xl border-2 border-dashed border-border/50 bg-bg-tertiary p-16 text-center text-text-muted">
+        <p className="font-heading text-xl">Courses coming soon.</p>
       </div>
     );
   }

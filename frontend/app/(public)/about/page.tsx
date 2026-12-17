@@ -58,15 +58,15 @@ const values = [
 
 export default function AboutPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-bg-secondary">
       {/* Hero */}
       <section className="border-b border-border py-16 px-4">
         <div className="mx-auto max-w-3xl">
-          <p className="overline text-accent mb-4">Our story</p>
-          <h1 className="text-4xl md:text-5xl font-semibold text-foreground leading-[1.1] tracking-tight mb-6">
+          <p className="overline text-primary mb-4">Our story</p>
+          <h1 className="text-4xl md:text-5xl font-heading font-semibold text-text-primary leading-[1.1] tracking-tight mb-6">
             Education should be a right, not a privilege.
           </h1>
-          <p className="text-lg text-muted leading-relaxed max-w-2xl">
+          <p className="text-lg text-text-secondary leading-relaxed max-w-2xl">
             OboLearn was founded in 2022 by two teachers who were tired of
             watching talented people get left behind by the cost of learning.
             We built the platform we wished had existed when we started our
@@ -76,12 +76,12 @@ export default function AboutPage() {
       </section>
 
       {/* Mission */}
-      <section className="py-16 px-4 bg-surface border-b border-border">
+      <section className="py-16 px-4 bg-bg-tertiary border-b border-border">
         <div className="mx-auto max-w-3xl">
-          <div className="rounded-lg border border-border bg-background p-8 shadow-sm relative overflow-hidden">
+          <div className="rounded-xl border border-border bg-bg-primary p-8 shadow-sm relative overflow-hidden">
             <div className="relative">
-              <p className="overline text-accent mb-4">Our mission</p>
-              <blockquote className="text-3xl md:text-4xl font-semibold leading-snug text-foreground">
+              <p className="overline text-primary mb-4">Our mission</p>
+              <blockquote className="text-3xl md:text-4xl font-heading font-semibold leading-snug text-text-primary">
                 "To make world-class education free and accessible to every
                 person on the planet."
               </blockquote>
@@ -94,8 +94,8 @@ export default function AboutPage() {
       <section className="py-16 px-4 border-b border-border">
         <div className="mx-auto max-w-5xl">
           <div className="text-center mb-12">
-            <p className="overline text-accent mb-2">What we believe</p>
-            <h2 className="text-3xl font-semibold text-foreground tracking-tight">
+            <p className="overline text-primary mb-2">What we believe</p>
+            <h2 className="text-3xl font-heading font-semibold text-text-primary tracking-tight">
               Our values
             </h2>
           </div>
@@ -103,15 +103,15 @@ export default function AboutPage() {
             {values.map((v) => (
               <div
                 key={v.title}
-                className="rounded-lg border border-border bg-background p-6 shadow-sm"
+                className="rounded-lg border border-border bg-bg-primary p-6 shadow-sm"
               >
                 <span className="text-3xl" aria-hidden="true">
                   {v.emoji}
                 </span>
-                <h3 className="text-xl font-semibold text-foreground mt-4 mb-2">
+                <h3 className="text-xl font-heading font-semibold text-text-primary mt-4 mb-2">
                   {v.title}
                 </h3>
-                <p className="text-muted leading-relaxed">{v.body}</p>
+                <p className="text-text-secondary leading-relaxed">{v.body}</p>
               </div>
             ))}
           </div>
@@ -119,11 +119,11 @@ export default function AboutPage() {
       </section>
 
       {/* Team */}
-      <section className="py-16 px-4 bg-surface border-b border-border">
+      <section className="py-16 px-4 bg-bg-tertiary border-b border-border">
         <div className="mx-auto max-w-5xl">
           <div className="text-center mb-12">
-            <p className="overline text-accent mb-2">The people</p>
-            <h2 className="text-3xl font-semibold text-foreground tracking-tight">
+            <p className="overline text-primary mb-2">The people</p>
+            <h2 className="text-3xl font-heading font-semibold text-text-primary tracking-tight">
               Meet the team
             </h2>
           </div>
@@ -131,18 +131,18 @@ export default function AboutPage() {
             {team.map((member) => (
               <div
                 key={member.name}
-                className="rounded-lg border border-border bg-background p-6 shadow-sm"
+                className="rounded-lg border border-border bg-bg-primary p-6 shadow-sm"
               >
-                <div className="h-14 w-14 rounded-full border border-border bg-surface flex items-center justify-center font-display text-xl font-bold text-foreground mb-4 shadow-sm">
+                <div className="h-14 w-14 rounded-full border border-border bg-bg-secondary flex items-center justify-center font-heading text-xl font-bold text-text-primary mb-4 shadow-sm">
                   {member.initial}
                 </div>
-                <h3 className="font-display text-lg font-semibold text-foreground">
+                <h3 className="font-heading text-lg font-semibold text-text-primary">
                   {member.name}
                 </h3>
-                <p className="overline text-accent mt-2 mb-3">
+                <p className="overline text-primary mt-2 mb-3">
                   {member.role}
                 </p>
-                <p className="text-sm text-muted leading-relaxed">
+                <p className="text-sm text-text-secondary leading-relaxed">
                   {member.bio}
                 </p>
               </div>
@@ -154,7 +154,7 @@ export default function AboutPage() {
       {/* CTA */}
       <section className="py-16 px-4">
         <div className="mx-auto max-w-2xl text-center space-y-6">
-          <h2 className="text-3xl font-semibold text-foreground tracking-tight">
+          <h2 className="text-3xl font-heading font-semibold text-text-primary tracking-tight">
             Ready to join us?
           </h2>
           <p className="text-muted text-lg">
@@ -163,13 +163,13 @@ export default function AboutPage() {
           <div className="flex flex-wrap justify-center gap-4">
             <Link
               href="/courses"
-              className="inline-flex items-center justify-center rounded-md border border-border bg-background px-6 py-3 text-foreground font-semibold shadow-sm hover:bg-surface transition-colors"
+              className="inline-flex items-center justify-center rounded-lg border border-border bg-bg-primary px-6 py-3 text-text-primary font-medium shadow-sm hover:bg-bg-tertiary transition-colors"
             >
               Browse courses
             </Link>
             <Link
               href="/careers"
-              className="inline-flex items-center justify-center rounded-md border border-primary bg-primary px-6 py-3 text-white font-semibold hover:bg-primary-hover transition-colors"
+              className="inline-flex items-center justify-center rounded-lg border border-primary bg-primary px-6 py-3 text-white font-medium hover:bg-primary-hover transition-colors"
             >
               Join the team
             </Link>

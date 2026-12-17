@@ -10,10 +10,10 @@ interface BadgeProps {
 
 const variantClasses: Record<string, string> = {
   default: "bg-primary text-white border border-primary",
-  secondary: "bg-surface text-foreground border border-border",
-  success: "bg-success/10 text-success border border-success/20",
+  secondary: "bg-bg-tertiary text-text-secondary border border-border",
+  success: "bg-success-light text-success border border-success/20",
   warning: "bg-warning/10 text-warning border border-warning/20",
-  error: "bg-error/10 text-error border border-error/20",
+  error: "bg-error-light text-error border border-error/20",
 };
 
 const sizeClasses: Record<string, string> = {

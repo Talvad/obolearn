@@ -32,7 +32,6 @@ export default function LessonPage({ params }: PageProps) {
 async function LessonContent({ params }: PageProps) {
   const { courseId, lessonId } = await params;
 
-  // cookies() inside Suspense — streams at request time
   const token = await getTokenFromCookie();
   if (!token)
     redirect(`/auth/login?redirect=/courses/${courseId}/lessons/${lessonId}`);
@@ -62,11 +61,11 @@ async function LessonContent({ params }: PageProps) {
   const myProgress = progressByLesson.get(lessonId);
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-bg-secondary">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
         {/* Breadcrumb */}
         <nav className="mb-6 text-sm" aria-label="Breadcrumb">
-          <ol className="flex items-center gap-2 text-muted">
+          <ol className="flex items-center gap-2 text-text-muted">
             <li>
               <Link
                 href="/courses"
@@ -75,7 +74,7 @@ async function LessonContent({ params }: PageProps) {
                 Courses
               </Link>
             </li>
-            <li aria-hidden="true" className="text-muted/60">
+            <li aria-hidden="true" className="text-text-muted/60">
               /
             </li>
             <li>
@@ -86,10 +85,10 @@ async function LessonContent({ params }: PageProps) {
                 {course.title}
               </Link>
             </li>
-            <li aria-hidden="true" className="text-muted/60">
+            <li aria-hidden="true" className="text-text-muted/60">
               /
             </li>
-            <li className="font-medium text-foreground truncate max-w-xs">
+            <li className="font-medium text-text-primary truncate max-w-xs">
               {lesson.title}
             </li>
           </ol>
@@ -99,11 +98,11 @@ async function LessonContent({ params }: PageProps) {
           {/* Lesson content: video, text, or both */}
           <div className="lg:col-span-2 space-y-6">
             {lesson.contentType === "text" && (
-              <div className="rounded-lg border border-border bg-background p-6 flex flex-col items-center justify-center gap-4 text-muted min-h-[300px]">
+              <div className="rounded-xl border border-border bg-bg-primary p-6 flex flex-col items-center justify-center gap-4 text-text-muted min-h-[300px]">
                 <span className="text-6xl" aria-hidden="true">
                   📝
                 </span>
-                <p className="text-xl font-semibold text-foreground">
+                <p className="text-xl font-heading font-semibold text-text-primary">
                   Text lesson — no video
                 </p>
               </div>
@@ -119,18 +118,18 @@ async function LessonContent({ params }: PageProps) {
             )}
             {lesson.textContent && (
               <div
-                className="rounded-lg border border-border bg-background p-6 text-muted leading-relaxed"
+                className="rounded-xl border border-border bg-bg-primary p-6 text-text-secondary leading-relaxed"
                 dangerouslySetInnerHTML={{
                   __html: lesson.textContent,
                 }}
               />
             )}
             {!lesson.videoKey && !lesson.textContent && (
-              <div className="rounded-lg border border-border bg-background flex flex-col items-center justify-center gap-4 text-muted min-h-[300px]">
+              <div className="rounded-xl border border-border bg-bg-primary flex flex-col items-center justify-center gap-4 text-text-muted min-h-[300px]">
                 <span className="text-6xl" aria-hidden="true">
                   📝
                 </span>
-                <p className="text-xl font-semibold text-foreground">
+                <p className="text-xl font-heading font-semibold text-text-primary">
                   No content yet
                 </p>
               </div>
@@ -138,11 +137,11 @@ async function LessonContent({ params }: PageProps) {
 
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
-                <h1 className="text-2xl font-semibold text-foreground">
+                <h1 className="text-2xl font-heading font-semibold text-text-primary">
                   {lesson.title}
                 </h1>
                 {lesson.description && (
-                  <p className="mt-2 text-muted">{lesson.description}</p>
+                  <p className="mt-2 text-text-secondary">{lesson.description}</p>
                 )}
               </div>
               {myProgress?.completed && (
@@ -209,8 +208,8 @@ async function LessonContent({ params }: PageProps) {
 
           {/* Lesson list sidebar */}
           <aside className="space-y-6">
-            <div className="rounded-lg border border-border bg-background p-6 shadow-sm">
-              <h2 className="overline text-accent mb-4">Course contents</h2>
+            <div className="rounded-xl border border-border bg-bg-primary p-6 shadow-sm">
+              <h2 className="overline text-primary mb-4">Course contents</h2>
               <ol className="space-y-1">
                 {lessons.map((l, i) => {
                   const p = progressByLesson.get(l.lessonId);
@@ -220,20 +219,20 @@ async function LessonContent({ params }: PageProps) {
                       <Link
                         href={`/courses/${courseId}/lessons/${l.lessonId}`}
                         className={[
-                          "flex items-center gap-3 rounded-md px-3 py-3 text-sm transition-colors duration-150",
+                          "flex items-center gap-3 rounded-lg px-3 py-3 text-sm transition-colors duration-150",
                           isActive
-                            ? "border border-primary bg-primary/10 font-semibold"
-                            : "border border-transparent text-muted hover:bg-surface",
+                            ? "border border-primary bg-primary-light font-semibold"
+                            : "border border-transparent text-text-muted hover:bg-bg-tertiary",
                         ].join(" ")}
                       >
                         <span
                           className={[
                             "flex h-7 w-7 shrink-0 items-center justify-center rounded-md border text-xs font-bold",
                             p?.completed
-                              ? "border-success bg-success/10 text-success"
+                              ? "border-success bg-success-light text-success"
                               : isActive
                                 ? "border-primary bg-primary/10 text-primary"
-                                : "border-border bg-surface text-muted",
+                                : "border-border bg-bg-tertiary text-text-muted",
                           ].join(" ")}
                         >
                           {p?.completed ? "✓" : i + 1}
@@ -254,7 +253,7 @@ async function LessonContent({ params }: PageProps) {
               {progressData && (
                 <div className="mt-6 pt-6 border-t border-border">
                   <div className="flex items-center justify-between mb-3">
-                    <span className="overline text-muted">
+                    <span className="overline text-text-muted">
                       Your progress
                     </span>
                     <Badge
@@ -271,7 +270,7 @@ async function LessonContent({ params }: PageProps) {
                       %
                     </Badge>
                   </div>
-                  <div className="w-full bg-border-soft rounded-full overflow-hidden border border-border h-2">
+                  <div className="w-full bg-bg-tertiary rounded-full overflow-hidden border border-border h-2">
                     <div
                       className="bg-primary h-full transition-all duration-500"
                       style={{
@@ -279,12 +278,12 @@ async function LessonContent({ params }: PageProps) {
                       }}
                     />
                   </div>
-                  <p className="text-xs text-muted mt-2">
+                  <p className="text-xs text-text-muted mt-2">
                     {progressData.completedLessons} of{" "}
                     {progressData.totalLessons} lessons completed
                   </p>
                   {progressData.courseCompleted && (
-                    <div className="mt-4 p-4 border border-border bg-success/5 text-success rounded-lg text-center">
+                    <div className="mt-4 p-4 border border-success/20 bg-success-light text-success rounded-lg text-center">
                       <p className="font-semibold">
                         🎉 Course completed!
                       </p>
@@ -302,17 +301,17 @@ async function LessonContent({ params }: PageProps) {
 
 function LessonSkeleton() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-bg-secondary">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 animate-pulse">
-        <div className="h-4 bg-border-soft rounded w-64 mb-6" />
+        <div className="h-4 bg-border rounded w-64 mb-6" />
         <div className="grid gap-8 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-4">
-            <div className="h-44 bg-border-soft rounded-lg" />
-            <div className="h-8 bg-border-soft rounded w-1/2" />
+            <div className="h-48 bg-bg-tertiary rounded-xl" />
+            <div className="h-8 bg-border rounded w-1/2" />
           </div>
           <div className="space-y-3">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="h-12 bg-border-soft rounded-md" />
+              <div key={i} className="h-12 bg-border rounded-md" />
             ))}
           </div>
         </div>

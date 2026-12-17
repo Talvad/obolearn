@@ -22,15 +22,15 @@ export function Section({
       {(title || subtitle) && (
         <div className="mb-8 max-w-2xl">
           {overline && (
-            <p className="overline text-muted-soft mb-2">{overline}</p>
+            <p className="overline text-primary mb-2">{overline}</p>
           )}
           {title && (
-            <h2 className="text-2xl md:text-3xl font-semibold text-foreground mb-2 leading-tight tracking-tight">
+            <h2 className="text-2xl md:text-3xl font-heading font-semibold text-text-primary mb-2 leading-tight tracking-tight">
               {title}
             </h2>
           )}
           {subtitle && (
-            <p className="text-muted leading-relaxed">{subtitle}</p>
+            <p className="text-text-secondary leading-relaxed">{subtitle}</p>
           )}
         </div>
       )}

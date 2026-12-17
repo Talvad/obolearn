@@ -32,29 +32,29 @@ export function RegisterForm() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4 py-12">
+    <div className="flex min-h-screen items-center justify-center bg-bg-secondary px-4 py-12">
       <div className="w-full max-w-md">
         <div className="text-center mb-8">
           <Link
             href="/"
-            className="inline-flex items-center justify-center gap-3 mb-4 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            className="inline-flex items-center justify-center gap-3 mb-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
-            <span className="flex h-11 w-11 items-center justify-center rounded-md bg-primary font-display text-base font-bold text-white shadow-sm">
+            <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary font-heading text-base font-bold text-white shadow-sm">
               Ob
             </span>
-            <span className="font-display text-2xl font-semibold tracking-tight text-foreground">
-              Obo<span className="italic text-accent">Learn</span>
+            <span className="font-heading text-2xl font-semibold tracking-tight text-text-primary">
+              Obo<span className="italic text-primary">Learn</span>
             </span>
           </Link>
-          <h1 className="text-3xl font-semibold text-foreground">
+          <h1 className="text-3xl font-heading font-semibold text-text-primary">
             Create your account
           </h1>
-          <p className="mt-2 text-sm text-muted">Start learning for free</p>
+          <p className="mt-2 text-sm text-text-muted">Start learning for free</p>
         </div>
 
         {error && <Alert type="error" message={error} className="mb-6" />}
 
-        <div className="rounded-lg border border-border bg-background p-8 shadow-sm">
+        <div className="rounded-xl border border-border bg-bg-primary p-8 shadow-sm">
           <form onSubmit={handleSubmit} className="space-y-5">
             <Input
               id="name"
@@ -93,12 +93,12 @@ export function RegisterForm() {
               Create account
             </Button>
 
-            <p className="text-center text-sm text-muted pt-2 border-t border-border">
+            <p className="text-center text-sm text-text-muted pt-2 border-t border-border">
               <span className="block mt-4">
                 Already have an account?{" "}
                 <Link
                   href="/auth/login"
-                  className="font-semibold text-primary underline-offset-4 hover:underline"
+                  className="font-medium text-primary underline-offset-4 hover:underline"
                 >
                   Sign in
                 </Link>

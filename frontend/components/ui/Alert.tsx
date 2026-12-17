@@ -9,10 +9,10 @@ interface AlertProps {
 }
 
 const alertStyles = {
-  success: "bg-success/5 border-success/20 text-success",
-  error: "bg-error/5 border-error/20 text-error",
-  warning: "bg-warning/5 border-warning/20 text-warning",
-  info: "bg-primary/5 border-primary/20 text-primary",
+  success: "bg-success-light border-success/20 text-success",
+  error: "bg-error-light border-error/20 text-error",
+  warning: "bg-warning/10 border-warning/20 text-warning",
+  info: "bg-primary-light border-primary/20 text-primary",
 };
 
 const iconByType = {
@@ -84,7 +84,7 @@ export function Alert({
   return (
     <div
       role={type === "error" ? "alert" : "status"}
-      className={`rounded-md border p-4 ${alertStyles[type]} ${className}`}
+      className={`rounded-lg border p-4 ${alertStyles[type]} ${className}`}
     >
       <div className="flex gap-3">
         <div className="flex-shrink-0">{iconByType[type]}</div>

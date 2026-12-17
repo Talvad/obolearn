@@ -50,15 +50,15 @@ const faqs: { q: string; a: string }[] = [
 const FaqItem: FC<{ q: string; a: string }> = ({ q, a }) => {
   const [open, setOpen] = useState(false);
   return (
-    <div className="border border-border rounded-lg bg-background overflow-hidden shadow-sm">
+    <div className="border border-border rounded-lg bg-bg-primary overflow-hidden shadow-sm">
       <button
-        className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-medium text-foreground hover:bg-surface transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+        className="w-full flex items-center justify-between gap-4 px-6 py-5 text-left font-medium text-text-primary hover:bg-bg-tertiary transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
         aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
       >
         <span>{q}</span>
         <span
-          className="shrink-0 h-6 w-6 flex items-center justify-center rounded-md border border-border text-foreground text-xs font-medium transition-transform duration-200"
+          className="shrink-0 h-6 w-6 flex items-center justify-center rounded-md border border-border text-text-primary text-xs font-medium transition-transform duration-200"
           style={{ transform: open ? "rotate(45deg)" : "none" }}
           aria-hidden="true"
         >
@@ -66,7 +66,7 @@ const FaqItem: FC<{ q: string; a: string }> = ({ q, a }) => {
         </span>
       </button>
       {open && (
-        <div className="px-6 pb-6 text-muted leading-relaxed border-t border-border pt-4">
+        <div className="px-6 pb-6 text-text-secondary leading-relaxed border-t border-border pt-4">
           {a}
         </div>
       )}
@@ -76,15 +76,14 @@ const FaqItem: FC<{ q: string; a: string }> = ({ q, a }) => {
 
 export default function FaqPage() {
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header */}
+    <div className="min-h-screen bg-bg-secondary">
       <section className="border-b border-border py-16 px-4">
         <div className="mx-auto max-w-3xl">
-          <p className="overline text-accent mb-4">Common questions</p>
-          <h1 className="text-4xl md:text-5xl font-semibold text-foreground leading-[1.1] tracking-tight mb-6">
+          <p className="overline text-primary mb-4">Common questions</p>
+          <h1 className="text-4xl md:text-5xl font-heading font-semibold text-text-primary leading-[1.1] tracking-tight mb-6">
             FAQ
           </h1>
-          <p className="text-lg text-muted leading-relaxed">
+          <p className="text-lg text-text-secondary leading-relaxed">
             Answers to the questions we get most often. Can&apos;t find what
             you need?{" "}
             <Link
@@ -104,18 +103,17 @@ export default function FaqPage() {
         ))}
       </div>
 
-      {/* Still need help */}
       <div className="mx-auto max-w-3xl px-4 pb-12">
-        <div className="rounded-lg border border-border bg-background p-8 shadow-sm text-center space-y-4">
-          <h2 className="text-xl font-semibold text-foreground">
+        <div className="rounded-lg border border-border bg-bg-primary p-8 shadow-sm text-center space-y-4">
+          <h2 className="text-xl font-heading font-semibold text-text-primary">
             Still have questions?
           </h2>
-          <p className="text-muted">
+          <p className="text-text-secondary">
             Our team usually replies within one business day.
           </p>
           <Link
             href="/contact"
-            className="inline-flex items-center justify-center rounded-md border border-border bg-background px-6 py-3 text-foreground font-medium shadow-sm hover:bg-surface transition-colors"
+            className="inline-flex items-center justify-center rounded-lg border border-border bg-bg-primary px-6 py-3 text-text-primary font-medium shadow-sm hover:bg-bg-tertiary transition-colors"
           >
             Send us a message
           </Link>

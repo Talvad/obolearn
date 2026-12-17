@@ -56,11 +56,11 @@ async function CourseDetailContent({ params }: PageProps) {
   const { course, lessons } = data!;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-bg-secondary">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-12">
         {/* Breadcrumb */}
         <nav className="mb-8 text-sm" aria-label="Breadcrumb">
-          <ol className="flex items-center gap-2 text-muted">
+          <ol className="flex items-center gap-2 text-text-muted">
             <li>
               <Link
                 href="/courses"
@@ -69,10 +69,10 @@ async function CourseDetailContent({ params }: PageProps) {
                 Courses
               </Link>
             </li>
-            <li aria-hidden="true" className="text-muted/60">
+            <li aria-hidden="true" className="text-text-muted/60">
               /
             </li>
-            <li className="font-medium text-foreground truncate max-w-xs">
+            <li className="font-medium text-text-primary truncate max-w-xs">
               {course.title}
             </li>
           </ol>
@@ -82,63 +82,63 @@ async function CourseDetailContent({ params }: PageProps) {
           {/* Main content — cached */}
           <div className="lg:col-span-2 space-y-6">
             <div>
-              <p className="overline text-accent mb-3">
+              <p className="overline text-primary mb-3">
                 A course by {course.instructorName}
               </p>
-              <h1 className="text-3xl md:text-4xl font-semibold text-foreground leading-tight tracking-tight">
+              <h1 className="text-3xl md:text-4xl font-heading font-semibold text-text-primary leading-tight tracking-tight">
                 {course.title}
               </h1>
             </div>
 
-            <p className="text-muted leading-relaxed text-lg">
+            <p className="text-text-secondary leading-relaxed text-lg">
               {course.description}
             </p>
 
             <div className="grid grid-cols-3 gap-4 py-6 border-t border-b border-border">
               <div className="text-center md:text-left">
-                <div className="text-2xl font-semibold text-foreground">
+                <div className="text-2xl font-heading font-semibold text-text-primary">
                   {lessons.length}
                 </div>
-                <div className="overline text-muted mt-1">Lessons</div>
+                <div className="overline text-text-muted mt-1">Lessons</div>
               </div>
               <div className="text-center md:text-left border-l border-border pl-4">
-                <div className="text-2xl font-semibold text-foreground">
+                <div className="text-2xl font-heading font-semibold text-text-primary">
                   Free
                 </div>
-                <div className="overline text-muted mt-1">Cost</div>
+                <div className="overline text-text-muted mt-1">Cost</div>
               </div>
               <div className="text-center md:text-left border-l border-border pl-4">
-                <div className="text-2xl font-semibold text-foreground">
+                <div className="text-2xl font-heading font-semibold text-text-primary">
                   100%
                 </div>
-                <div className="overline text-muted mt-1">Online</div>
+                <div className="overline text-text-muted mt-1">Online</div>
               </div>
             </div>
 
             <section>
-              <h2 className="text-xl font-semibold text-foreground mb-6">
+              <h2 className="text-xl font-heading font-semibold text-text-primary mb-6">
                 Course Content
               </h2>
               <ol className="space-y-3">
                 {lessons.map((lesson, index) => (
                   <li
                     key={lesson.lessonId}
-                    className="group flex items-start gap-4 rounded-lg border border-border bg-background p-4 transition-colors hover:border-primary"
+                    className="group flex items-start gap-4 rounded-lg border border-border bg-bg-primary p-4 transition-colors hover:border-primary"
                   >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-surface font-display text-sm font-bold text-foreground">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-bg-tertiary font-heading text-sm font-bold text-text-primary">
                       {index + 1}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <p className="font-medium text-foreground truncate">
+                      <p className="font-medium text-text-primary truncate">
                         {lesson.title}
                       </p>
                       {lesson.description && (
-                        <p className="text-sm text-muted mt-1 line-clamp-1">
+                        <p className="text-sm text-text-secondary mt-1 line-clamp-1">
                           {lesson.description}
                         </p>
                       )}
                       {lesson.videoDurationSeconds && (
-                        <p className="text-xs text-muted/70 mt-1">
+                        <p className="text-xs text-text-muted/70 mt-1">
                           {formatDuration(lesson.videoDurationSeconds)}
                         </p>
                       )}
@@ -156,12 +156,12 @@ async function CourseDetailContent({ params }: PageProps) {
 
           {/* Sidebar */}
           <aside className="space-y-6">
-            <div className="sticky top-24 rounded-lg border border-border bg-background shadow-sm p-6 space-y-5">
+            <div className="sticky top-24 rounded-lg border border-border bg-bg-primary shadow-sm p-6 space-y-5">
               <div>
-                <div className="text-2xl font-semibold text-foreground">
+                <div className="text-2xl font-heading font-semibold text-text-primary">
                   Free
                 </div>
-                <div className="overline text-muted mt-1">
+                <div className="overline text-text-muted mt-1">
                   No hidden fees
                 </div>
               </div>
@@ -174,7 +174,7 @@ async function CourseDetailContent({ params }: PageProps) {
                 ].map((item) => (
                   <li key={item} className="flex items-center gap-3">
                     <span
-                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-border bg-surface text-foreground"
+                      className="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-border bg-bg-secondary text-text-primary"
                       aria-hidden="true"
                     >
                       <svg
@@ -191,7 +191,7 @@ async function CourseDetailContent({ params }: PageProps) {
                         />
                       </svg>
                     </span>
-                    <span className="text-sm text-foreground">{item}</span>
+                    <span className="text-sm text-text-primary">{item}</span>
                   </li>
                 ))}
               </ul>
@@ -200,7 +200,7 @@ async function CourseDetailContent({ params }: PageProps) {
                 {/* Dynamic enrollment CTA — cookies() inside nested Suspense */}
                 <Suspense
                   fallback={
-                    <div className="h-12 rounded-md bg-border-soft animate-pulse" />
+                    <div className="h-12 rounded-md bg-bg-tertiary animate-pulse" />
                   }
                 >
                   <EnrollCTA courseId={courseId} />
@@ -224,7 +224,7 @@ async function EnrollCTA({ courseId }: { courseId: string }) {
     return (
       <Link
         href={`/courses/${courseId}/lessons`}
-        className="block w-full text-center rounded-lg border border-border bg-background px-6 py-3.5 text-foreground font-semibold text-lg shadow-sm hover:bg-surface transition-colors"
+        className="block w-full text-center rounded-lg border border-border bg-bg-primary px-6 py-3.5 text-text-primary font-medium text-lg shadow-sm hover:bg-bg-tertiary transition-colors"
       >
         Continue learning →
       </Link>
@@ -242,20 +242,20 @@ function formatDuration(seconds: number): string {
 
 function CourseDetailSkeleton() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-bg-secondary">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 py-12 animate-pulse">
-        <div className="h-4 bg-border-soft rounded w-32 mb-8" />
+        <div className="h-4 bg-border rounded w-32 mb-8" />
         <div className="grid gap-10 lg:grid-cols-3">
           <div className="lg:col-span-2 space-y-4">
-            <div className="h-12 bg-border-soft rounded w-3/4" />
-            <div className="h-4 bg-border-soft rounded w-1/4" />
+            <div className="h-12 bg-bg-tertiary rounded w-3/4" />
+            <div className="h-4 bg-bg-tertiary rounded w-1/4" />
             <div className="space-y-3">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="h-16 bg-border-soft rounded-lg" />
+                <div key={i} className="h-16 bg-border rounded-lg" />
               ))}
             </div>
           </div>
-          <div className="h-80 bg-border-soft rounded-lg" />
+          <div className="h-80 bg-bg-tertiary rounded-lg" />
         </div>
       </div>
     </div>

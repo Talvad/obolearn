@@ -49,16 +49,16 @@ export function NewCourseForm() {
   return (
     <div className="max-w-2xl">
       <div className="mb-6">
-        <p className="overline text-accent mb-2">Studio</p>
-        <h1 className="text-2xl font-semibold text-foreground tracking-tight mb-2">
+        <p className="overline text-primary mb-2">Studio</p>
+        <h1 className="text-2xl font-heading font-semibold text-text-primary tracking-tight mb-2">
           New course
         </h1>
-        <p className="text-sm text-muted">
+        <p className="text-sm text-text-secondary">
           Create a new course to start teaching
         </p>
       </div>
 
-      <div className="rounded-lg border border-border bg-background shadow-sm p-8">
+      <div className="rounded-xl border border-border bg-bg-primary shadow-sm p-8">
         {error && <Alert type="error" message={error} className="mb-6" />}
 
         <form onSubmit={handleSubmit} className="space-y-5">
@@ -72,7 +72,7 @@ export function NewCourseForm() {
           />
 
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="description" className="text-sm font-medium text-foreground">
+            <label htmlFor="description" className="text-sm font-medium text-text-primary">
               Description
             </label>
             <textarea
@@ -82,7 +82,7 @@ export function NewCourseForm() {
               required
               rows={5}
               placeholder="What will learners take away from this course?"
-              className="block w-full rounded-md border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-soft/60 transition-colors focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+              className="block w-full rounded-lg border bg-bg-primary px-3 py-2 text-sm text-text-primary placeholder:text-text-muted/60 transition-colors focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
             />
           </div>
 

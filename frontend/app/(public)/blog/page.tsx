@@ -3,8 +3,7 @@ import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Blog — OboLearn",
-  description:
-    "Thoughts on learning, teaching, and building OboLearn.",
+  description: "Thoughts on learning, teaching, and building OboLearn.",
 };
 
 const posts = [
@@ -71,11 +70,11 @@ const posts = [
 ];
 
 const tagColor: Record<string, string> = {
-  Mission: "bg-accent text-white border border-accent",
+  Mission: "bg-primary text-white border border-primary",
   Engineering: "bg-primary text-white border border-primary",
-  Design: "bg-accent text-white border border-accent",
+  Design: "bg-primary text-white border border-primary",
   Teaching: "bg-primary text-white border border-primary",
-  Milestone: "bg-accent text-white border border-accent",
+  Milestone: "bg-primary text-white border border-primary",
   Accessibility: "bg-primary text-white border border-primary",
 };
 
@@ -83,24 +82,22 @@ export default function BlogPage() {
   const [featured, ...rest] = posts;
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header */}
+    <div className="min-h-screen bg-bg-secondary">
       <section className="border-b border-border py-16 px-4">
         <div className="mx-auto max-w-5xl">
-          <p className="overline text-accent mb-4">From the desk</p>
-          <h1 className="text-4xl md:text-5xl font-semibold text-foreground leading-[1.1] tracking-tight">
+          <p className="overline text-primary mb-4">From the desk</p>
+          <h1 className="text-4xl md:text-5xl font-heading font-semibold text-text-primary leading-[1.1] tracking-tight">
             The OboLearn Blog
           </h1>
         </div>
       </section>
 
       <div className="mx-auto max-w-5xl px-4 py-12 space-y-12">
-        {/* Featured post */}
         <article>
-          <p className="overline text-muted-soft mb-6">Latest post</p>
+          <p className="overline text-text-muted mb-6">Latest post</p>
           <Link
             href={`/blog/${featured.slug}`}
-            className="group block rounded-lg border border-border bg-background p-6 shadow-sm transition-all hover:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+            className="group block rounded-xl border border-border bg-bg-primary p-6 shadow-sm transition-all hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
           >
             <div className="flex flex-wrap items-center gap-3 mb-4">
               <span
@@ -108,13 +105,13 @@ export default function BlogPage() {
               >
                 {featured.tag}
               </span>
-              <span className="text-xs text-muted">{featured.date}</span>
-              <span className="text-xs text-muted">· {featured.readTime} read</span>
+              <span className="text-xs text-text-muted">{featured.date}</span>
+              <span className="text-xs text-text-muted">· {featured.readTime} read</span>
             </div>
-            <h2 className="text-2xl font-semibold text-foreground group-hover:text-primary transition-colors leading-snug mb-3">
+            <h2 className="text-2xl font-heading font-semibold text-text-primary group-hover:text-primary transition-colors leading-snug mb-3">
               {featured.title}
             </h2>
-            <p className="text-muted leading-relaxed mb-4">
+            <p className="text-text-secondary leading-relaxed mb-4">
               {featured.excerpt}
             </p>
             <p className="text-sm font-semibold text-primary">
@@ -123,15 +120,14 @@ export default function BlogPage() {
           </Link>
         </article>
 
-        {/* Post grid */}
         <div>
-          <p className="overline text-muted-soft mb-6">More articles</p>
+          <p className="overline text-text-muted mb-6">More articles</p>
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {rest.map((post) => (
               <article key={post.slug}>
                 <Link
                   href={`/blog/${post.slug}`}
-                  className="group flex flex-col h-full rounded-lg border border-border bg-background p-6 shadow-sm transition-all hover:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                  className="group flex flex-col h-full rounded-xl border border-border bg-bg-primary p-6 shadow-sm transition-all hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                 >
                   <div className="flex flex-wrap items-center gap-2 mb-3">
                     <span
@@ -139,12 +135,12 @@ export default function BlogPage() {
                     >
                       {post.tag}
                     </span>
-                    <span className="text-xs text-muted">{post.date}</span>
+                    <span className="text-xs text-text-muted">{post.date}</span>
                   </div>
-                  <h3 className="text-lg font-semibold text-foreground group-hover:text-primary transition-colors leading-snug mb-2 flex-1">
+                  <h3 className="text-lg font-heading font-semibold text-text-primary group-hover:text-primary transition-colors leading-snug mb-2 flex-1">
                     {post.title}
                   </h3>
-                  <p className="text-sm text-muted leading-relaxed mb-4 line-clamp-2">
+                  <p className="text-sm text-text-secondary leading-relaxed mb-4 line-clamp-2">
                     {post.excerpt}
                   </p>
                   <p className="text-xs font-semibold text-primary">

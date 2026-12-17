@@ -24,7 +24,6 @@ export function AdminCourseActions({ course, token }: AdminCourseActionsProps) {
     startTransition(async () => {
       try {
         await updateCourse(course.courseId, { status: newStatus }, token);
-        // Revalidate the public catalog cache
         await revalidateCourseCache(course.courseId);
         router.refresh();
       } catch {

@@ -59,7 +59,7 @@ export function LessonManager({
     }
   };
 
-  const contentTypeColor = (ct: ContentType) => {
+  const contentTypeVariant = (ct: ContentType) => {
     switch (ct) {
       case "video":
         return "default";
@@ -110,7 +110,6 @@ export function LessonManager({
         setNewTextContent("");
         setNewVideoFile(null);
 
-        // Upload video immediately if one was selected (video/both content type)
         if (newVideoFile && (newContentType === "video" || newContentType === "both")) {
           await handleUpload(lesson.lessonId, newVideoFile);
           setNewVideoFile(null);
@@ -136,7 +135,6 @@ export function LessonManager({
         token,
       );
 
-      // Upload directly from the browser to S3
       await new Promise<void>((resolve, reject) => {
         const xhr = new XMLHttpRequest();
         xhr.upload.addEventListener("progress", (ev) => {
@@ -157,7 +155,6 @@ export function LessonManager({
         xhr.send(file);
       });
 
-      // Update lesson record with videoKey
       const updated = await updateLesson(
         courseId,
         lessonId,
@@ -198,9 +195,9 @@ export function LessonManager({
   return (
     <section className="space-y-4">
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-semibold text-foreground">
+        <h2 className="text-xl font-heading font-semibold text-text-primary">
           Lessons{" "}
-          <span className="text-sm font-normal text-muted ml-2">
+          <span className="text-sm font-normal text-text-muted ml-2">
             ({lessons.length})
           </span>
         </h2>
@@ -209,9 +206,8 @@ export function LessonManager({
         </Button>
       </div>
 
-      {/* New lesson form */}
       {showForm && (
-        <div className="rounded-lg border border-border bg-background shadow-sm p-6 space-y-4">
+        <div className="rounded-xl border border-border bg-bg-primary shadow-sm p-6 space-y-4">
           <Input
             id="lesson-title"
             label="Lesson title"
@@ -221,7 +217,7 @@ export function LessonManager({
             placeholder="e.g. Variables and Types"
           />
           <div className="flex flex-col gap-1.5">
-            <label htmlFor="lesson-desc" className="text-sm font-medium text-foreground">
+            <label htmlFor="lesson-desc" className="text-sm font-medium text-text-primary">
               Description (optional)
             </label>
             <textarea
@@ -229,22 +225,20 @@ export function LessonManager({
               value={newDescription}
               onChange={(e) => setNewDescription(e.target.value)}
               rows={2}
-              className="block w-full rounded-md border bg-background px-3 py-2 text-sm text-foreground placeholder:text-muted-soft/60 transition-colors focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+              className="block w-full rounded-lg border bg-bg-primary px-3 py-2 text-sm text-text-primary placeholder:text-text-muted/60 transition-colors focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
             />
           </div>
 
-          {/* Content type selector */}
           <div className="flex flex-col gap-1.5">
-            <label className="overline text-muted">Content type</label>
+            <label className="overline text-text-muted">Content type</label>
             <div className="flex gap-2">
               {contentTypeButtons}
             </div>
           </div>
 
-          {/* Text editor (shown for text/both) */}
           {(newContentType === "text" || newContentType === "both") && (
             <div className="flex flex-col gap-1.5">
-              <label htmlFor="lesson-text" className="text-sm font-medium text-foreground">
+              <label htmlFor="lesson-text" className="text-sm font-medium text-text-primary">
                 Lesson text
               </label>
               <LessonTextEditor
@@ -254,15 +248,14 @@ export function LessonManager({
             </div>
           )}
 
-          {/* Video upload (shown for video/both) */}
           {(newContentType === "video" || newContentType === "both") && (
             <div className="flex flex-col gap-1.5">
-              <label className="text-sm font-medium text-foreground">Video file</label>
+              <label className="text-sm font-medium text-text-primary">Video file</label>
               <input
                 id="lesson-video"
                 type="file"
                 accept="video/mp4,video/*"
-                className="block w-full text-sm text-foreground file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-white hover:file:bg-primary-hover"
+                className="block w-full text-sm text-text-primary file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-primary file:text-white hover:file:bg-primary-hover"
                 onChange={(e) => {
                   const file = e.target.files?.[0];
                   if (file) setNewVideoFile(file);
@@ -270,7 +263,7 @@ export function LessonManager({
                 }}
               />
               {newVideoFile && (
-                <p className="text-xs text-muted">
+                <p className="text-xs text-text-muted">
                   {newVideoFile.name}
                   {" ("}
                   {Math.round((newVideoFile.size / 1024 / 1024) * 100) / 100}
@@ -301,15 +294,14 @@ export function LessonManager({
         </div>
       )}
 
-      {/* Lesson list */}
       {lessons.length === 0 ? (
         <div className="text-center py-12">
-          <div className="mx-auto h-16 w-16 rounded-full border border-border bg-surface flex items-center justify-center mb-4">
+          <div className="mx-auto h-16 w-16 rounded-full border border-border bg-bg-tertiary flex items-center justify-center mb-4">
             <span className="text-3xl" aria-hidden="true">
               📝
             </span>
           </div>
-          <p className="text-muted">
+          <p className="text-text-muted">
             No lessons yet. Add your first lesson above.
           </p>
         </div>
@@ -321,26 +313,25 @@ export function LessonManager({
             return (
               <li
                 key={lesson.lessonId}
-                className="flex flex-col sm:flex-row items-start sm:items-center gap-4 rounded-lg border border-border bg-background p-5 transition-colors hover:border-primary"
+                className="flex flex-col sm:flex-row items-start sm:items-center gap-4 rounded-lg border border-border bg-bg-primary p-5 transition-colors hover:border-primary"
               >
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border bg-surface font-display text-sm font-bold text-foreground">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-border bg-bg-tertiary font-heading text-sm font-bold text-text-primary">
                   {index + 1}
                 </span>
 
                 <div className="flex-1 min-w-0 space-y-2">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <p className="font-semibold text-foreground">{lesson.title}</p>
-                    <Badge variant={contentTypeColor(ct)} size="sm">
+                    <p className="font-semibold text-text-primary">{lesson.title}</p>
+                    <Badge variant={contentTypeVariant(ct)} size="sm">
                       {contentTypeLabel(ct)}
                     </Badge>
                   </div>
                   {lesson.description && (
-                    <p className="text-sm text-muted line-clamp-1">
+                    <p className="text-sm text-text-secondary line-clamp-1">
                       {lesson.description}
                     </p>
                   )}
 
-                  {/* Text editor for existing text/both lessons */}
                   {hasText(lesson) && (
                     <div className="flex flex-col gap-1.5">
                       <LessonTextEditor
@@ -353,16 +344,15 @@ export function LessonManager({
                     </div>
                   )}
 
-                  {/* Upload section */}
                   {hasVideo(lesson) && (
                     <>
                       {upload?.status === "uploading" ? (
                         <div className="space-y-1.5">
-                          <div className="flex justify-between text-xs text-muted">
+                          <div className="flex justify-between text-xs text-text-muted">
                             <span>Uploading…</span>
                             <span>{upload.progress}%</span>
                           </div>
-                          <div className="w-full bg-border-soft rounded-full overflow-hidden border border-border h-2">
+                          <div className="w-full bg-bg-tertiary rounded-full overflow-hidden border border-border h-2">
                             <div
                               className="bg-primary h-full transition-all duration-150"
                               style={{ width: `${upload.progress}%` }}
@@ -393,7 +383,6 @@ export function LessonManager({
                   )}
                 </div>
 
-                {/* Upload / replace video button */}
                 {hasVideo(lesson) && (
                   <div className="shrink-0">
                     <input

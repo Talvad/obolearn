@@ -19,7 +19,7 @@ export function EnrollButton({ courseId, token }: EnrollButtonProps) {
     return (
       <a
         href={`/auth/login?redirect=/courses/${courseId}`}
-        className="inline-flex items-center justify-center gap-2 rounded-md border border-border bg-background px-6 py-3 text-foreground font-semibold shadow-sm hover:bg-surface transition-colors"
+        className="inline-flex items-center justify-center gap-2 rounded-lg border border-border bg-bg-primary px-6 py-3 text-text-primary font-medium shadow-sm hover:bg-bg-tertiary transition-colors"
       >
         Sign in to enroll
       </a>

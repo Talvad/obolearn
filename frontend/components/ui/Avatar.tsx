@@ -29,7 +29,7 @@ export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
     return (
       <div
         ref={ref}
-        className={`inline-flex items-center justify-center rounded-full border border-border bg-surface font-medium text-foreground text-center ${sizeClasses[size]} ${className}`}
+        className={`inline-flex items-center justify-center rounded-full border border-border bg-bg-secondary font-heading font-medium text-text-primary text-center ${sizeClasses[size]} ${className}`}
       >
         {src ? (
           <img
@@ -41,7 +41,7 @@ export const Avatar = forwardRef<HTMLDivElement, AvatarProps>(
           <span>{getInitials(name)}</span>
         ) : (
           <svg
-            className="h-1/2 w-1/2 mx-auto text-muted-soft"
+            className="h-1/2 w-1/2 mx-auto text-text-muted"
             fill="currentColor"
             viewBox="0 0 24 24"
             aria-hidden="true"

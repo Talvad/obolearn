@@ -23,7 +23,7 @@ export const metadata = {
 
 export default async function CoursesPage() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-bg-secondary">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Section
           overline="The catalog"
@@ -44,7 +44,7 @@ async function CoursesGrid() {
 
   if (courses.length === 0) {
     return (
-      <div className="rounded-lg border-2 border-dashed border-border/50 bg-surface p-16 text-center text-muted">
+      <div className="rounded-xl border-2 border-dashed border-border/50 bg-bg-tertiary p-16 text-center text-text-muted">
         <p className="text-xl">Courses coming soon.</p>
       </div>
     );
@@ -68,13 +68,13 @@ function CoursesGridFallback() {
       {Array.from({ length: 8 }).map((_, i) => (
         <div
           key={i}
-          className="rounded-lg border border-border overflow-hidden animate-pulse"
+          className="rounded-xl border border-border overflow-hidden animate-pulse"
         >
-          <div className="h-44 bg-border-soft" />
+          <div className="h-48 bg-bg-tertiary" />
           <div className="p-5 space-y-3">
-            <div className="h-4 bg-border-soft rounded w-3/4" />
-            <div className="h-3 bg-border-soft rounded w-full" />
-            <div className="h-3 bg-border-soft rounded w-1/2" />
+            <div className="h-4 bg-border rounded w-3/4" />
+            <div className="h-3 bg-border rounded w-full" />
+            <div className="h-3 bg-border rounded w-1/2" />
           </div>
         </div>
       ))}

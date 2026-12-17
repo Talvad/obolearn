@@ -81,18 +81,17 @@ Our total liability for any claim arising from these Terms shall not exceed €1
 
 export default function TermsPage() {
   return (
-    <div className="min-h-screen bg-background">
-      {/* Header */}
+    <div className="min-h-screen bg-bg-secondary">
       <section className="border-b border-border py-16 px-4">
         <div className="mx-auto max-w-3xl">
-          <p className="overline text-accent mb-4">Legal</p>
-          <h1 className="text-4xl md:text-5xl font-semibold text-foreground leading-[1.1] tracking-tight mb-6">
+          <p className="overline text-primary mb-4">Legal</p>
+          <h1 className="text-4xl md:text-5xl font-heading font-semibold text-text-primary leading-[1.1] tracking-tight mb-6">
             Terms of Service
           </h1>
-          <p className="text-sm text-muted">
+          <p className="text-sm text-text-secondary">
             Effective date: <strong>1 January 2025</strong>
           </p>
-          <p className="mt-4 text-lg text-muted leading-relaxed">
+          <p className="mt-4 text-lg text-text-secondary leading-relaxed">
             Please read these terms carefully before using OboLearn. They form
             a binding agreement between you and OboLearn Limited.
           </p>
@@ -100,16 +99,15 @@ export default function TermsPage() {
       </section>
 
       <div className="mx-auto max-w-3xl px-4 py-12 grid gap-10 lg:grid-cols-[200px_1fr]">
-        {/* Table of contents */}
         <aside className="hidden lg:block">
           <nav aria-label="Page contents" className="sticky top-24">
-            <p className="overline text-muted mb-4">Contents</p>
+            <p className="overline text-text-muted mb-4">Contents</p>
             <ol className="space-y-2 text-sm">
               {sections.map((s) => (
                 <li key={s.id}>
                   <a
                     href={`#${s.id}`}
-                    className="text-muted underline-offset-4 hover:text-primary hover:underline transition-colors"
+                    className="text-text-muted underline-offset-4 hover:text-primary hover:underline transition-colors"
                   >
                     {s.title}
                   </a>
@@ -119,21 +117,20 @@ export default function TermsPage() {
           </nav>
         </aside>
 
-        {/* Content */}
         <article className="space-y-10">
           {sections.map((s) => (
             <section key={s.id} id={s.id}>
-              <h2 className="text-xl font-semibold text-foreground mb-4 tracking-tight">
+              <h2 className="text-xl font-heading font-semibold text-text-primary mb-4 tracking-tight">
                 {s.title}
               </h2>
-              <div className="text-muted leading-relaxed whitespace-pre-line">
+              <div className="text-text-secondary leading-relaxed whitespace-pre-line">
                 {s.content}
               </div>
             </section>
           ))}
 
           <div className="pt-6 border-t border-border">
-            <p className="text-sm text-muted">
+            <p className="text-sm text-text-secondary">
               Questions about these terms?{" "}
               <Link
                 href="/contact"
