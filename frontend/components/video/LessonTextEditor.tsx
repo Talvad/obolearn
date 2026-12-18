@@ -10,11 +10,24 @@
  *   once (content is not passed as a changing prop) so typing doesn't lose focus.
  */
 
-import { useCallback, useEffect, useRef } from "react";
+import { Fragment, useCallback, useEffect, useRef } from "react";
 import { EditorContent, useEditor } from "@tiptap/react";
 import StarterKit from "@tiptap/starter-kit";
 import { sanitizeHtml, isEmptyHtml } from "@/lib/utils/sanitize-html";
 import { Button } from "@/components/ui/Button";
+import {
+  Bold,
+  Italic,
+  Heading,
+  List,
+  ListOrdered,
+  Link,
+  Code,
+  Quote,
+  Undo,
+  Redo,
+  Strikethrough,
+} from "lucide-react";
 
 interface LessonTextEditorProps {
   value: string;
@@ -26,7 +39,7 @@ interface LessonTextEditorProps {
 
 type ToolbarButton = {
   label: string;
-  icon: string;
+  icon: React.ReactNode;
   command: (editor: ReturnType<typeof useEditor>) => void;
   isActive?: (editor: ReturnType<typeof useEditor>) => boolean;
   disabled?: (editor: ReturnType<typeof useEditor>) => boolean;
@@ -57,43 +70,49 @@ const redo = (editor: ReturnType<typeof useEditor>) =>
 const TOOLBAR_BUTTONS: ToolbarButton[] = [
   {
     label: "Bold",
-    icon: "B",
+    icon: <Bold className="h-4 w-4" />,
     command: toggleBold,
     isActive: (editor) => editor.isActive("bold"),
   },
   {
     label: "Italic",
-    icon: "I",
+    icon: <Italic className="h-4 w-4" />,
     command: toggleItalic,
     isActive: (editor) => editor.isActive("italic"),
   },
   {
+    label: "Strikethrough",
+    icon: <Strikethrough className="h-4 w-4" />,
+    command: (editor) => editor.chain().focus().toggleStrike().run(),
+    isActive: (editor) => editor.isActive("strike"),
+  },
+  {
     label: "H1",
-    icon: "H1",
+    icon: <Heading className="h-4 w-4" />,
     command: setHeading1,
     isActive: (editor) => editor.isActive("heading", { level: 1 }),
   },
   {
     label: "H2",
-    icon: "H2",
+    icon: <Heading className="h-4 w-4" />,
     command: setHeading2,
     isActive: (editor) => editor.isActive("heading", { level: 2 }),
   },
   {
-    label: "List",
-    icon: "☰",
+    label: "Bullet list",
+    icon: <List className="h-4 w-4" />,
     command: toggleBulletList,
     isActive: (editor) => editor.isActive("bulletList"),
   },
   {
-    label: "1.",
-    icon: "1.",
+    label: "Ordered list",
+    icon: <ListOrdered className="h-4 w-4" />,
     command: toggleOrderedList,
     isActive: (editor) => editor.isActive("orderedList"),
   },
   {
     label: "Link",
-    icon: "🔗",
+    icon: <Link className="h-4 w-4" />,
     command: (editor) => {
       const url = window.prompt("Enter URL");
       if (url) {
@@ -103,26 +122,26 @@ const TOOLBAR_BUTTONS: ToolbarButton[] = [
     isActive: (editor) => editor.isActive("link"),
   },
   {
-    label: "</>",
-    icon: "</>",
+    label: "Code",
+    icon: <Code className="h-4 w-4" />,
     command: toggleCode,
     isActive: (editor) => editor.isActive("code"),
   },
   {
-    label: "❝",
-    icon: "❝",
+    label: "Quote",
+    icon: <Quote className="h-4 w-4" />,
     command: toggleBlockquote,
     isActive: (editor) => editor.isActive("blockquote"),
   },
   {
-    label: "↩",
-    icon: "↩",
+    label: "Undo",
+    icon: <Undo className="h-4 w-4" />,
     command: undo,
     disabled: (editor) => !editor.can().undo(),
   },
   {
-    label: "↪",
-    icon: "↪",
+    label: "Redo",
+    icon: <Redo className="h-4 w-4" />,
     command: redo,
     disabled: (editor) => !editor.can().redo(),
   },
@@ -173,43 +192,60 @@ export function LessonTextEditor({
   if (!editor) return null;
 
   return (
-    <div className={`rounded-[2px] border border-border bg-bg-primary ${className}`}>
+    <div className={`flex flex-col min-h-[320px] rounded-[2px] border border-border bg-bg-primary ${className}`}>
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center gap-1 px-2 py-1.5 border-b border-border bg-bg-secondary">
-        {TOOLBAR_BUTTONS.map((btn) => {
+      <div className="flex flex-wrap items-center gap-0.5 px-3 py-2 border-b border-border bg-bg-secondary/50">
+        {TOOLBAR_BUTTONS.map((btn, idx) => {
           const active = btn.isActive ? btn.isActive(editor) : false;
           const btnDisabled =
             disabled || (btn.disabled ? btn.disabled(editor) : false);
+
+          // Subtle separator between logical groups of controls.
+          const showSeparator =
+            idx > 0 && [3, 5, 7, 10].includes(idx); // after formatting, headings, lists, link/code/quote
+
           return (
-            <Button
-              key={btn.label}
-              size="sm"
-              variant="outline"
-              onClick={() => btn.command(editor)}
-              disabled={btnDisabled}
-              className={`h-7 w-7 p-0 ${
-                active ? "bg-text-primary text-bg-primary border-border-strong" : ""
-              }`}
-              aria-pressed={active}
-            >
-              {btn.icon}
-            </Button>
+            <Fragment key={btn.label}>
+              {showSeparator && (
+                <span className="h-4 w-px bg-border mx-1" aria-hidden="true" />
+              )}
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={() => btn.command(editor)}
+                disabled={btnDisabled}
+                className={`h-8 w-8 p-0 rounded-lg ${
+                  active
+                    ? "bg-primary text-white border-primary shadow-sm"
+                    : "text-text-secondary hover:bg-bg-tertiary hover:text-text-primary"
+                }`}
+                aria-pressed={active}
+                title={btn.label}
+              >
+                <span className="h-4 w-4 flex items-center justify-center">
+                  {btn.icon}
+                </span>
+              </Button>
+            </Fragment>
           );
         })}
       </div>
 
-      <EditorContent
-        className="min-h-[200px] leading-relaxed"
-        editor={editor}
-        disabled={disabled}
-      />
-      {isEmptyHtml(value) && (
-        <p
-          className="absolute -inset-px flex items-center justify-center pointer-events-none text-text-muted/60"
-        >
-          {placeholder}
-        </p>
-      )}
+      {/* Editor body — fills remaining height and scrolls internally */}
+      <div className="flex-1 min-h-0 relative overflow-hidden">
+        <EditorContent
+          className="flex-1 min-h-0 leading-relaxed outline-none"
+          editor={editor}
+          disabled={disabled}
+        />
+        {isEmptyHtml(value) && (
+          <p
+            className="absolute inset-0 flex items-center justify-center pointer-events-none text-text-muted/60"
+          >
+            {placeholder}
+          </p>
+        )}
+      </div>
     </div>
   );
 }
