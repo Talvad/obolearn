@@ -7,6 +7,8 @@ export async function revalidateCourseCache(courseId: string) {
   revalidateTag('courses', 'max');
   revalidateTag(`course-${courseId}`, 'max');
   revalidateTag(`course-${courseId}-lessons`, 'max');
+  revalidateTag(`public-course-${courseId}`, 'max');
+  revalidateTag(`public-course-${courseId}-lessons`, 'max');
 }
 
 /** Revalidate a user's progress cache. */

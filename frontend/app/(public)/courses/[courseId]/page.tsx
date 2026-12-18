@@ -143,7 +143,9 @@ async function CourseDetailContent({ params }: PageProps) {
                         </p>
                       )}
                     </div>
-                    {!lesson.videoKey && (
+                    {/* A lesson is "Coming soon" only when it has no
+                        published content at all (no video and no text). */}
+                    {!lesson.videoKey && !lesson.textContent && (
                       <Badge variant="secondary" size="sm">
                         Coming soon
                       </Badge>
