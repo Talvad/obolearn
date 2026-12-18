@@ -170,7 +170,11 @@ async function CourseDetailContent({ params }: PageProps) {
 
               <ul className="space-y-3">
                 {[
-                  `${lessons.length} video lessons`,
+                  `${lessons.filter((l) => l.videoKey).length} ${
+                    lessons.filter((l) => l.videoKey).length === 1
+                      ? "video lesson"
+                      : "video lessons"
+                  }`,
                   "Progress tracking",
                   "Resume anywhere",
                 ].map((item) => (
